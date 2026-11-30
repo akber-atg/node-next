@@ -193,9 +193,9 @@ export default function Home() {
         </div>
 
         <CenterHeroCarousel />
-        {/* <main>
+        <main>
       <Chat />
-    </main> */}
+    </main>
       </div>
     </>
   );
