@@ -1,0 +1,203 @@
+// // app/contact/page.tsx
+"use client";
+
+import styles from "./person.module.css";
+import { useActionState, useState } from "react";
+
+import {
+  personAction,
+  type ActionResponse,
+} from "../../app/Actions/personAction";
+import {
+  personSchema,
+  PersonFormData,
+} from "./../../lib/validations/person.schema";
+// import { Phone, Mail, MapPin } from 'lucide-react';
+// import { Turnstile } from '@marsidev/react-turnstile';
+
+type FieldName = keyof PersonFormData;
+
+interface Category {
+  id: number;
+  name: string;
+}
+
+const catogries: Category[] = [
+  {
+    id: 1,
+    name: "Soccer",
+  },
+  {
+    id: 2,
+    name: "Hockey",
+  },
+  {
+    id: 3,
+    name: "Cricket",
+  },
+  {
+    id: 4,
+    name: "Wrestling",
+  },
+];
+
+const initialState: ActionResponse = {
+  success: false,
+};
+
+export default function PersonPage() {
+  const [state, formAction, isPending] = useActionState(
+    personAction,
+    initialState,
+  );
+  const [selectedCategry, setSelectedCategry] = useState<number>(1);
+  const [clientErrors, setClientErrors] = useState<Record<string, string>>({});
+
+  // const [captchaToken, setCaptchaToken] = useState("");
+
+  function handleClientSubmit(e: React.FormEvent<HTMLFormElement>) {
+    // if (!captchaToken) {
+    //   alert("Please complete the security check!");
+    //   return;
+    // }
+
+    const formData = new FormData(e.currentTarget);
+    const rawData = {
+      firstName: formData.get("firstName"),
+      lastName: formData.get("lastName"),
+      categoryId: selectedCategry,
+      profile: formData.get("profile"),
+    };
+
+    // Client-side pre-check with Zod
+    const validation = personSchema.safeParse(rawData);
+
+    if (!validation.success) {
+      e.preventDefault(); // Stop network request
+      const errors: Record<string, string> = {};
+      for (const issue of validation.error.issues) {
+        const field = issue.path[0] as string;
+        if (!errors[field]) {
+          errors[field] = issue.message;
+        }
+      }
+      setClientErrors(errors);
+    } else {
+      setClientErrors({});
+    }
+  }
+
+  function handleInputChange(fieldName: FieldName) {
+    if (clientErrors[fieldName]) {
+      setClientErrors((prev) => {
+        const next = { ...prev };
+        delete next[fieldName];
+        return next;
+      });
+    }
+  }
+
+  // Merge client errors with any returned by the server
+  const activeErrors = { ...clientErrors, ...state.errors };
+  return (
+    <div className={styles.wrapper}>
+      <form
+        action={formAction}
+        onSubmit={handleClientSubmit}
+        className={styles.form}
+      >
+        {/* Top row: 3 columns */}
+        <div className={styles.topRow}>
+          <div>
+            <label htmlFor="firstName" className={styles.label}>
+              First Name
+            </label>
+            <input
+              id="firstName"
+              name="firstName"
+              type="text"
+              placeholder="Jane Doe"
+              onChange={() => handleInputChange("firstName")}
+              className={`${styles.input} ${activeErrors.firstName ? styles.inputError : ""}`}
+            />
+            {activeErrors.firstName && (
+              <span className={styles.errorText}>{activeErrors.firstName}</span>
+            )}
+          </div>
+
+          <div>
+            <label htmlFor="lastName" className={styles.label}>
+              Last Name
+            </label>
+            <input
+              id="lastName"
+              name="lastName"
+              type="text"
+              placeholder="Jane Doe"
+              onChange={() => handleInputChange("lastName")}
+              className={`${styles.input} ${activeErrors.lastName ? styles.inputError : ""}`}
+            />
+            {activeErrors.firstName && (
+              <span className={styles.errorText}>{activeErrors.lastName}</span>
+            )}
+          </div>
+        </div>
+
+        {/* Full width: Message */}
+        <div>
+          <label htmlFor="profile" className={styles.label}>
+            Profile
+          </label>
+          <textarea
+            id="profile"
+            name="profile"
+            rows={6}
+            placeholder="Write your message here..."
+            className={`${styles.textarea} ${activeErrors.profile ? styles.inputError : ""}`}
+          />
+          {activeErrors.profile && (
+            <span className={styles.errorText}>{activeErrors.profile}</span>
+          )}
+        </div>
+
+        <label>Select Category</label>
+
+        <select
+          name="categoryId"
+          value={selectedCategry}
+          onChange={(e) => setSelectedCategry(Number(e.target.value))}
+        >
+          {catogries.map((cat) => (
+            <option key={cat.id} value={cat.id}>
+              {cat.name}
+            </option>
+          ))}
+        </select>
+
+        {/* Top-level server error banner if sending failed */}
+        {state.message && !state.success && (
+          <div className={styles.serverError}>{state.message}</div>
+        )}
+
+        {/* Submit Button */}
+        <div>
+          <button
+            type="submit"
+            disabled={isPending}
+            className={`${styles.submitBtn} ${isPending ? styles.submitBtnDisabled : ""}`}
+          >
+            {isPending ? "Adding Person..." : "Add Person"}
+          </button>
+        </div>
+
+        {/* <input type="hidden" name="cloudflareToken" value={captchaToken} />
+        <Turnstile
+          siteKey={process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY || ""}
+          onSuccess={(token) => setCaptchaToken(token)}
+        /> */}
+      </form>
+
+      {state?.message && <p>{state.message}</p>}
+    </div>
+  );
+}

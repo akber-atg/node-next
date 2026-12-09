@@ -1,0 +1,189 @@
+
+/* Google Reviews Section */
+.google-reviews {
+    padding: 65px 20px;
+    background: linear-gradient(135deg, #faf6f1, #f4ece5);
+    text-align: center;
+}
+
+/* Google heading */
+.google-reviews-summary {
+    margin-bottom: 35px;
+}
+
+.google-logo-text {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 27px;
+    letter-spacing: 3px;
+    color: #725747;
+    font-weight: 500;
+}
+
+.google-logo-text::after {
+    content: "CLIENT LOVE";
+    display: block;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 10px;
+    letter-spacing: 5px;
+    color: #b28a62;
+    margin-top: 10px;
+}
+
+/* Slider container */
+.google-reviews-list {
+    max-width: 850px;
+    margin: 0 auto;
+}
+
+/* Review card */
+.google-review {
+    box-sizing: border-box;
+    padding: 45px 55px;
+    background: rgba(255, 255, 255, 0.85);
+    border: 1px solid #e8d9cb;
+    border-radius: 4px;
+    box-shadow: 0 15px 45px rgba(90, 65, 45, 0.09);
+    min-height: 270px;
+    position: relative;
+}
+
+/* Decorative quotation mark */
+.google-review::before {
+
+    display: block;
+    font-family: Georgia, serif;
+    font-size: 75px;
+    line-height: 1;
+    color: #c4a17c;
+    margin-bottom: 5px;
+}
+
+/* Header */
+.google-review-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 18px;
+}
+
+.google-review-avatar {
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    border: 2px solid #c5a17d;
+    background: #f1e5da;
+    overflow: hidden;
+}
+
+.google-review-author {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+}
+
+.reviewer-name {
+    font-size: 14px;
+    font-weight: 600;
+    color: #594438;
+    letter-spacing: 1px;
+}
+
+.google-review-date {
+    font-size: 11px;
+    font-weight: 400;
+    color: #a99b90;
+    letter-spacing: 0.5px;
+}
+
+/* Stars */
+.google-review-rating {
+    margin: 12px 0 20px;
+}
+
+.google-stars {
+    display: inline-flex;
+    gap: 4px;
+    font-size: 21px;
+}
+
+.star-filled {
+    color: #bd9664;
+}
+
+.star-empty {
+    color: #ddd1c5;
+}
+
+/* Review text */
+.google-review-text {
+    font-family: 'Raleway', sans-serif;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.9;
+    color: #6c5b50;
+    max-width: 650px;
+    margin: 0 auto;
+    font-style: italic;
+}
+
+/* Slick arrows */
+.google-reviews-list .slick-prev,
+.google-reviews-list .slick-next {
+    width: 38px;
+    height: 38px;
+    z-index: 2;
+}
+
+.google-reviews-list .slick-prev::before,
+.google-reviews-list .slick-next::before {
+    color: #9d7958;
+    font-size: 27px;
+    opacity: 1;
+}
+
+/* Slick dots */
+.google-reviews-list .slick-dots {
+    bottom: -40px;
+}
+
+.google-reviews-list .slick-dots li button::before {
+    font-size: 9px;
+    color: #b28a62;
+    opacity: 0.4;
+}
+
+.google-reviews-list .slick-dots li.slick-active button::before {
+    color: #9b704b;
+    opacity: 1;
+}
+
+/* Mobile */
+@media (max-width: 576px) {
+    .google-reviews {
+        padding: 45px 15px 65px;
+    }
+
+    .google-review {
+        padding: 30px 22px;
+        min-height: 300px;
+    }
+
+    .google-review-text {
+        font-size: 14px;
+        line-height: 1.8;
+    }
+
+    .google-logo-text {
+        font-size: 23px;
+    }
+
+    .google-reviews-list .slick-prev {
+        left: -10px;
+    }
+
+    .google-reviews-list .slick-next {
+        right: -10px;
+    }
+}
