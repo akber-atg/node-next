@@ -6,6 +6,236 @@
   width: 100%;
 }
 
+
+.evaluator-tooltip-container {
+  position: relative;
+  display: inline-block;
+}
+
+.evaluator-tooltip {
+  position: absolute;
+  top: 50%;
+  left: 120%;
+  transform: translateY(-50%);
+  z-index: 100;
+  min-width: 180px;
+  padding: 12px 15px;
+  background: #553b40;
+  color: white;
+  border-radius: 7px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  white-space: nowrap;
+  font-size: 13px;
+  pointer-events: none;
+}
+
+.evaluator-tooltip strong {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.evaluator-tooltip span {
+  color: #f0dfe2;
+}
+
+.category-questions {
+  margin: 25px 0;
+  padding: 22px 25px;
+  background: #faf7f5;
+  border: 1px solid #eadfda;
+  border-radius: 10px;
+}
+
+.category-questions h2 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #553b40;
+  margin: 0 0 18px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #e8d8d5;
+}
+
+.category-questions p {
+  position: relative;
+  margin: 0;
+  padding: 11px 12px 11px 30px;
+  color: #51484a;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  border-bottom: 1px solid #eee5e2;
+}
+
+.category-questions p:last-child {
+  border-bottom: none;
+}
+
+.category-questions p::before {
+  content: "✓";
+  position: absolute;
+  left: 5px;
+  color: #b47782;
+  font-weight: 600;
+}
+
+.persons-list {
+  margin: 20px 0;
+}
+
+.persons-list select {
+  min-width: 250px;
+  padding: 10px 12px;
+  border: 1px solid #d8c5c5;
+  border-radius: 6px;
+  background: #fff;
+  font-size: 15px;
+  color: #514448;
+  margin-right: 12px;
+}
+
+.persons-list button {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 6px;
+  background: #b47782;
+  color: white;
+  cursor: pointer;
+}
+
+.persons-list button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+
+.person-ratings {
+  margin: 30px 0;
+  padding: 24px;
+  background: #faf7f5;
+  border: 1px solid #eadfda;
+  border-radius: 10px;
+}
+
+.person-ratings h2 {
+  margin: 0 0 20px;
+  color: #553b40;
+  font-size: 1.3rem;
+  font-weight: 600;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #e8d8d5;
+}
+
+.person-ratings table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.person-ratings th {
+  background: #ead9dc;
+  color: #553b40;
+  font-weight: 600;
+  text-align: left;
+  padding: 14px 16px;
+  font-size: 0.9rem;
+}
+
+.person-ratings td {
+  padding: 13px 16px;
+  color: #51484a;
+  font-size: 0.9rem;
+  border-bottom: 1px solid #eee7e5;
+}
+
+.person-ratings tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.person-ratings tbody tr:hover {
+  background: #fcf8f7;
+}
+
+/* Evaluator question-mark button */
+.person-ratings .question-btn {
+  width: 28px;
+  height: 28px;
+  border: 1px solid #b47782;
+  border-radius: 50%;
+  background: transparent;
+  color: #a45f6d;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.person-ratings .question-btn:hover {
+  background: #b47782;
+  color: #fff;
+}
+
+.person-ratings > p {
+  color: #827477;
+  font-size: 0.95rem;
+  padding: 10px 0;
+}
+
+/* Mobile responsiveness */
+@media (max-width: 600px) {
+  .person-ratings {
+    padding: 14px;
+    margin: 20px 0;
+  }
+
+  .person-ratings h2 {
+    font-size: 1.15rem;
+  }
+
+  .person-ratings table {
+    font-size: 0.85rem;
+  }
+
+  .person-ratings th,
+  .person-ratings td {
+    padding: 10px 8px;
+    font-size: 0.8rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .persons-list select {
+    width: 100%;
+    margin: 0 0 12px;
+  }
+
+  .persons-list button {
+    width: 100%;
+  }
+}
+/* Mobile */
+@media (max-width: 600px) {
+  .category-questions {
+    padding: 16px;
+    margin: 18px 0;
+  }
+
+  .category-questions h2 {
+    font-size: 1.1rem;
+  }
+
+  .category-questions p {
+    font-size: 0.9rem;
+    padding: 10px 8px 10px 26px;
+  }
+}
+
+
 @media (min-width: 900px) {
   .wrapper {
     grid-template-columns: 1fr 1fr;

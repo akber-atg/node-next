@@ -1,4 +1,4 @@
-import { NextResponse } from "next/server";
+import { NextResponse, NextRequest } from "next/server";
 import { sql } from '@/lib/db';
 
 export async function POST(request: Request) {
@@ -117,4 +117,35 @@ export async function POST(request: Request) {
             { status: 500 }
         );
     }
+}
+
+
+export async function GET(request: NextRequest) {
+  try {
+    const personId = request.nextUrl.searchParams.get("person_id");
+
+    if (!personId) {
+      return NextResponse.json(
+        { error: "Person ID is required" },
+        { status: 400 }
+      );
+    }
+
+    const userquery = await sql`
+      SELECT * FROM person_ratings
+      WHERE person_id = ${Number(personId)}
+    `;
+
+    return NextResponse.json({
+      data: userquery
+    });
+
+  } catch (error) {
+    console.error("Error fetching person ratings:", error);
+
+    return NextResponse.json(
+      { error: "Could not retrieve person ratings" },
+      { status: 500 }
+    );
+  }
 }

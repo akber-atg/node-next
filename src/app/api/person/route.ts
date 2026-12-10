@@ -1,19 +1,27 @@
-import { NextResponse } from "next/server";
+
 import { sql } from '@/lib/db';
+import { NextRequest, NextResponse } from "next/server";
 
-export async function GET() {
-  try {
+export async function GET(request: NextRequest) {
+   try {
+    const categoryId = request.nextUrl.searchParams.get("categoryId");
 
-    const userquery = await sql`
-    SELECT * FROM persons
-`;
+    const userquery = categoryId
+      ? await sql`
+          SELECT * FROM persons
+          WHERE category_id = ${categoryId}
+        `
+      : await sql`
+          SELECT * FROM persons
+        `;
+
     return NextResponse.json(userquery);
 
   } catch (error) {
-    console.error("Error validating evaluator:", error);
+    console.error("Error fetching persons:", error);
 
     return NextResponse.json(
-      { error: "Could not validate evaluator" },
+      { error: "Could not retrieve persons" },
       { status: 500 }
     );
   }

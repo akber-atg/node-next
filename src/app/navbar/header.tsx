@@ -25,6 +25,8 @@ const navLinks: NavItem[] = [
   {label:"test pop up", href:"/test"},
    {label:"Add Alert", href:"/alerts-temp"},
    {label:"GET Alerts", href:"/alerts-temp/getall"},
+     {label:"view Rating", href:"/person/view"},
+    {label:"Add Rating", href:"/ratings"},
 ];
 
 export default function Navbar() {
