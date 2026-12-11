@@ -153,6 +153,7 @@ export default function PersonPage() {
             name="profile"
             rows={6}
             placeholder="Write your message here..."
+             onChange={() => handleInputChange("profile")}
             className={`${styles.textarea} ${activeErrors.profile ? styles.inputError : ""}`}
           />
           {activeErrors.profile && (
@@ -161,18 +162,23 @@ export default function PersonPage() {
         </div>
 
         <label>Select Category</label>
-
         <select
           name="categoryId"
           value={selectedCategry}
+          className={styles.select}
           onChange={(e) => setSelectedCategry(Number(e.target.value))}
         >
+           <option value="">-- Select Category --</option>
+
           {catogries.map((cat) => (
             <option key={cat.id} value={cat.id}>
               {cat.name}
             </option>
           ))}
         </select>
+                {activeErrors.categoryId && (
+            <span className={styles.errorText}>{activeErrors.categoryId}</span>
+          )}
 
         {/* Top-level server error banner if sending failed */}
         {state.message && !state.success && (

@@ -3,10 +3,11 @@
 
 import CategoriesRadio from "@/components/categoriesRadioBtns";
 import styles from "../person.module.css";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useMemo } from "react";
 import StarRating from "@/components/star_ratings";
 import { User } from "lucide-react";
-
+import router from "@/server/routes/api";
+import { useRouter } from "next/navigation";
 interface Question {
   question_id: number;
   description: string;
@@ -21,6 +22,7 @@ interface Categories {
 interface Person {
   person_id: number;
   name: string;
+  profile: string;
 }
 
 interface personRating {
@@ -45,9 +47,10 @@ export default function ViewPersonRating() {
   const [selectedCategoryId, setSelectedCategoryId] = useState<number | null>(null);
   const [hoveredRatingId, setHoveredRatingId] = useState<number | null>(null);
   const [selectedPersonId, setSelectedPersonId] = useState<number | null>(null);
-
+  const [selectedEvaluatorId, setSelectedEvaluatorId] = useState<number | null>(null);
   const [personRatings, setPersonRatings] = useState<personRating[]>([]);
   const [ratingLoading, setRatingLoading] = useState(false);
+  const [showSection, setShowSection] = useState(false);
 
   const [showQuestions, setShowQuestions] = useState(true);
 
@@ -57,7 +60,69 @@ export default function ViewPersonRating() {
     .filter((category) => category.category_id === selectedCategoryId)
     .flatMap((category) => category.questions);
 
-// Get Categories     
+  const router = useRouter();
+
+  const selectedPerson = persons.find((p) => p.person_id === selectedPersonId);
+
+  const ratingSummary = useMemo(() => {
+    return Object.values(
+      personRatings.reduce(
+        (acc, item) => {
+          if (!acc[item.evaluator_id]) {
+            acc[item.evaluator_id] = {
+              totalRating: 0,
+              totalQuestions: 0,
+            };
+          }
+
+          acc[item.evaluator_id].totalRating += Number(item.rating) || 0;
+          acc[item.evaluator_id].totalQuestions += 1;
+
+          return acc;
+        },
+        {} as Record<number, { totalRating: number; totalQuestions: number }>,
+      ),
+    );
+  }, [personRatings]);
+
+  const totalEvaluators = ratingSummary.length;
+
+  const overallRating =
+    totalEvaluators > 0
+      ? ratingSummary.reduce((sum, evaluator) => sum + evaluator.totalRating / evaluator.totalQuestions, 0) /
+        totalEvaluators
+      : 0;
+
+  const evaluatorSummary = useMemo(() => {
+    return Object.values(
+      personRatings.reduce(
+        (acc, item) => {
+          if (!acc[item.evaluator_id]) {
+            acc[item.evaluator_id] = {
+              evaluator_id: item.evaluator_id,
+              totalRating: 0,
+              totalQuestions: 0,
+            };
+          }
+
+          acc[item.evaluator_id].totalRating += Number(item.rating) || 0;
+          acc[item.evaluator_id].totalQuestions += 1;
+
+          return acc;
+        },
+        {} as Record<
+          number,
+          {
+            evaluator_id: number;
+            totalRating: number;
+            totalQuestions: number;
+          }
+        >,
+      ),
+    );
+  }, [personRatings]);
+
+  // Get Categories
   useEffect(() => {
     const fetchData = async () => {
       try {
@@ -76,6 +141,7 @@ export default function ViewPersonRating() {
 
   // get people in selected category
   useEffect(() => {
+    setShowSection(false);
     if (selectedCategoryId === null) return;
 
     const fetchPersons = async () => {
@@ -108,6 +174,7 @@ export default function ViewPersonRating() {
         throw new Error("Failed to fetch person ratings");
       }
 
+      setShowSection(true);
       const result = await response.json();
 
       setPersonRatings(result.data ?? []);
@@ -117,8 +184,6 @@ export default function ViewPersonRating() {
     } finally {
       setRatingLoading(false);
     }
-
-    
   };
 
   // Get Evaluator Details
@@ -154,30 +219,31 @@ export default function ViewPersonRating() {
       ) : (
         <p>No alerts available.</p>
       )}
+      <div className={styles["category-questions"]}>
+        <div className={styles["section-header"]}>
+          <h2>Questions({selectedQuestions.length})</h2>
 
-<div className={styles["category-questions"]}>
-  <div className={styles["section-header"]}>
-    <h2>Total Questions ({selectedQuestions.length})</h2>
+          <button
+            type="button"
+            onClick={() => setShowQuestions((prev) => !prev)}
+            className={styles["toggle-btn"]}
+            aria-expanded={showQuestions}
+            aria-label={showQuestions ? "Collapse questions" : "Expand questions"}
+          >
+            {showQuestions ? "−" : "+"}
+          </button>
+        </div>
 
-    <button
-      type="button"
-      onClick={() => setShowQuestions((prev) => !prev)}
-      className={styles["toggle-btn"]}
-      aria-expanded={showQuestions}
-      aria-label={showQuestions ? "Collapse questions" : "Expand questions"}
-    >
-      {showQuestions ? "−" : "+"}
-    </button>
-  </div>
+        {showQuestions && (
+          <div>
+            {selectedQuestions.map((question) => (
+              <p key={question.question_id}>{question.description}</p>
+            ))}
+          </div>
+        )}
+      </div>
 
-  {showQuestions && (
-    <div>
-      {selectedQuestions.map((question) => (
-        <p key={question.question_id}>{question.description}</p>
-      ))}
-    </div>
-  )}
-</div>
+      {/* Show  Persons in selected category */}
 
       <div className={styles["persons-list"]}>
         <h2>Persons</h2>
@@ -206,77 +272,155 @@ export default function ViewPersonRating() {
         )}
       </div>
 
-      <div className={styles["person-ratings"]}>
-        <h2>Person Ratings</h2>
+          {selectedPerson && (
+            <><span> Profile:</span>
+              <p>{selectedPerson.profile}</p>
+            </>
+          )}
 
-        {personRatings.length > 0 ? (
-          <table>
-            <thead>
-              <tr>
-                {/* <th>Rating ID</th> */}
-                <th>Evaluator</th>
-                {/* <th>Person ID</th> */}
-                <th>Question</th>
-                <th>Rating</th>
-                <th>Date</th>
-              </tr>
-            </thead>
 
-            <tbody>
-              {personRatings.map((item) => (
-                <tr key={item.rating_id}>
-                  {/* <td>{item.rating_id}</td> */}
+      {/* Display Ratings for selected person */}
 
-                  <td>
-                    <div
-                      className={styles["evaluator-tooltip-container"]}
-                      onMouseEnter={() => {
-                        setHoveredRatingId(item.rating_id);
-                        handleEvaluatorClick(item.evaluator_id);
-                      }}
-                      onMouseLeave={() => {
-                        setHoveredRatingId(null);
-                      }}
-                    >
-                      <button type="button" title="View evaluator details" className="question-btn">
-                        <User size={22} strokeWidth={1.5} />
-                      </button>
-
-                      {hoveredRatingId === item.rating_id && (
-                        <div className={styles["evaluator-tooltip"]}>
-                          {evaluators ? (
-                            <>
-                              <strong>{evaluators.name}</strong>
-                              <span>{evaluators.email}</span>
-                            </>
-                          ) : (
-                            <span>Loading...</span>
-                          )}
-                        </div>
-                      )}
-                    </div>
-                  </td>
-
-                  {/* <td>{item.person_id}</td> */}
-                  <td>{item.question_id}</td>
-                  <td>
-                    <StarRating value={item.rating} readOnly={true} size={20} />
-                  </td>
-                  <td> {new Date(item.created_date).toLocaleDateString("en-US")}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        ) : (
-          <p>No ratings available.</p>
+      <div className={styles["rating-summary"]}>
+        <h2>Overall Rating</h2>
+        <button type="button" onClick={() => router.push("/ratings")}>
+          Add Rating
+        </button>
+        {showSection && (
+          <>
+            <h3>{overallRating.toFixed(1)} / 5</h3>
+            <p>Based on {totalEvaluators} evaluators</p>
+          </>
         )}
       </div>
+      {/* Display Evaluator Summary and Ratings */}
+      <div className={styles["evaluator-summary"]}>
+        <h2>Evaluator Summary</h2>
+        {showSection && (
+          <>
+            <table>
+              <thead>
+                <tr>
+                  <th>Evaluator</th>
+                  <th>Total Rating</th>
+
+                  <th>Action</th>
+                </tr>
+              </thead>
+
+              <tbody>
+                {evaluatorSummary.map((evaluator) => (
+                  <tr key={evaluator.evaluator_id}>
+                    <td>
+                      {" "}
+                      <User size={22} strokeWidth={1.5} />
+                    </td>
+                    <td>
+                      {" "}
+                      <StarRating value={evaluator.totalRating} readOnly={true} size={20} />{" "}
+                    </td>
+                    {/* <td>{evaluator.totalQuestions}</td> */}
+                    <td>
+                      <button onClick={() => setSelectedEvaluatorId(evaluator.evaluator_id)}>View Details</button>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </>
+        )}
+      </div>
+      {selectedEvaluatorId !== null && (
+        <div className={styles["evaluator-details"]}>
+          <h2>Rating Details</h2>
+
+          {personRatings
+            .filter((item) => item.evaluator_id === selectedEvaluatorId)
+            .map((item) => (
+              <div key={item.rating_id}>
+                <p>Question ID: {item.question_id}</p>
+                <StarRating value={item.rating} readOnly={true} size={20} />
+              </div>
+            ))}
+
+          <button onClick={() => setSelectedEvaluatorId(null)}>Close Details</button>
+        </div>
+      )}
+      {showSection && (
+        <>
+          <div className={styles["person-ratings"]}>
+            <h2>Person Ratings</h2>
+
+            {personRatings.length > 0 ? (
+              <table>
+                <thead>
+                  <tr>
+                    {/* <th>Rating ID</th> */}
+                    <th>Evaluator</th>
+                    {/* <th>Person ID</th> */}
+                    <th>Question</th>
+                    <th>Rating</th>
+                    <th>Date</th>
+                  </tr>
+                </thead>
+
+                <tbody>
+                  {personRatings.map((item) => (
+                    <tr key={item.rating_id}>
+                      {/* <td>{item.rating_id}</td> */}
+
+                      <td>
+                        <div
+                          className={styles["evaluator-tooltip-container"]}
+                          onMouseEnter={() => {
+                            setHoveredRatingId(item.rating_id);
+                            handleEvaluatorClick(item.evaluator_id);
+                          }}
+                          onMouseLeave={() => {
+                            setHoveredRatingId(null);
+                          }}
+                        >
+                          <button type="button" title="View evaluator details" className="question-btn">
+                            <User size={22} strokeWidth={1.5} />
+                          </button>
+
+                          {hoveredRatingId === item.rating_id && (
+                            <div className={styles["evaluator-tooltip"]}>
+                              {evaluators ? (
+                                <>
+                                  <strong>{evaluators.name}</strong>
+                                  <span>{evaluators.email}</span>
+                                </>
+                              ) : (
+                                <span>Loading...</span>
+                              )}
+                            </div>
+                          )}
+                        </div>
+                      </td>
+
+                      {/* <td>{item.person_id}</td> */}
+                      <td>{item.question_id}</td>
+                      <td>
+                        <StarRating value={item.rating} readOnly={true} size={20} />
+                      </td>
+                      <td> {new Date(item.created_date).toLocaleDateString("en-US")}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            ) : (
+              <p>No ratings available.</p>
+            )}
+          </div>
+        </>
+      )}
       {/* {evaluators && (
         <div>
           {evaluators.name}, {evaluators.email}
         </div>
       )} */}
-      <div>selected category id: {selectedCategoryId}</div>
+      {/* <div>selected category id: {selectedCategoryId}</div> */}
     </div>
   );
 }
