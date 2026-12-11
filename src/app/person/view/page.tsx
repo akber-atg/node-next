@@ -5,6 +5,7 @@ import CategoriesRadio from "@/components/categoriesRadioBtns";
 import styles from "../person.module.css";
 import { useEffect, useState } from "react";
 import StarRating from "@/components/star_ratings";
+import { User } from "lucide-react";
 
 interface Question {
   question_id: number;
@@ -48,12 +49,15 @@ export default function ViewPersonRating() {
   const [personRatings, setPersonRatings] = useState<personRating[]>([]);
   const [ratingLoading, setRatingLoading] = useState(false);
 
+  const [showQuestions, setShowQuestions] = useState(true);
+
   const [loading, setLoading] = useState(true);
 
   const selectedQuestions = alertData
     .filter((category) => category.category_id === selectedCategoryId)
     .flatMap((category) => category.questions);
 
+// Get Categories     
   useEffect(() => {
     const fetchData = async () => {
       try {
@@ -70,6 +74,7 @@ export default function ViewPersonRating() {
     fetchData();
   }, []);
 
+  // get people in selected category
   useEffect(() => {
     if (selectedCategoryId === null) return;
 
@@ -92,6 +97,7 @@ export default function ViewPersonRating() {
     fetchPersons();
   }, [selectedCategoryId]);
 
+  // Get Ratings for selected person
   const fetchPersonRatings = async (personId: number) => {
     try {
       setRatingLoading(true);
@@ -111,8 +117,11 @@ export default function ViewPersonRating() {
     } finally {
       setRatingLoading(false);
     }
+
+    
   };
 
+  // Get Evaluator Details
   const handleEvaluatorClick = async (evaluatorId: number) => {
     try {
       const response = await fetch(`/api/evaluator/?evaluator_id=${evaluatorId}`);
@@ -146,13 +155,29 @@ export default function ViewPersonRating() {
         <p>No alerts available.</p>
       )}
 
-      <div className={styles["category-questions"]}>
-        <h2>Questions</h2>
+<div className={styles["category-questions"]}>
+  <div className={styles["section-header"]}>
+    <h2>Total Questions ({selectedQuestions.length})</h2>
 
-        {selectedQuestions.map((question) => (
-          <p key={question.question_id}>{question.description}</p>
-        ))}
-      </div>
+    <button
+      type="button"
+      onClick={() => setShowQuestions((prev) => !prev)}
+      className={styles["toggle-btn"]}
+      aria-expanded={showQuestions}
+      aria-label={showQuestions ? "Collapse questions" : "Expand questions"}
+    >
+      {showQuestions ? "−" : "+"}
+    </button>
+  </div>
+
+  {showQuestions && (
+    <div>
+      {selectedQuestions.map((question) => (
+        <p key={question.question_id}>{question.description}</p>
+      ))}
+    </div>
+  )}
+</div>
 
       <div className={styles["persons-list"]}>
         <h2>Persons</h2>
@@ -214,7 +239,7 @@ export default function ViewPersonRating() {
                       }}
                     >
                       <button type="button" title="View evaluator details" className="question-btn">
-                        ?
+                        <User size={22} strokeWidth={1.5} />
                       </button>
 
                       {hoveredRatingId === item.rating_id && (
