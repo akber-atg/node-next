@@ -4,6 +4,10 @@ import type { Metadata } from "next";
 import SalonJsonLd from "../components/SalonJsonLd";
 import { Playfair_Display } from "next/font/google";
 import Providers from "./providers";
+import "./gloabals.css";
+
+//css
+import "./gloabals.css";
 
 const playfair = Playfair_Display({
   subsets: ["latin"],
@@ -52,36 +56,21 @@ export default function RootLayout({
         />
       </head>
 
-      <body
-        style={{
-          margin: 0,
-          padding: 0,
-          minHeight: "100vh",
-          display: "flex",
-          flexDirection: "column",
-          fontFamily: "var(--font-playfair)",
-        }}
-      >
+      <body>
         <SalonJsonLd />
         {/* Sticky wrapper */}
-        <header
-          style={{
-            position: "sticky",
-            top: 0,
-            zIndex: 50,
-            backgroundColor: "#917070", // Required: prevents content from showing through
-            width: "100%",
-          }}
-        >
+        <header>
           <Navbar />
         </header>
 
         {/* Content grows normally */}
-        <main style={{ flex: 1, padding: "5px" }}>
-          <Providers>{children}</Providers>
+        <main className="page-container">
+          <div className="page-content">
+            <Providers>{children}</Providers>
+          </div>
         </main>
 
-        <Footer />
+        {/* <Footer /> */}
       </body>
     </html>
   );

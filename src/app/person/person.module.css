@@ -1,11 +1,4 @@
 /* Responsive 2-area layout: vertical on mobile, 2 columns on desktop */
-.wrapper {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 32px;
-  width: 100%;
-}
-
 
 .evaluator-tooltip-container {
   position: relative;
@@ -55,7 +48,7 @@
   color: #553b40;
   margin: 0 0 18px;
   padding-bottom: 12px;
-  border-bottom: 1px solid #e8d8d5;
+  /* border-bottom: 1px solid #e8d8d5; */
 }
 
 .category-questions p {
@@ -94,21 +87,6 @@
   color: #514448;
   margin-right: 12px;
 }
-
-.persons-list button {
-  padding: 10px 20px;
-  border: none;
-  border-radius: 6px;
-  background: #b47782;
-  color: white;
-  cursor: pointer;
-}
-
-.persons-list button:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-}
-
 
 .person-ratings {
   margin: 30px 0;
@@ -186,6 +164,125 @@
   padding: 10px 0;
 }
 
+.ratingSummary {
+  display: inline-flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  padding: 0.65rem 1rem;
+  background-color: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  color: #475569;
+}
+
+.ratingPart {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.3rem;
+}
+
+.highlightNumber {
+  font-size: 1.35rem;
+  font-weight: 700;
+  line-height: 1;
+  color: #2563eb; /* Same highlight color for both numbers */
+  font-variant-numeric: tabular-nums;
+}
+
+.divider {
+  color: #cbd5e1;
+}
+
+/* Main rating pill */
+.scoreBadge {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.25rem;
+  padding: 0.3rem 0.7rem;
+  background-color: #fef3c7;
+  border: 1px solid #fcd34d;
+  border-radius: 8px;
+}
+
+.scoreNumber {
+  font-size: 1.5rem;
+  font-weight: 800;
+  line-height: 1;
+  color: #b45309;
+  font-variant-numeric: tabular-nums;
+}
+
+.scoreMax {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #92400e;
+}
+
+/* Evaluator count text */
+.evaluatorText {
+  margin: 0;
+  font-size: 0.95rem;
+  color: #475569;
+}
+
+.evaluatorCount {
+  display: inline-block;
+  padding: 0.1rem 0.45rem;
+  font-weight: 700;
+  color: #1e293b;
+  background-color: #e2e8f0;
+  border-radius: 6px;
+  font-variant-numeric: tabular-nums;
+}
+
+.evaluator-details {
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  overflow: hidden;
+  background-color: #ffffff;
+  margin-top: 1rem;
+  margin-bottom: 1rem;
+}
+
+/* Match your existing h2 styling in .section-header */
+.section-header h5 {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: #1e293b;
+}
+
+/* Expanded rating list wrapper */
+.evaluator-details > div:last-child:not(.section-header) {
+  padding: 0.75rem 1rem;
+  border-top: 1px solid #e2e8f0;
+}
+
+/* Individual question + star rating row */
+.evaluator-details > div:last-child:not(.section-header) > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.65rem 0;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.evaluator-details > div:last-child:not(.section-header) > div:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.evaluator-details > div:last-child:not(.section-header) > div:first-child {
+  padding-top: 0;
+}
+
+.evaluator-details p {
+  margin: 0;
+  color: #334155;
+}
 /* Mobile responsiveness */
 @media (max-width: 600px) {
   .person-ratings {
@@ -234,7 +331,6 @@
     padding: 10px 8px 10px 26px;
   }
 }
-
 
 @media (min-width: 900px) {
   .wrapper {
@@ -307,13 +403,21 @@
   outline: none;
 }
 
+@media (min-width: 1024px) {
+  .input {
+    width: 25%;
+  }
+  .select {
+    width: 25%;
+  }
+}
+
 .select:focus {
   border-color: #d1aab0;
   box-shadow: 0 0 0 2px rgba(209, 170, 176, 0.2);
 }
 
 /* form elements */
-
 
 .submitBtn {
   padding: 12px 24px;
@@ -346,7 +450,7 @@
 
 .contactDetails p {
   margin: 0;
-  color:pink !important;
+  color: pink !important;
 }
 
 .mapFrame {

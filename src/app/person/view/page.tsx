@@ -2,12 +2,18 @@
 "use client";
 
 import CategoriesRadio from "@/components/categoriesRadioBtns";
+import Questions from "./component-questions";
+import Profile from "./component-profile";
+import EvaluatorSummaryTable from "./component-evaluator-summary";
+import RatingDetails from "./component-rating-details";
 import styles from "../person.module.css";
 import { useEffect, useState, useMemo } from "react";
 import StarRating from "@/components/star_ratings";
 import { User } from "lucide-react";
 import router from "@/server/routes/api";
 import { useRouter } from "next/navigation";
+import Link from "next/link";
+
 interface Question {
   question_id: number;
   description: string;
@@ -41,18 +47,25 @@ interface evaluator {
 }
 
 export default function ViewPersonRating() {
+  const [selectedCategoryId, setSelectedCategoryId] = useState<number | null>(
+    null,
+  );
+
   const [alertData, setAlertData] = useState<Categories[]>([]);
   const [persons, setPersons] = useState<Person[]>([]);
   const [evaluators, setEvaluators] = useState<evaluator | null>(null);
-  const [selectedCategoryId, setSelectedCategoryId] = useState<number | null>(null);
+
   const [hoveredRatingId, setHoveredRatingId] = useState<number | null>(null);
   const [selectedPersonId, setSelectedPersonId] = useState<number | null>(null);
-  const [selectedEvaluatorId, setSelectedEvaluatorId] = useState<number | null>(null);
+  const [selectedEvaluatorId, setSelectedEvaluatorId] = useState<number | null>(
+    null,
+  );
   const [personRatings, setPersonRatings] = useState<personRating[]>([]);
   const [ratingLoading, setRatingLoading] = useState(false);
   const [showSection, setShowSection] = useState(false);
 
-  const [showQuestions, setShowQuestions] = useState(true);
+  const [showQuestions, setShowQuestions] = useState(false);
+  const [showRatingDetails, setShowRatingDetails] = useState(false);
 
   const [loading, setLoading] = useState(true);
 
@@ -89,8 +102,11 @@ export default function ViewPersonRating() {
 
   const overallRating =
     totalEvaluators > 0
-      ? ratingSummary.reduce((sum, evaluator) => sum + evaluator.totalRating / evaluator.totalQuestions, 0) /
-        totalEvaluators
+      ? ratingSummary.reduce(
+          (sum, evaluator) =>
+            sum + evaluator.totalRating / evaluator.totalQuestions,
+          0,
+        ) / totalEvaluators
       : 0;
 
   const evaluatorSummary = useMemo(() => {
@@ -146,7 +162,9 @@ export default function ViewPersonRating() {
 
     const fetchPersons = async () => {
       try {
-        const response = await fetch(`/api/person?categoryId=${selectedCategoryId}`);
+        const response = await fetch(
+          `/api/person?categoryId=${selectedCategoryId}`,
+        );
 
         if (!response.ok) {
           throw new Error("Failed to fetch persons");
@@ -189,7 +207,9 @@ export default function ViewPersonRating() {
   // Get Evaluator Details
   const handleEvaluatorClick = async (evaluatorId: number) => {
     try {
-      const response = await fetch(`/api/evaluator/?evaluator_id=${evaluatorId}`);
+      const response = await fetch(
+        `/api/evaluator/?evaluator_id=${evaluatorId}`,
+      );
 
       if (!response.ok) {
         throw new Error("Failed to fetch evaluator details");
@@ -204,55 +224,47 @@ export default function ViewPersonRating() {
     }
   };
 
+  const handlePersonChangeClick = async (personId: number | null) => {
+    setSelectedPersonId(personId);
+    if (personId !== null) {
+      await fetchPersonRatings(personId);
+    }
+  };
+
   return (
     <div>
-      <h1>View Person Rating</h1>
+      <h3>View Rating</h3>
       {loading ? (
         <p>Loading categories...</p>
       ) : alertData.length > 0 ? (
         <CategoriesRadio
           categories={alertData}
           onChange={(id) => {
+            setPersonRatings([]);
+            setSelectedPersonId(null);
             setSelectedCategoryId(id);
           }}
         />
       ) : (
         <p>No alerts available.</p>
       )}
-      <div className={styles["category-questions"]}>
-        <div className={styles["section-header"]}>
-          <h2>Questions({selectedQuestions.length})</h2>
 
-          <button
-            type="button"
-            onClick={() => setShowQuestions((prev) => !prev)}
-            className={styles["toggle-btn"]}
-            aria-expanded={showQuestions}
-            aria-label={showQuestions ? "Collapse questions" : "Expand questions"}
-          >
-            {showQuestions ? "−" : "+"}
-          </button>
-        </div>
-
-        {showQuestions && (
-          <div>
-            {selectedQuestions.map((question) => (
-              <p key={question.question_id}>{question.description}</p>
-            ))}
-          </div>
-        )}
-      </div>
+      <Questions questions={selectedQuestions} />
 
       {/* Show  Persons in selected category */}
 
       <div className={styles["persons-list"]}>
-        <h2>Persons</h2>
+        <h6>Choose a Person</h6>
 
         {persons.length > 0 ? (
           <>
             <select
               value={selectedPersonId ?? ""}
-              onChange={(e) => setSelectedPersonId(e.target.value ? Number(e.target.value) : null)}
+              onChange={(e) =>
+                handlePersonChangeClick(
+                  e.target.value ? Number(e.target.value) : null,
+                )
+              }
             >
               <option value="">-- Select Person --</option>
 
@@ -263,164 +275,58 @@ export default function ViewPersonRating() {
               ))}
             </select>
 
-            <button disabled={selectedPersonId === null} onClick={() => fetchPersonRatings(selectedPersonId!)}>
-              View Rating
-            </button>
+            <Link href="/ratings" className="btn btn-info">
+              Add New Ratings
+            </Link>
           </>
         ) : (
           <p>No persons found.</p>
         )}
       </div>
-
-          {selectedPerson && (
-            <><span> Profile:</span>
-              <p>{selectedPerson.profile}</p>
-            </>
-          )}
-
+      {selectedPerson && (
+        <Profile
+          profile={selectedPerson.profile}
+          imageUrl="
+          /images/profile-default.png"
+        />
+      )}
 
       {/* Display Ratings for selected person */}
 
       <div className={styles["rating-summary"]}>
-        <h2>Overall Rating</h2>
-        <button type="button" onClick={() => router.push("/ratings")}>
-          Add Rating
-        </button>
+        <h5>Overall Rating</h5>
         {showSection && (
-          <>
-            <h3>{overallRating.toFixed(1)} / 5</h3>
-            <p>Based on {totalEvaluators} evaluators</p>
-          </>
-        )}
-      </div>
-      {/* Display Evaluator Summary and Ratings */}
-      <div className={styles["evaluator-summary"]}>
-        <h2>Evaluator Summary</h2>
-        {showSection && (
-          <>
-            <table>
-              <thead>
-                <tr>
-                  <th>Evaluator</th>
-                  <th>Total Rating</th>
+          <div className={styles.ratingSummary}>
+            <span className={styles.ratingPart}>
+              <span className={styles.highlightNumber}>
+                {overallRating.toFixed(1)}
+              </span>{" "}
+              / 5
+            </span>
 
-                  <th>Action</th>
-                </tr>
-              </thead>
+            <span className={styles.divider}>•</span>
 
-              <tbody>
-                {evaluatorSummary.map((evaluator) => (
-                  <tr key={evaluator.evaluator_id}>
-                    <td>
-                      {" "}
-                      <User size={22} strokeWidth={1.5} />
-                    </td>
-                    <td>
-                      {" "}
-                      <StarRating value={evaluator.totalRating} readOnly={true} size={20} />{" "}
-                    </td>
-                    {/* <td>{evaluator.totalQuestions}</td> */}
-                    <td>
-                      <button onClick={() => setSelectedEvaluatorId(evaluator.evaluator_id)}>View Details</button>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </>
-        )}
-      </div>
-      {selectedEvaluatorId !== null && (
-        <div className={styles["evaluator-details"]}>
-          <h2>Rating Details</h2>
-
-          {personRatings
-            .filter((item) => item.evaluator_id === selectedEvaluatorId)
-            .map((item) => (
-              <div key={item.rating_id}>
-                <p>Question ID: {item.question_id}</p>
-                <StarRating value={item.rating} readOnly={true} size={20} />
-              </div>
-            ))}
-
-          <button onClick={() => setSelectedEvaluatorId(null)}>Close Details</button>
-        </div>
-      )}
-      {showSection && (
-        <>
-          <div className={styles["person-ratings"]}>
-            <h2>Person Ratings</h2>
-
-            {personRatings.length > 0 ? (
-              <table>
-                <thead>
-                  <tr>
-                    {/* <th>Rating ID</th> */}
-                    <th>Evaluator</th>
-                    {/* <th>Person ID</th> */}
-                    <th>Question</th>
-                    <th>Rating</th>
-                    <th>Date</th>
-                  </tr>
-                </thead>
-
-                <tbody>
-                  {personRatings.map((item) => (
-                    <tr key={item.rating_id}>
-                      {/* <td>{item.rating_id}</td> */}
-
-                      <td>
-                        <div
-                          className={styles["evaluator-tooltip-container"]}
-                          onMouseEnter={() => {
-                            setHoveredRatingId(item.rating_id);
-                            handleEvaluatorClick(item.evaluator_id);
-                          }}
-                          onMouseLeave={() => {
-                            setHoveredRatingId(null);
-                          }}
-                        >
-                          <button type="button" title="View evaluator details" className="question-btn">
-                            <User size={22} strokeWidth={1.5} />
-                          </button>
-
-                          {hoveredRatingId === item.rating_id && (
-                            <div className={styles["evaluator-tooltip"]}>
-                              {evaluators ? (
-                                <>
-                                  <strong>{evaluators.name}</strong>
-                                  <span>{evaluators.email}</span>
-                                </>
-                              ) : (
-                                <span>Loading...</span>
-                              )}
-                            </div>
-                          )}
-                        </div>
-                      </td>
-
-                      {/* <td>{item.person_id}</td> */}
-                      <td>{item.question_id}</td>
-                      <td>
-                        <StarRating value={item.rating} readOnly={true} size={20} />
-                      </td>
-                      <td> {new Date(item.created_date).toLocaleDateString("en-US")}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            ) : (
-              <p>No ratings available.</p>
-            )}
+            <span className={styles.ratingPart}>
+              Based on{" "}
+              <span className={styles.highlightNumber}>{totalEvaluators}</span>{" "}
+              {totalEvaluators === 1 ? "evaluator" : "evaluators"}
+            </span>
           </div>
-        </>
-      )}
-      {/* {evaluators && (
-        <div>
-          {evaluators.name}, {evaluators.email}
-        </div>
-      )} */}
-      {/* <div>selected category id: {selectedCategoryId}</div> */}
+        )}
+      </div>
+
+      {/* Display Evaluator Summary and Ratings */}
+
+      <EvaluatorSummaryTable
+        evaluatorSummary={evaluatorSummary}
+        onSelectEvaluator={setSelectedEvaluatorId}
+      />
+
+      <RatingDetails
+        personRatings={personRatings}
+        selectedEvaluatorId={selectedEvaluatorId}
+        questions={selectedQuestions}
+      />
     </div>
   );
 }

@@ -1,5 +1,5 @@
 .categories-radio {
-  border: 1px solid #d6d6d6;
+  border: 1px solid #c27878;
   border-radius: 8px;
   padding: 20px;
   margin: 15px 0;
@@ -12,7 +12,7 @@
   padding: 0 10px;
   font-size: 15px;
   font-weight: 600;
-  color: #444;
+  color: #dbc477;
 }
 
 .categories-radio label {
@@ -21,9 +21,10 @@
   gap: 8px;
   cursor: pointer;
   font-size: 14px;
+  color: red;
 }
 
 .categories-radio input[type="radio"] {
-  accent-color: #b76e79;
+  accent-color: #0d9c49;
   cursor: pointer;
 }

@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-import styles from "./categoriesRadioBtns.module.css";
+import "./categoriesRadioBtns.css";
 
 interface Categories {
   category_id: number;
@@ -12,7 +12,10 @@ interface CategoriesRadioProps {
   onChange: (categoryId: number) => void;
 }
 
-export default function CategoriesRadio({ categories, onChange }: CategoriesRadioProps) {
+export default function CategoriesRadio({
+  categories,
+  onChange,
+}: CategoriesRadioProps) {
   const [selectedId, setSelectedId] = useState<number | null>(null);
 
   const handleChange = (id: number) => {

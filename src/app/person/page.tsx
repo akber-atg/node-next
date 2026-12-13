@@ -101,6 +101,7 @@ export default function PersonPage() {
   const activeErrors = { ...clientErrors, ...state.errors };
   return (
     <div className={styles.wrapper}>
+      <h4>Add Person</h4>
       <form
         action={formAction}
         onSubmit={handleClientSubmit}
@@ -153,7 +154,7 @@ export default function PersonPage() {
             name="profile"
             rows={6}
             placeholder="Write your message here..."
-             onChange={() => handleInputChange("profile")}
+            onChange={() => handleInputChange("profile")}
             className={`${styles.textarea} ${activeErrors.profile ? styles.inputError : ""}`}
           />
           {activeErrors.profile && (
@@ -168,7 +169,7 @@ export default function PersonPage() {
           className={styles.select}
           onChange={(e) => setSelectedCategry(Number(e.target.value))}
         >
-           <option value="">-- Select Category --</option>
+          <option value="">-- Select Category --</option>
 
           {catogries.map((cat) => (
             <option key={cat.id} value={cat.id}>
@@ -176,9 +177,9 @@ export default function PersonPage() {
             </option>
           ))}
         </select>
-                {activeErrors.categoryId && (
-            <span className={styles.errorText}>{activeErrors.categoryId}</span>
-          )}
+        {activeErrors.categoryId && (
+          <span className={styles.errorText}>{activeErrors.categoryId}</span>
+        )}
 
         {/* Top-level server error banner if sending failed */}
         {state.message && !state.success && (

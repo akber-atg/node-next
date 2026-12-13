@@ -9,34 +9,69 @@ import DirectContact from "../../components/direct_contact";
 
 interface NavItem {
   label: string;
-  href: string;
+  href?: string;
+  children?: { label: string; href: string }[];
 }
 
 const navLinks: NavItem[] = [
   { label: "Home", href: "/" },
-  { label: "Gallery", href: "/gallery" },
-  { label: "Contact Us", href: "/contactus" },
-  { label: "Booking ZOD", href: "/booking" },
   { label: "Services", href: "/services" },
-  { label: "Server Images", href: "/getServerImages" },
-  { label: "Photo Light Gallery", href: "/photogallery" },
-  { label: "view coupons", href: "/coupon/list" },
-  { label: "Add coupons", href: "/coupon" },
-  {label:"test pop up", href:"/test"},
-   {label:"Add Alert", href:"/alerts-temp"},
-   {label:"GET Alerts", href:"/alerts-temp/getall"},
-      {label:"Add Person", href:"/person"},
-     {label:"view Rating", href:"/person/view"},
-    {label:"Add Rating", href:"/ratings"},
+  { label: "Booking ZOD", href: "/booking" },
+  {
+    label: "Galleries",
+    children: [
+      { label: "Gallery", href: "/gallery" },
+      { label: "Server Images", href: "/getServerImages" },
+      { label: "Photo Light Gallery", href: "/photogallery" },
+    ],
+  },
+  {
+    label: "Coupons",
+    children: [
+      { label: "View Coupons", href: "/coupon/list" },
+      { label: "Add Coupons", href: "/coupon" },
+    ],
+  },
+  {
+    label: "Alerts",
+    children: [
+      { label: "GET Alerts", href: "/alerts-temp/getall" },
+      { label: "Add Alert", href: "/alerts-temp" },
+    ],
+  },
+  {
+    label: "Ratings & People",
+    children: [
+      { label: "Add Person", href: "/person" },
+      { label: "View Rating", href: "/person/view" },
+      { label: "Add Rating", href: "/ratings" },
+    ],
+  },
+  { label: "Test Pop Up", href: "/test" },
+  { label: "Contact Us", href: "/contactus" },
 ];
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
+  const [openSubMenu, setOpenSubMenu] = useState<string | null>(null);
   const pathname = usePathname();
 
-  // Close mobile drawer when a link is clicked
   const handleLinkClick = () => {
     setIsOpen(false);
+    setOpenSubMenu(null);
+  };
+
+  const toggleSubMenu = (label: string) => {
+    setOpenSubMenu((prev) => (prev === label ? null : label));
+  };
+
+  // Highlight parent if its own href matches OR any child href matches
+  const isItemActive = (item: NavItem) => {
+    if (item.href && pathname === item.href) return true;
+    if (item.children) {
+      return item.children.some((child) => pathname === child.href);
+    }
+    return false;
   };
 
   return (
@@ -48,24 +83,63 @@ export default function Navbar() {
           MyApp
         </Link>
 
-        {/* Desktop List (Hidden on mobile via CSS) */}
+        {/* Desktop List */}
         <ul className={styles.desktopList}>
-          {navLinks.map((link) => {
-            const isActive = pathname === link.href;
+          {navLinks.map((item) => {
+            const active = isItemActive(item);
+
+            if (item.children) {
+              return (
+                <li key={item.label} className={styles.dropdownItem}>
+                  <button
+                    type="button"
+                    className={`${styles.navLink} ${styles.dropdownTrigger} ${
+                      active ? styles.navLinkActive : ""
+                    }`}
+                    aria-expanded={openSubMenu === item.label}
+                    onClick={() => toggleSubMenu(item.label)}
+                  >
+                    {item.label} <span className={styles.caret}>▾</span>
+                  </button>
+
+                  <ul className={styles.dropdownMenu}>
+                    {item.children.map((sub) => {
+                      const subActive = pathname === sub.href;
+                      return (
+                        <li key={sub.href}>
+                          <Link
+                            href={sub.href}
+                            onClick={handleLinkClick}
+                            className={`${styles.dropdownLink} ${
+                              subActive ? styles.navLinkActive : ""
+                            }`}
+                          >
+                            {sub.label}
+                          </Link>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </li>
+              );
+            }
+
             return (
-              <li key={link.href}>
+              <li key={item.href}>
                 <Link
-                  href={link.href}
-                  className={`${styles.navLink} ${isActive ? styles.navLinkActive : ""}`}
+                  href={item.href!}
+                  className={`${styles.navLink} ${
+                    active ? styles.navLinkActive : ""
+                  }`}
                 >
-                  {link.label}
+                  {item.label}
                 </Link>
               </li>
             );
           })}
         </ul>
 
-        {/* Hamburger Button (Hidden on desktop via CSS) */}
+        {/* Hamburger Button */}
         <button
           type="button"
           className={styles.hamburger}
@@ -80,18 +154,59 @@ export default function Navbar() {
       {/* Mobile Drawer */}
       {isOpen && (
         <div className={styles.mobileMenu}>
-          
           <ul className={styles.mobileList}>
-            {navLinks.map((link) => {
-              const isActive = pathname === link.href;
+            {navLinks.map((item) => {
+              const active = isItemActive(item);
+
+              if (item.children) {
+                const isExpanded = openSubMenu === item.label;
+                return (
+                  <li key={item.label} className={styles.mobileItem}>
+                    <button
+                      type="button"
+                      onClick={() => toggleSubMenu(item.label)}
+                      className={`${styles.mobileLink} ${styles.mobileSubTrigger} ${
+                        active ? styles.mobileLinkActive : ""
+                      }`}
+                    >
+                      <span>{item.label}</span>
+                      <span>{isExpanded ? "▴" : "▾"}</span>
+                    </button>
+
+                    {isExpanded && (
+                      <ul className={styles.mobileSubList}>
+                        {item.children.map((sub) => {
+                          const subActive = pathname === sub.href;
+                          return (
+                            <li key={sub.href}>
+                              <Link
+                                href={sub.href}
+                                onClick={handleLinkClick}
+                                className={`${styles.mobileSubLink} ${
+                                  subActive ? styles.mobileLinkActive : ""
+                                }`}
+                              >
+                                {sub.label}
+                              </Link>
+                            </li>
+                          );
+                        })}
+                      </ul>
+                    )}
+                  </li>
+                );
+              }
+
               return (
-                <li key={link.href} className={styles.mobileItem}>
+                <li key={item.href} className={styles.mobileItem}>
                   <Link
-                    href={link.href}
+                    href={item.href!}
                     onClick={handleLinkClick}
-                    className={`${styles.mobileLink} ${isActive ? styles.mobileLinkActive : ""}`}
+                    className={`${styles.mobileLink} ${
+                      active ? styles.mobileLinkActive : ""
+                    }`}
                   >
-                    {link.label}
+                    {item.label}
                   </Link>
                 </li>
               );
