@@ -23,14 +23,12 @@ interface RatingDetailsProps {
   personRatings: PersonRating[];
   selectedEvaluatorId: number | null;
   questions: Question[];
-  onClose?: () => void;
 }
 
 export default function RatingDetails({
   personRatings,
   selectedEvaluatorId,
   questions,
-  onClose,
 }: RatingDetailsProps) {
   const [showDetails, setShowDetails] = useState(true);
 
@@ -77,20 +75,12 @@ export default function RatingDetails({
                       ? question.description
                       : `Question #${item.question_id}`}
                   </p>
-                  <StarRating value={item.rating} readOnly={true} size={20} />
+                  <span className="rating-stars">
+                    <StarRating value={item.rating} readOnly={true} size={20} />
+                  </span>
                 </div>
               );
             })
-          )}
-
-          {onClose && (
-            <button
-              type="button"
-              className="btn btn-secondary btn-sm"
-              onClick={onClose}
-            >
-              Close Details
-            </button>
           )}
         </div>
       )}

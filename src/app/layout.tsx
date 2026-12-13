@@ -70,7 +70,7 @@ export default function RootLayout({
           </div>
         </main>
 
-        {/* <Footer /> */}
+        <Footer />
       </body>
     </html>
   );

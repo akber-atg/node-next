@@ -1,7 +1,7 @@
 // // app/contact/page.tsx
 "use client";
 
-import CategoriesRadio from "@/components/categoriesRadioBtns";
+import CategoriesRadio from "@/app/person/view/categoriesRadioBtns";
 import Questions from "./component-questions";
 import Profile from "./component-profile";
 import EvaluatorSummaryTable from "./component-evaluator-summary";

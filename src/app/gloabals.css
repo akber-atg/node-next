@@ -195,7 +195,7 @@ header {
 .page-content {
   width: 100%;
   margin: 0 auto;
-  border: solid 1px green;
+  /* border: solid 1px green; */
 }
 
 /* Larger screens */
@@ -203,6 +203,6 @@ header {
   .page-container {
     width: 80%;
     margin: 0 auto;
-    border: solid 1px red;
+    /* border: solid 1px red; */
   }
 }
