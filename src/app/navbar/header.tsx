@@ -40,14 +40,14 @@ const navLinks: NavItem[] = [
     ],
   },
   {
-    label: "Ratings & People",
+    label: "Ratings",
     children: [
       { label: "Add Person", href: "/person" },
       { label: "View Rating", href: "/person/view" },
       { label: "Add Rating", href: "/ratings" },
     ],
   },
-  { label: "Test Pop Up", href: "/test" },
+  { label: "Sandbox", href: "/test" },
   { label: "Contact Us", href: "/contactus" },
 ];
 

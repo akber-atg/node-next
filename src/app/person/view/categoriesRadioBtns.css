@@ -1,26 +1,13 @@
 .categories-radio {
-  border: 1px solid #e2e8f0;
-  border-radius: 12px;
   padding: 1.1rem 1.25rem 1.25rem;
   margin: 1rem 0;
   display: flex;
   flex-wrap: wrap;
   gap: 0.75rem;
-  background-color: #ffffff;
+  background-color: white;
   box-shadow:
     0 1px 3px rgba(15, 23, 42, 0.04),
     0 4px 12px rgba(15, 23, 42, 0.03);
-}
-
-.categories-radio legend {
-  padding: 0.2rem 0.75rem;
-  font-size: 0.95rem;
-  font-weight: 600;
-  letter-spacing: -0.01em;
-  color: #0f172a;
-  background-color: #f8fafc;
-  border: 1px solid #e2e8f0;
-  border-radius: 9999px;
 }
 
 /* Interactive pill button for each radio option */

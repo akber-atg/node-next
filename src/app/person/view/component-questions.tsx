@@ -16,8 +16,8 @@ export default function Questions({ questions }: QuestionsProps) {
   const [showQuestions, setShowQuestions] = useState(false);
 
   return (
-    <fieldset className="category-questions">
-      <legend className="section-legend">
+    <fieldset className="category-questions legend-section-border">
+      <legend>
         <span>Questions ({questions.length})</span>
 
         <button

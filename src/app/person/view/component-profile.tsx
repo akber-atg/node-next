@@ -12,8 +12,8 @@ export default function Profile({ profile, imageUrl }: ProfileProps) {
   const [showProfile, setShowProfile] = useState(true);
 
   return (
-    <fieldset className="profile-box">
-      <legend className="section-legend">
+    <fieldset className="profile-box legend-section-border">
+      <legend>
         <span>Profile</span>
 
         <button

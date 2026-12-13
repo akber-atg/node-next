@@ -1,22 +1,10 @@
 .profile-box {
-  border: 1px solid #cbd5e1;
-  border-radius: 8px;
   padding: 0.75rem 1rem 1rem;
   margin: 0 0 1rem 0;
   background-color: #ffffff;
 }
 
-.section-legend {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.6rem;
-  padding: 0 0.5rem;
-  font-size: 1rem;
-  font-weight: 600;
-  color: #1e293b;
-}
-
-.toggle-btn {
+/* .toggle-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -35,7 +23,7 @@
 .toggle-btn:hover {
   background-color: #e2e8f0;
   border-color: #94a3b8;
-}
+} */
 
 /* Small screens: full-width image on top, text underneath */
 .profile-content {

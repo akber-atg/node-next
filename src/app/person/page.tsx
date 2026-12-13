@@ -2,7 +2,7 @@
 "use client";
 
 import styles from "./person.module.css";
-import { useActionState, useState } from "react";
+import { useActionState, useState, useEffect } from "react";
 
 import {
   personAction,
@@ -18,28 +18,9 @@ import {
 type FieldName = keyof PersonFormData;
 
 interface Category {
-  id: number;
+  category_id: number;
   name: string;
 }
-
-const catogries: Category[] = [
-  {
-    id: 1,
-    name: "Soccer",
-  },
-  {
-    id: 2,
-    name: "Hockey",
-  },
-  {
-    id: 3,
-    name: "Cricket",
-  },
-  {
-    id: 4,
-    name: "Wrestling",
-  },
-];
 
 const initialState: ActionResponse = {
   success: false,
@@ -50,10 +31,28 @@ export default function PersonPage() {
     personAction,
     initialState,
   );
-  const [selectedCategry, setSelectedCategry] = useState<number>(1);
+  const [selectedCategry, setSelectedCategry] = useState<number | null>(null);
   const [clientErrors, setClientErrors] = useState<Record<string, string>>({});
+  const [categories, setCategories] = useState<Category[]>([]);
+  const [loading, setLoading] = useState(true);
 
   // const [captchaToken, setCaptchaToken] = useState("");
+
+  useEffect(() => {
+    const fetchData = async () => {
+      try {
+        const response = await fetch(`/api/categories`);
+
+        const result = await response.json();
+
+        setCategories(result.data ?? []);
+      } catch (error) {
+      } finally {
+        setLoading(false);
+      }
+    };
+    fetchData();
+  }, []);
 
   function handleClientSubmit(e: React.FormEvent<HTMLFormElement>) {
     // if (!captchaToken) {
@@ -108,7 +107,7 @@ export default function PersonPage() {
         className={styles.form}
       >
         {/* Top row: 3 columns */}
-        <div className={styles.topRow}>
+        <div className={styles.topRow1}>
           <div>
             <label htmlFor="firstName" className={styles.label}>
               First Name
@@ -165,14 +164,14 @@ export default function PersonPage() {
         <label>Select Category</label>
         <select
           name="categoryId"
-          value={selectedCategry}
+          value={selectedCategry ?? ""}
           className={styles.select}
           onChange={(e) => setSelectedCategry(Number(e.target.value))}
         >
           <option value="">-- Select Category --</option>
 
-          {catogries.map((cat) => (
-            <option key={cat.id} value={cat.id}>
+          {categories.map((cat) => (
+            <option key={cat.category_id} value={cat.category_id}>
               {cat.name}
             </option>
           ))}

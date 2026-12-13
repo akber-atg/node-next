@@ -8,9 +8,6 @@ import EvaluatorSummaryTable from "./component-evaluator-summary";
 import RatingDetails from "./component-rating-details";
 import styles from "../person.module.css";
 import { useEffect, useState, useMemo } from "react";
-import StarRating from "@/components/star_ratings";
-import { User } from "lucide-react";
-import router from "@/server/routes/api";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 
@@ -53,9 +50,9 @@ export default function ViewPersonRating() {
 
   const [alertData, setAlertData] = useState<Categories[]>([]);
   const [persons, setPersons] = useState<Person[]>([]);
-  const [evaluators, setEvaluators] = useState<evaluator | null>(null);
+  const [evaluator, setEvaluator] = useState<evaluator | null>(null);
 
-  const [hoveredRatingId, setHoveredRatingId] = useState<number | null>(null);
+  // const [hoveredRatingId, setHoveredRatingId] = useState<number | null>(null);
   const [selectedPersonId, setSelectedPersonId] = useState<number | null>(null);
   const [selectedEvaluatorId, setSelectedEvaluatorId] = useState<number | null>(
     null,
@@ -64,8 +61,8 @@ export default function ViewPersonRating() {
   const [ratingLoading, setRatingLoading] = useState(false);
   const [showSection, setShowSection] = useState(false);
 
-  const [showQuestions, setShowQuestions] = useState(false);
-  const [showRatingDetails, setShowRatingDetails] = useState(false);
+  // const [showQuestions, setShowQuestions] = useState(false);
+  // const [showRatingDetails, setShowRatingDetails] = useState(false);
 
   const [loading, setLoading] = useState(true);
 
@@ -205,24 +202,29 @@ export default function ViewPersonRating() {
   };
 
   // Get Evaluator Details
-  const handleEvaluatorClick = async (evaluatorId: number) => {
-    try {
-      const response = await fetch(
-        `/api/evaluator/?evaluator_id=${evaluatorId}`,
-      );
 
-      if (!response.ok) {
-        throw new Error("Failed to fetch evaluator details");
+  useEffect(() => {
+    const fetchEvaluator = async () => {
+      try {
+        const response = await fetch(
+          `/api/evaluator/?evaluator_id=${selectedEvaluatorId}`,
+        );
+
+        if (!response.ok) {
+          throw new Error("Failed to fetch evaluator details");
+        }
+
+        const result = await response.json();
+
+        setEvaluator(result[0] ?? null);
+      } catch (error) {
+        console.error("Error fetching evaluator details:", error);
+        setEvaluator(null);
       }
+    };
 
-      const result = await response.json();
-
-      setEvaluators(result[0] ?? null);
-    } catch (error) {
-      console.error("Error fetching evaluator details:", error);
-      setEvaluators(null);
-    }
-  };
+    fetchEvaluator();
+  }, [selectedEvaluatorId]);
 
   const handlePersonChangeClick = async (personId: number | null) => {
     setSelectedPersonId(personId);
@@ -301,7 +303,7 @@ export default function ViewPersonRating() {
               <span className={styles.highlightNumber}>
                 {overallRating.toFixed(1)}
               </span>{" "}
-              / 5
+              <span className={styles.highlightNumber}>/ 5</span>
             </span>
 
             <span className={styles.divider}>•</span>
@@ -323,6 +325,7 @@ export default function ViewPersonRating() {
       />
 
       <RatingDetails
+        evaluator={evaluator}
         personRatings={personRatings}
         selectedEvaluatorId={selectedEvaluatorId}
         questions={selectedQuestions}

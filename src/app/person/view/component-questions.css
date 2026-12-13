@@ -1,24 +1,10 @@
 .category-questions {
-  border: 1px solid #e2e8f0;
-  border-radius: 12px;
   padding: 1rem 1.25rem 1.25rem;
   margin: 0 0 1.25rem 0;
   background-color: #ffffff;
   box-shadow:
     0 1px 3px rgba(15, 23, 42, 0.04),
     0 4px 12px rgba(15, 23, 42, 0.03);
-}
-
-.category-questions:hover {
-  border-color: #cbd5e1;
-}
-
-/* Pill-style legend matching .categories-radio and .rating-details-box */
-.section-legend {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0 0.25rem;
 }
 
 .section-legend span {
@@ -30,41 +16,6 @@
   background-color: #f8fafc;
   border: 1px solid #e2e8f0;
   border-radius: 9999px;
-}
-
-/* Circular tactile + / − button inside the legend */
-.toggle-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 26px;
-  height: 26px;
-  font-size: 1rem;
-  font-weight: 700;
-  line-height: 1;
-  color: #334155;
-  background-color: #f8fafc;
-  border: 1px solid #e2e8f0;
-  border-radius: 50%;
-  cursor: pointer;
-  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
-  transition: all 0.15s ease;
-}
-
-.toggle-btn:hover {
-  color: #0f172a;
-  background-color: #f1f5f9;
-  border-color: #94a3b8;
-  transform: scale(1.05);
-}
-
-.toggle-btn:active {
-  transform: scale(0.96);
-}
-
-.toggle-btn:focus-visible {
-  outline: 2px solid #0d9c49;
-  outline-offset: 2px;
 }
 
 /* Expanded questions body */
@@ -82,12 +33,11 @@
   line-height: 1.5;
   color: #1e293b;
   border-radius: 8px;
-  border-bottom: 1px solid #f1f5f9;
   transition: background-color 0.15s ease;
 }
 
 .questions-list p:hover {
-  background-color: #f8fafc;
+  background-color: #8bacce;
 }
 
 .questions-list p:last-child {

@@ -18,14 +18,21 @@ interface Question {
   question_id: number;
   description: string;
 }
+interface evaluator {
+  evaluator_id: number;
+  name: string;
+  email: string;
+}
 
 interface RatingDetailsProps {
+  evaluator: evaluator | null;
   personRatings: PersonRating[];
   selectedEvaluatorId: number | null;
   questions: Question[];
 }
 
 export default function RatingDetails({
+  evaluator,
   personRatings,
   selectedEvaluatorId,
   questions,
@@ -41,8 +48,8 @@ export default function RatingDetails({
   );
 
   return (
-    <fieldset className="rating-details-box">
-      <legend className="section-legend">
+    <fieldset className="rating-details-box legend-section-border">
+      <legend>
         <span>Rating Details</span>
 
         <button
@@ -60,9 +67,28 @@ export default function RatingDetails({
 
       {showDetails && (
         <div className="rating-details-list">
+          <div className="evaluatorSummary">
+            <div className="summaryRow">
+              <span className="summaryLabel">Evaluator Name:</span>
+              <span className="summaryValue">{evaluator?.name}</span>
+            </div>
+
+            <div className="summaryRow">
+              <span className="summaryLabel">Evaluator Email:</span>
+              <span className="summaryValue">*********</span>
+            </div>
+
+            <div className="summaryRow">
+              <span className="summaryLabel">Evaluator Comments:</span>
+              <span className="summaryValue">********</span>
+            </div>
+          </div>
+
           {evaluatorRatings.length === 0 ? (
             <p className="empty-text">No rating details available.</p>
           ) : (
+            // <span>Evaluator</span>Akber Ali
+
             evaluatorRatings.map((item) => {
               const question = questions.find(
                 (q) => q.question_id === item.question_id,

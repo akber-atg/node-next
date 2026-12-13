@@ -8,15 +8,8 @@ import styles from "../person/person.module.css";
 import type {
   Person,
   Category,
-  //   PersonRating,
   EvaluationUser,
 } from "@/components/star_ratings";
-
-// const persons: Person[] = [
-//   { id: 101, name: "John Smith", categoryId: 1 },
-//   { id: 102, name: "David Jones", categoryId: 2 },
-//   { id: 103, name: "Michael Brown", categoryId: 1 },
-// ];
 
 interface PersonRating {
   evaluatorId: number;
@@ -25,35 +18,29 @@ interface PersonRating {
   rating: number;
 }
 
-const categories: Category[] = [
-  {
-    id: 1,
-    name: "Soccer",
-    questions: [
-      { id: 1, description: "Ball control" },
-      { id: 2, description: "Teamwork" },
-      { id: 3, description: "Communication" },
-      { id: 4, description: "Leadership" },
-      { id: 5, description: "Discipline" },
-    ],
-  },
-  {
-    id: 2,
-    name: "Cricket",
-    questions: [
-      { id: 6, description: "Batting skills" },
-      { id: 7, description: "Bowling skills" },
-      { id: 8, description: "Fielding skills" },
-      { id: 9, description: "Teamwork" },
-    ],
-  },
-];
+interface Question {
+  question_id: number;
+  description: string;
+}
+
+interface Categories {
+  category_id: number;
+  name: string;
+  questions: Question[];
+}
 
 const RatingForm = () => {
-  const [selectedPersonId, setSelectedPersonId] = useState<number>(101);
+  const [statusMessage, setStatusMessage] = useState<{
+    type: "error" | "success";
+    text: string;
+  } | null>(null);
+
+  const [selectedPersonId, setSelectedPersonId] = useState<number | null>(null);
   const [loading, setLoading] = useState(true);
   const [personRatings, setPersonRatings] = useState<PersonRating[]>([]);
   const [persons, setPersons] = useState<Person[]>([]);
+
+  const [categories, setCategories] = useState<Categories[]>([]);
 
   const [evaluator, setEvaluator] = useState<EvaluationUser>({
     name: "",
@@ -69,15 +56,8 @@ const RatingForm = () => {
         if (!response.ok) {
           throw new Error("Failed to load persons");
         }
-
         const data: Person[] = await response.json();
-
         setPersons(data);
-
-        // Select first person by default
-        if (data.length > 0) {
-          setSelectedPersonId(data[0].person_id);
-        }
       } catch (error) {
         console.error("Error loading persons:", error);
       } finally {
@@ -93,7 +73,7 @@ const RatingForm = () => {
 
   // Find person's category
   const selectedCategory = categories.find(
-    (c) => c.id === selectedPerson?.category_id,
+    (c) => c.category_id === selectedPerson?.category_id,
   );
 
   // Get existing rating for a question
@@ -104,10 +84,6 @@ const RatingForm = () => {
       )?.rating ?? 0
     );
   };
-
-  console.log("Selected Person:", selectedPerson);
-  console.log("Selected Category:", selectedCategory);
-  console.log("Selected Person ID:", selectedPersonId);
 
   const addRatingsToDatabase = async () => {
     try {
@@ -136,13 +112,18 @@ const RatingForm = () => {
   };
 
   const validateEvaluator = async () => {
+    setStatusMessage(null);
+
     const name = evaluator.name.trim();
     const email = evaluator.email.trim().toLowerCase();
     const validName = name.length > 0;
     const validEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
 
     if (!validName || !validEmail) {
-      alert("Please enter a valid name and email address.");
+      setStatusMessage({
+        type: "error",
+        text: "Please enter a valid name and email address.",
+      });
       return;
     }
 
@@ -159,10 +140,10 @@ const RatingForm = () => {
         }),
       });
 
-      if (!response.ok) {
-        throw new Error("Unable to validate evaluator.");
-      }
       const data = await response.json();
+      if (!response.ok) {
+        throw new Error(data.error || "Unable to validate evaluator.");
+      }
 
       // const data = await response.json();
 
@@ -173,28 +154,37 @@ const RatingForm = () => {
       });
       setIsValidated(true);
 
+      const categorisResponse = await fetch(`/api/categories`);
+
+      const result = await categorisResponse.json();
+
+      setCategories(result.data ?? []);
+
       // console.log("Evaluator information:", data);
     } catch (error) {
-      console.error(error);
-      alert("Unable to validate evaluator. Please try again.");
+      setStatusMessage({
+        type: "error",
+        text:
+          error instanceof Error
+            ? error.message
+            : "You have already rated this person",
+      });
     }
   };
 
   // Add or update rating
   const updateRating = (questionId: number, rating: number) => {
+    if (selectedPersonId === null) return;
     setPersonRatings((prev) => {
       const existingIndex = prev.findIndex(
         (r) => r.personId === selectedPersonId && r.questionId === questionId,
       );
 
-      // Update existing rating
       if (existingIndex !== -1) {
         return prev.map((item, index) =>
           index === existingIndex ? { ...item, rating } : item,
         );
       }
-
-      // Add new rating
       return [
         ...prev,
         {
@@ -252,7 +242,7 @@ const RatingForm = () => {
         <div>
           <label className={styles.label}>Select Person</label>
           <select
-            value={selectedPersonId}
+            value={selectedPersonId ?? ""}
             onChange={(e) => setSelectedPersonId(Number(e.target.value))}
             className={styles.select}
           >
@@ -264,6 +254,19 @@ const RatingForm = () => {
             ))}
           </select>
         </div>
+
+        {statusMessage && (
+          <div
+            role="alert"
+            className={
+              statusMessage.type === "error"
+                ? styles.errorBanner
+                : styles.successBanner
+            }
+          >
+            {statusMessage.text}
+          </div>
+        )}
 
         {!isValidated && (
           <div>
@@ -286,16 +289,17 @@ const RatingForm = () => {
         <>
           {selectedPerson && selectedCategory && (
             <>
-              {/* <h3>{selectedPerson.name}</h3> */}
               <h4>Category: {selectedCategory.name}</h4>
 
               {selectedCategory.questions.map((question) => (
-                <div key={question.id} className="rating-question">
+                <div key={question.question_id} className="rating-question">
                   <label>Question: {question.description}</label>
                   <div style={{ marginTop: "10px", marginBottom: "10px" }}>
                     <StarRating
-                      value={getRating(question.id)}
-                      onChange={(rating) => updateRating(question.id, rating)}
+                      value={getRating(question.question_id)}
+                      onChange={(rating) =>
+                        updateRating(question.question_id, rating)
+                      }
                     />
                   </div>
                 </div>
@@ -313,96 +317,6 @@ const RatingForm = () => {
         Save My Ratings
       </button>
     </div>
-    // <div className="{styles.wrapper}">
-    //   <h2>Rate A Person</h2>
-
-    //     <div className="evaluator-details">
-    //       <h3>Evaluator Information</h3>
-    //       <div>
-    //         <label className={styles.label}>Your Name</label>
-    //         <input
-    //           type="text"
-    //           value={evaluator.name}
-    //           onChange={(e) =>
-    //             setEvaluator({
-    //               ...evaluator,
-    //               name: e.target.value,
-    //             })
-    //           }
-    //           placeholder="Enter your name"
-    //           className={styles.input}
-    //         />
-    //       </div>
-
-    //       <div>
-    //         <label className={styles.label}>Email Address</label>
-    //         <input
-    //           type="email"
-    //           value={evaluator.email}
-    //           onChange={(e) =>
-    //             setEvaluator({
-    //               ...evaluator,
-    //               email: e.target.value,
-    //             })
-    //           }
-    //           placeholder="Enter your email"
-    //           className={styles.input}
-    //         />
-    //       </div>
-
-    //       <div>
-    //         <label className={styles.label}>Select Person</label>
-
-    //         <select
-    //           value={selectedPersonId}
-    //           onChange={(e) => setSelectedPersonId(Number(e.target.value))}
-    //           className={styles.select}
-    //         >
-    //           <option value="">-- Select A Person --</option>
-
-    //           {persons.map((person) => (
-    //             <option key={person.person_id} value={person.person_id}>
-    //               {person.name}
-    //             </option>
-    //           ))}
-    //         </select>
-    //       </div>
-
-    //       <button type="button" onClick={validateEvaluator}>
-    //         Continue
-    //       </button>
-    //     </div>
-
-    //     <>
-    //       <h3>Evaluator: {evaluator.name}</h3>
-
-    //       {selectedPerson && selectedCategory && (
-    //         <>
-    //           <h3>{selectedPerson.name}</h3>
-
-    //           <h4>Category: {selectedCategory.name}</h4>
-
-    //           {selectedCategory.questions.map((question) => (
-    //             <div key={question.id} className="rating-question">
-    //               <label>{question.description}</label>
-
-    //               <StarRating
-    //                 value={getRating(question.id)}
-    //                 onChange={(rating) => updateRating(question.id, rating)}
-    //               />
-    //             </div>
-    //           ))}
-    //         </>
-    //       )}
-    //     </>
-
-    //   <h3>Current Ratings Array</h3>
-
-    //   <pre>{JSON.stringify(personRatings, null, 2)}</pre>
-    //   <button type="button" onClick={addRatingsToDatabase}>
-    //     done
-    //   </button>
-    // </div>
   );
 };
 
