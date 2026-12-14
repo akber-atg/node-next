@@ -353,13 +353,6 @@
   gap: 16px;
 }
 
-/* Form elements */
-.label {
-  display: block;
-  margin-bottom: 6px;
-  font-weight: 500;
-}
-
 .input {
   width: 100%;
   padding: 10px 12px;
@@ -417,6 +410,13 @@
     border-radius: 6px;
     border: 1px solid #ccc;
     box-sizing: border-box;
+  }
+  .errorBanner {
+    width: 25% !important;
+  }
+
+  .successBanner {
+    width: 25% !important;
   }
 }
 
@@ -523,7 +523,7 @@
   border: 1px solid #fecaca;
   color: #b91c1c;
   font-size: 0.9rem;
-  width: 25%;
+  width: 100%;
 }
 
 .successBanner {
@@ -534,5 +534,5 @@
   border: 1px solid #bbf7d0;
   color: #15803d;
   font-size: 0.9rem;
-  width: 25%;
+  width: 100%;
 }

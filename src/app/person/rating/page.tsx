@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import StarRating from "@/components/star_ratings";
 import Link from "next/link";
-import styles from "../person/person.module.css";
+import styles from "@/app/person/person.module.css";
 
 import type {
   Person,
@@ -208,7 +208,7 @@ const RatingForm = () => {
         style={{ border: "none", padding: 0, margin: 0 }}
       >
         <div>
-          <label className={styles.label}>Your Name</label>
+          <label>Your Name</label>
           <input
             type="text"
             value={evaluator.name}
@@ -218,13 +218,12 @@ const RatingForm = () => {
                 name: e.target.value,
               })
             }
-            placeholder="Enter your name"
             className={styles.input}
           />
         </div>
 
         <div>
-          <label className={styles.label}>Email Address</label>
+          <label>Email Address</label>
           <input
             type="email"
             value={evaluator.email}
@@ -234,13 +233,12 @@ const RatingForm = () => {
                 email: e.target.value,
               })
             }
-            placeholder="Enter your email"
             className={styles.input}
           />
         </div>
 
         <div>
-          <label className={styles.label}>Select Person</label>
+          <label>Select Person</label>
           <select
             value={selectedPersonId ?? ""}
             onChange={(e) => setSelectedPersonId(Number(e.target.value))}
@@ -269,15 +267,15 @@ const RatingForm = () => {
         )}
 
         {!isValidated && (
-          <div>
+          <div className="buttonGroup">
             <button
               type="button"
               onClick={validateEvaluator}
-              className="btn btn-info"
+              className="btn btn-info actionBtn"
             >
               Confirm
             </button>
-            <Link href="/person/view" className="btn btn-info">
+            <Link href="/person/view" className="btn btn-info actionBtn">
               View Ratings
             </Link>
           </div>

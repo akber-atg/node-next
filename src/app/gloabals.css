@@ -204,6 +204,14 @@ header {
     margin: 0 auto;
     /* border: solid 1px red; */
   }
+
+  .buttonGroup {
+    display: flex;
+    gap: 0.75rem;
+    margin-top: 1rem;
+    margin-bottom: 1rem;
+    width: 25% !important;
+  }
 }
 
 /*  legend  */
@@ -259,4 +267,31 @@ legend {
 .toggle-btn:focus-visible {
   outline: 2px solid #0d9c49;
   outline-offset: 2px;
+}
+
+.buttonGroup {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 1rem;
+  margin-bottom: 1rem;
+  width: 100%;
+}
+
+.actionBtn {
+  flex: 1; /* Makes both buttons equal width */
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 42px;
+  padding: 0 1rem;
+  box-sizing: border-box;
+  text-decoration: none; /* Removes default Link underline if needed */
+  text-align: center;
+}
+
+label {
+  display: block;
+  margin-top: 6px;
+  margin-bottom: 1px;
+  font-weight: 500;
 }

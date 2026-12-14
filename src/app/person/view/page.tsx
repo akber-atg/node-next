@@ -204,6 +204,7 @@ export default function ViewPersonRating() {
   // Get Evaluator Details
 
   useEffect(() => {
+    if (selectedEvaluatorId == null) return;
     const fetchEvaluator = async () => {
       try {
         const response = await fetch(
