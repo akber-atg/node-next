@@ -537,3 +537,26 @@
 
 @media (min-width: 1024px) {
 }
+
+.questionItem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 10px 0;
+  border-bottom: 1px solid #eee;
+}
+
+.editBtn {
+  padding: 5px 14px;
+  border: 1px solid #d1aab0;
+  border-radius: 5px;
+  background: white;
+  color: #551620;
+  cursor: pointer;
+}
+
+.editBtn:hover {
+  background: #551620;
+  color: white;
+}

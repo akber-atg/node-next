@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import StarRating from "@/components/star_ratings";
 import Link from "next/link";
 import styles from "@/app/person/person.module.css";
+import CharacterLimitedTextArea from "@/components/text_area";
 
 import type { Person, Category, EvaluationUser } from "@/components/star_ratings";
 import { useRouter } from "next/navigation";
@@ -285,7 +286,7 @@ const RatingForm = () => {
                 {selectedCategory.questions.map((question) => (
                   <div key={question.question_id} className="rating-question">
                     <label>{question.description}</label>
-                    <div style={{ marginTop: "5px" }}>
+                    <div>
                       <StarRating
                         value={getRating(question.question_id)}
                         onChange={(rating) => updateRating(question.question_id, rating)}
@@ -296,19 +297,13 @@ const RatingForm = () => {
               </>
             )}
 
-            <div>
-              <label htmlFor="profile" className={styles.label}>
-                Comments
-              </label>
-              <textarea
-                id="comments"
-                name="comments"
-                rows={6}
-                placeholder="Write your comments here..."
-                onChange={(e) => setComments(e.target.value)}
-                className={styles.textarea}
-              />
-            </div>
+            <CharacterLimitedTextArea
+              maxLength={500}
+              rows={5}
+              value={comments}
+              onChange={setComments}
+              placeholder="Enter evaluator comments..."
+            />
 
             <button type="button" onClick={addRatingsToDatabase} className="btn btn-info">
               Save My Ratings

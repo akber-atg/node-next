@@ -450,3 +450,19 @@ label {
     transform: scale(1);
   }
 }
+
+.rating-question {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 3px;
+}
+
+.rating-question label {
+  flex: 1;
+}
+
+.rating-question > *:last-child {
+  flex-shrink: 0;
+}
