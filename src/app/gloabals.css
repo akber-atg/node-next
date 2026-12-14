@@ -1,8 +1,9 @@
 /* Theme variables */
 :root {
-  --font-primary: var(--font-playfair);
+  --font-heading: var(--font-playfair), Georgia, serif;
+  --font-primary: var(--font-inter), system-ui, -apple-system, sans-serif;
 
-  --color-text: #3b3033;
+  --color-text: #241d1f;
   --color-background: #ffffff;
   --color-primary: #e7919d;
 }
@@ -26,9 +27,21 @@ body {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
-  font-family: var(--font-primary);
+  font-family:
+    var(--font-inter),
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    Roboto,
+    sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  color: #18181b;
+  background-color: var(--color-background);
   color: var(--color-text);
   background-color: var(--color-background);
+  /* -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale; */
 }
 
 /* Heading defaults */
@@ -42,7 +55,7 @@ h6 {
   width: 100%;
   margin: 0 0 0.75em 0;
   line-height: 1.2;
-  font-family: var(--font-primary);
+  font-family: var(--font-heading);
   font-weight: 600;
 }
 
@@ -174,6 +187,57 @@ p {
   font-size: 1.05rem;
 }
 
+.checklist {
+  list-style: none;
+  padding: 0;
+  margin: 1rem 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.checklist li {
+  position: relative;
+  padding-left: 1.85rem;
+  line-height: 1.55;
+}
+
+/* Blue rounded checkbox */
+.checklist li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.25rem;
+  width: 1.15rem;
+  height: 1.15rem;
+  background-color: #2563eb;
+  border-radius: 4px;
+}
+
+/* White checkmark */
+.checklist li::after {
+  content: "";
+  position: absolute;
+  left: 0.4rem;
+  top: 0.42rem;
+  width: 0.35rem;
+  height: 0.65rem;
+  border: solid #ffffff;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+.mutedNote {
+  color: #64748b; /* Muted slate gray text */
+  background-color: #f8fafc; /* Soft light gray background */
+  border: 1px solid #e2e8f0; /* Subtle border for definition */
+  border-radius: 8px;
+  padding: 0.75rem 1rem;
+  margin: 0.75rem 0;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
 /* Small screens */
 /* Default: Mobile */
 
@@ -210,7 +274,7 @@ header {
     gap: 0.75rem;
     margin-top: 1rem;
     margin-bottom: 1rem;
-    width: 25% !important;
+    /* width: 25% !important; */
   }
 }
 
