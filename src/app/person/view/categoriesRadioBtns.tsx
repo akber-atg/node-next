@@ -26,7 +26,7 @@ export default function CategoriesRadio({
 
   return (
     <fieldset className="categories-radio legend-section-border">
-      <legend>Available Categories</legend>
+      <legend>Categories</legend>
 
       {categories.map((category) => (
         <label key={category.category_id}>
