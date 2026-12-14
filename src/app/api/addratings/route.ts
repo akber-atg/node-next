@@ -4,7 +4,7 @@ import { sql } from "@/lib/db";
 
 export async function POST(request: Request) {
     try {
-        const { personRatings } = await request.json();
+        const { personRatings, comments } = await request.json();
 
         if (!personRatings || personRatings.length === 0) {
             return NextResponse.json(
@@ -25,6 +25,17 @@ export async function POST(request: Request) {
                 )
             `;
         }
+
+         await sql`
+                INSERT INTO evaluator_comments
+                (evaluator_id, person_id, comments)
+                VALUES (
+                    ${personRatings[0].evaluatorId},
+                    ${personRatings[0].personId},
+                    ${comments}
+                )
+            `;
+
 
         return NextResponse.json({
             success: true,

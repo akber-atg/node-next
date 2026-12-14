@@ -137,7 +137,7 @@ export default function PersonPage() {
               onChange={() => handleInputChange("lastName")}
               className={`${styles.input} ${activeErrors.lastName ? styles.inputError : ""}`}
             />
-            {activeErrors.firstName && (
+            {activeErrors.lasttName && (
               <span className={styles.errorText}>{activeErrors.lastName}</span>
             )}
           </div>

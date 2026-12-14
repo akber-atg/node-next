@@ -5,11 +5,8 @@ import StarRating from "@/components/star_ratings";
 import Link from "next/link";
 import styles from "@/app/person/person.module.css";
 
-import type {
-  Person,
-  Category,
-  EvaluationUser,
-} from "@/components/star_ratings";
+import type { Person, Category, EvaluationUser } from "@/components/star_ratings";
+import { useRouter } from "next/navigation";
 
 interface PersonRating {
   evaluatorId: number;
@@ -30,6 +27,7 @@ interface Categories {
 }
 
 const RatingForm = () => {
+  const router = useRouter();
   const [statusMessage, setStatusMessage] = useState<{
     type: "error" | "success";
     text: string;
@@ -39,6 +37,8 @@ const RatingForm = () => {
   const [loading, setLoading] = useState(true);
   const [personRatings, setPersonRatings] = useState<PersonRating[]>([]);
   const [persons, setPersons] = useState<Person[]>([]);
+  const [comments, setComments] = useState<string>("");
+  const [showSuccess, setShowSuccess] = useState(false);
 
   const [categories, setCategories] = useState<Categories[]>([]);
 
@@ -72,17 +72,11 @@ const RatingForm = () => {
   const selectedPerson = persons.find((p) => p.person_id === selectedPersonId);
 
   // Find person's category
-  const selectedCategory = categories.find(
-    (c) => c.category_id === selectedPerson?.category_id,
-  );
+  const selectedCategory = categories.find((c) => c.category_id === selectedPerson?.category_id);
 
   // Get existing rating for a question
   const getRating = (questionId: number) => {
-    return (
-      personRatings.find(
-        (r) => r.personId === selectedPersonId && r.questionId === questionId,
-      )?.rating ?? 0
-    );
+    return personRatings.find((r) => r.personId === selectedPersonId && r.questionId === questionId)?.rating ?? 0;
   };
 
   const addRatingsToDatabase = async () => {
@@ -94,6 +88,7 @@ const RatingForm = () => {
         },
         body: JSON.stringify({
           personRatings,
+          comments,
         }),
       });
 
@@ -104,7 +99,7 @@ const RatingForm = () => {
         return;
       }
 
-      alert("Ratings saved successfully");
+      setShowSuccess(true);
     } catch (error) {
       console.error("Error saving ratings:", error);
       alert("Failed to save ratings. Please try again.");
@@ -164,10 +159,7 @@ const RatingForm = () => {
     } catch (error) {
       setStatusMessage({
         type: "error",
-        text:
-          error instanceof Error
-            ? error.message
-            : "You have already rated this person",
+        text: error instanceof Error ? error.message : "You have already rated this person",
       });
     }
   };
@@ -176,14 +168,10 @@ const RatingForm = () => {
   const updateRating = (questionId: number, rating: number) => {
     if (selectedPersonId === null) return;
     setPersonRatings((prev) => {
-      const existingIndex = prev.findIndex(
-        (r) => r.personId === selectedPersonId && r.questionId === questionId,
-      );
+      const existingIndex = prev.findIndex((r) => r.personId === selectedPersonId && r.questionId === questionId);
 
       if (existingIndex !== -1) {
-        return prev.map((item, index) =>
-          index === existingIndex ? { ...item, rating } : item,
-        );
+        return prev.map((item, index) => (index === existingIndex ? { ...item, rating } : item));
       }
       return [
         ...prev,
@@ -203,31 +191,15 @@ const RatingForm = () => {
       <div className={styles.leftColumn}>
         <h2>Rate A Person</h2>
         <h6>Professional Performance & Peer Evaluation</h6>
-        <p>
-          Share honest, constructive feedback to help evaluate performance
-          across key categories.
-        </p>
+        <p>Share honest, constructive feedback to help evaluate performance across key categories.</p>
         <ul className="checklist">
-          <li>
-            Verify your identity - Enter your name and email address to verify
-            your session.
-          </li>
-          <li>
-            Select Evaluation - Select the person you want to evaluate from the
-            list.
-          </li>
-          <li>
-            Access Core competencies - Rate each question from 1 to 5 stars and
-            save your submission.
-          </li>
-          <li>
-            Submit Securely - Rate each question from 1 to 5 stars and save your
-            submission.
-          </li>
+          <li>Verify your identity - Enter your name and email address to verify your session.</li>
+          <li>Select Evaluation - Select the person you want to evaluate from the list.</li>
+          <li>Access Core competencies - Rate each question from 1 to 5 stars and save your submission.</li>
+          <li>Submit Securely - Rate each question from 1 to 5 stars and save your submission.</li>
         </ul>
         <p className="mutedNote">
-          All responses are confidential and used exclusively for constructive
-          feedback and performace development
+          All responses are confidential and used exclusively for constructive feedback and performace development
         </p>
       </div>
 
@@ -273,11 +245,7 @@ const RatingForm = () => {
             <label>Select Person</label>
             <select
               value={selectedPersonId ?? ""}
-              onChange={(e) =>
-                setSelectedPersonId(
-                  e.target.value ? Number(e.target.value) : null,
-                )
-              }
+              onChange={(e) => setSelectedPersonId(e.target.value ? Number(e.target.value) : null)}
               className={styles.select}
             >
               <option value="">-- Select A Person --</option>
@@ -290,25 +258,14 @@ const RatingForm = () => {
           </div>
 
           {statusMessage && (
-            <div
-              role="alert"
-              className={
-                statusMessage.type === "error"
-                  ? styles.errorBanner
-                  : styles.successBanner
-              }
-            >
+            <div role="alert" className={statusMessage.type === "error" ? styles.errorBanner : styles.successBanner}>
               {statusMessage.text}
             </div>
           )}
 
           {!isValidated && (
             <div className="buttonGroup">
-              <button
-                type="button"
-                onClick={validateEvaluator}
-                className="btn btn-info actionBtn"
-              >
+              <button type="button" onClick={validateEvaluator} className="btn btn-info actionBtn">
                 Confirm
               </button>
               <Link href="/person/view" className="btn btn-info actionBtn">
@@ -331,9 +288,7 @@ const RatingForm = () => {
                     <div style={{ marginTop: "5px" }}>
                       <StarRating
                         value={getRating(question.question_id)}
-                        onChange={(rating) =>
-                          updateRating(question.question_id, rating)
-                        }
+                        onChange={(rating) => updateRating(question.question_id, rating)}
                       />
                     </div>
                   </div>
@@ -341,16 +296,48 @@ const RatingForm = () => {
               </>
             )}
 
-            <button
-              type="button"
-              onClick={addRatingsToDatabase}
-              className="btn btn-info"
-            >
+            <div>
+              <label htmlFor="profile" className={styles.label}>
+                Comments
+              </label>
+              <textarea
+                id="comments"
+                name="comments"
+                rows={6}
+                placeholder="Write your comments here..."
+                onChange={(e) => setComments(e.target.value)}
+                className={styles.textarea}
+              />
+            </div>
+
+            <button type="button" onClick={addRatingsToDatabase} className="btn btn-info">
               Save My Ratings
             </button>
           </>
         )}
       </div>
+
+      {showSuccess && (
+        <div className="successOverlay">
+          <div className="successPopup">
+            <div className="successIcon">✓</div>
+
+            <h2>Success!</h2>
+
+            <p>Your information has been saved successfully.</p>
+
+            <button
+              type="button"
+              onClick={() => {
+                setShowSuccess(false);
+                router.push("/person/view");
+              }}
+            >
+              Continue
+            </button>
+          </div>
+        </div>
+      )}
     </div>
   );
 };

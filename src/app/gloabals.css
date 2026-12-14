@@ -373,3 +373,80 @@ label {
   margin-bottom: 1px;
   font-weight: 500;
 }
+
+.successOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: rgba(0, 0, 0, 0.55);
+  padding: 20px;
+}
+
+.successPopup {
+  width: 100%;
+  max-width: 400px;
+  padding: 35px 30px;
+  background: #ffffff;
+  border-radius: 14px;
+  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.25);
+  text-align: center;
+  animation: successAppear 0.25s ease-out;
+}
+
+.successIcon {
+  width: 65px;
+  height: 65px;
+  margin: 0 auto 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #28a745;
+  color: white;
+  border-radius: 50%;
+  font-size: 38px;
+  font-weight: bold;
+}
+
+.successPopup h2 {
+  color: #28a745;
+  margin: 0 0 12px;
+  font-size: 25px;
+}
+
+.successPopup p {
+  color: #555;
+  margin-bottom: 25px;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.successPopup button {
+  width: 100%;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 7px;
+  background: #28a745;
+  color: white;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.successPopup button:hover {
+  background: #218838;
+}
+
+@keyframes successAppear {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
