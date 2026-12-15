@@ -6,6 +6,7 @@
   --color-text: #241d1f;
   --color-background: #ffffff;
   --color-primary: #e7919d;
+  --color-legend: #415ea1;
 }
 
 /* Basic reset */
@@ -290,8 +291,15 @@ header {
   }
 }
 
+legend {
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--color-legend);
+  padding: 0 0.5rem; /* Creates clean whitespace on left/right of the border line */
+  margin-left: -0.25rem;
+}
 .legend-section-border {
-  border: 1px solid #d6c8be;
+  border: 1px solid var(--color-legend);
   border-radius: 12px;
   background-color: #faf7f5;
   padding: 1.25rem 1.5rem;
@@ -302,6 +310,7 @@ header {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  margin-left: 10px;
   width: 26px;
   height: 26px;
   font-size: 1rem;
@@ -450,4 +459,41 @@ label {
 
 .rating-question > *:last-child {
   flex-shrink: 0;
+}
+
+.myList {
+  /* Reset default browser top/bottom margin and left padding */
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: question-counter;
+
+  /* Space between list items */
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.myList li {
+  counter-increment: question-counter;
+  display: flex;
+  align-items: baseline;
+  gap: 0.65rem;
+  color: #0f172a;
+  line-height: 1.5;
+}
+
+/* Custom styled number badge */
+.myList li::before {
+  content: counter(question-counter);
+  flex: 0 0 1.6rem; /* Fixed width keeps multi-line text aligned cleanly */
+  height: 1.6rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #f1f5f9;
+  color: #334155;
+  font-weight: 600;
+  font-size: 0.85rem;
+  border-radius: 6px;
 }

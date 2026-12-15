@@ -32,13 +32,13 @@ export default function Questions({ questions }: QuestionsProps) {
       </legend>
 
       {showQuestions && (
-        <div className="questions-list">
-          <ol>
-            {questions.map((question) => (
-              <li key={question.question_id}>{question.description}</li>
-            ))}
-          </ol>
-        </div>
+        // <div className="questions-list">
+        <ol className="myList">
+          {questions.map((question) => (
+            <li key={question.question_id}>{question.description}</li>
+          ))}
+        </ol>
+        // </div>
       )}
     </fieldset>
   );
