@@ -42,11 +42,11 @@ export async function GET(request: Request) {
 
 export async function PUT(request: Request) {
   try {
-    const question = await request.json();
+    const {question_id, description} = await request.json();
     await sql`
      UPDATE questions
-     SET category_id = ${question.category_id}, description = ${question.description}
-     WHERE question_id = ${question.question_id}
+     SET description = ${description}
+     WHERE question_id = ${question_id}
     `;
 
     return NextResponse.json({
