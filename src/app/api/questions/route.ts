@@ -40,5 +40,27 @@ export async function GET(request: Request) {
   } 
 } 
 
+export async function PUT(request: Request) {
+  try {
+    const question = await request.json();
+    await sql`
+     UPDATE questions
+     SET category_id = ${question.category_id}, description = ${question.description}
+     WHERE question_id = ${question.question_id}
+    `;
+
+    return NextResponse.json({
+      success: true,
+      message: "Question Updated Successfully",
+    });
+  } catch (error) {
+    console.error("Error validating evaluator:", error);
+    return NextResponse.json(
+      { error: "Could not update question" },
+      { status: 500 },
+    );
+  }
+}
+
 
 
