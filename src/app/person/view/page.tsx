@@ -235,7 +235,7 @@ export default function ViewPersonRating() {
   };
 
   return (
-    <div>
+    <>
       <h3>View Rating</h3>
       {loading ? (
         <p>Loading categories...</p>
@@ -246,6 +246,7 @@ export default function ViewPersonRating() {
             setPersonRatings([]);
             setSelectedPersonId(null);
             setSelectedCategoryId(id);
+            setEvaluator(null);
           }}
         />
       ) : (
@@ -259,32 +260,32 @@ export default function ViewPersonRating() {
       <div className={styles["persons-list"]}>
         <h6>Choose a Person</h6>
 
-        {persons.length > 0 ? (
-          <>
-            <select
-              value={selectedPersonId ?? ""}
-              onChange={(e) =>
-                handlePersonChangeClick(
-                  e.target.value ? Number(e.target.value) : null,
-                )
-              }
-            >
-              <option value="">-- Select Person --</option>
+        {/* {persons.length > 0 ? (
+          <> */}
+        <select
+          value={selectedPersonId ?? ""}
+          onChange={(e) =>
+            handlePersonChangeClick(
+              e.target.value ? Number(e.target.value) : null,
+            )
+          }
+        >
+          <option value="">-- Select Person --</option>
 
-              {persons.map((person) => (
-                <option key={person.person_id} value={person.person_id}>
-                  {person.name}
-                </option>
-              ))}
-            </select>
+          {persons.map((person) => (
+            <option key={person.person_id} value={person.person_id}>
+              {person.name}
+            </option>
+          ))}
+        </select>
 
-            <Link href="/ratings" className="btn btn-info">
-              Add New Ratings
-            </Link>
-          </>
+        <Link href="/ratings" className="btn btn-info">
+          Add New Ratings
+        </Link>
+        {/* </>
         ) : (
           <p>No persons found.</p>
-        )}
+        )} */}
       </div>
       {selectedPerson && (
         <Profile
@@ -297,40 +298,60 @@ export default function ViewPersonRating() {
       {/* Display Ratings for selected person */}
 
       <div className={styles["rating-summary"]}>
-        <h5>Overall Rating</h5>
-        {showSection && (
-          <div className={styles.ratingSummary}>
-            <span className={styles.ratingPart}>
-              <span className={styles.highlightNumber}>
-                {overallRating.toFixed(1)}
-              </span>{" "}
-              <span className={styles.highlightNumber}>/ 5</span>
-            </span>
+        <fieldset className="rating-details-box legend-section-border">
+          <legend>
+            <span>Overall Rating</span>
+          </legend>
+          {showSection ? (
+            <div className={styles.ratingSummary}>
+              <span className={styles.ratingPart}>
+                <span className={styles.highlightNumber}>
+                  {overallRating.toFixed(1)}
+                </span>{" "}
+                <span className={styles.highlightNumber}>/ 5</span>
+              </span>
 
-            <span className={styles.divider}>•</span>
+              <span className={styles.divider}>•</span>
 
-            <span className={styles.ratingPart}>
-              Based on{" "}
-              <span className={styles.highlightNumber}>{totalEvaluators}</span>{" "}
-              {totalEvaluators === 1 ? "evaluator" : "evaluators"}
-            </span>
-          </div>
-        )}
+              <span className={styles.ratingPart}>
+                Based on{" "}
+                <span className={styles.highlightNumber}>
+                  {totalEvaluators}
+                </span>{" "}
+                {totalEvaluators === 1 ? "evaluator" : "evaluators"}
+              </span>
+            </div>
+          ) : (
+            <p className="emptyMessage">Choose category and a person </p>
+          )}
+        </fieldset>
       </div>
 
       {/* Display Evaluator Summary and Ratings */}
 
-      <EvaluatorSummaryTable
-        evaluatorSummary={evaluatorSummary}
-        onSelectEvaluator={setSelectedEvaluatorId}
-      />
+      <div className={styles.wrapper}>
+        {/* LEFT COLUMN (50%) */}
+        <div className={styles.leftColumn}>
+          <fieldset className="rating-details-box legend-section-border">
+            <legend>
+              <span>Rating Details</span>
+            </legend>
+            <EvaluatorSummaryTable
+              evaluatorSummary={evaluatorSummary}
+              onSelectEvaluator={setSelectedEvaluatorId}
+            />
+          </fieldset>
+        </div>
 
-      <RatingDetails
-        evaluator={evaluator}
-        personRatings={personRatings}
-        selectedEvaluatorId={selectedEvaluatorId}
-        questions={selectedQuestions}
-      />
-    </div>
+        <div className={styles.rightColumn}>
+          <RatingDetails
+            evaluator={evaluator}
+            personRatings={personRatings}
+            selectedEvaluatorId={selectedEvaluatorId}
+            questions={selectedQuestions}
+          />
+        </div>
+      </div>
+    </>
   );
 }

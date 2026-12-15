@@ -19,7 +19,7 @@ export default function EvaluatorSummaryTable({
   onSelectEvaluator,
 }: EvaluatorSummaryTableProps) {
   if (evaluatorSummary.length === 0) {
-    return <p>No evaluations found.</p>;
+    return;
   }
 
   return (

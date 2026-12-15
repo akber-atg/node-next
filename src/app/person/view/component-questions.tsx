@@ -13,7 +13,7 @@ interface QuestionsProps {
 }
 
 export default function Questions({ questions }: QuestionsProps) {
-  const [showQuestions, setShowQuestions] = useState(false);
+  const [showQuestions, setShowQuestions] = useState(true);
 
   return (
     <fieldset className="category-questions legend-section-border">
@@ -33,13 +33,11 @@ export default function Questions({ questions }: QuestionsProps) {
 
       {showQuestions && (
         <div className="questions-list">
-          {questions.length === 0 ? (
-            <p className="empty-text">No questions available.</p>
-          ) : (
-            questions.map((question) => (
-              <p key={question.question_id}>{question.description}</p>
-            ))
-          )}
+          <ol>
+            {questions.map((question) => (
+              <li key={question.question_id}>{question.description}</li>
+            ))}
+          </ol>
         </div>
       )}
     </fieldset>
