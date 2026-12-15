@@ -52,35 +52,6 @@ export default function AddQuestions() {
     }
   };
 
-  // const handleUpdateQuestion = async () => {
-  //   if (!selectedCategory || !description.trim()) {
-  //     alert("Please select a category and enter a question.");
-  //     return;
-  //   }
-
-  //   try {
-  //     const response = await fetch("/api/questions", {
-  //       method: "PUT",
-  //       headers: {
-  //         "Content-Type": "application/json",
-  //       },
-  //       body: JSON.stringify({
-  //         question_id: selectedQuestionId,
-  //         description: description,
-  //       }),
-  //     });
-
-  //     if (!response.ok) {
-  //       throw new Error("Failed to update question");
-  //     }
-
-  //     const result = await response.json();
-  //     console.log("Question updated:", result);
-  //   } catch (err) {
-  //     alert("Error updating question: " + (err instanceof Error ? err.message : "Something went wrong"));
-  //   }
-  // };
-
   const handleIsEditing = (mode: ActionMode) => {
     setMode(mode);
   };
@@ -136,7 +107,12 @@ export default function AddQuestions() {
         {/* )} */}
 
         <div>
-          <button type="button" className="btn btn-info" onClick={() => handleIsEditing("add")}>
+          <button type="button" className="btn btn-info" onClick={() => {handleIsEditing("add"); 
+                                                                        setSelectedCategory(null); 
+                                                                        setDescription(""); 
+                                                                        setSelectedQuestionId(null);
+                                                                        setIsEditing(false);
+                                                                        setQuestions([]);}}>
             Add
           </button>
 
