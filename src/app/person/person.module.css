@@ -166,13 +166,16 @@
 }
 
 .ratingSummary {
-  display: inline-flex;
+  display: flex; /* Changed from inline-flex so it can span full width or center cleanly */
+  width: fit-content; /* Keeps the box shrunk to fit its content like inline-flex */
   align-items: baseline;
+  justify-content: center; /* Centers items inside if they wrap on small screens */
+  text-align: center;
+  margin-inline: auto; /* Centers the box itself on small screens */
   flex-wrap: wrap;
   gap: 0.65rem;
   padding: 1rem;
-  background-color: white;
-  border: 1px solid #e2e8f0;
+
   border-radius: 8px;
   font-size: 0.95rem;
   color: #9b5624;
@@ -511,9 +514,8 @@
   display: grid;
   grid-template-columns: 1fr;
   gap: 2rem;
-  max-width: 1100px;
+  /* max-width: 1100px; */
   margin: 0 auto;
-  padding: 1.5rem;
 }
 
 .leftColumn {
@@ -536,8 +538,12 @@
 }
 
 @media (min-width: 1024px) {
+  .ratingSummary {
+    margin-inline: 0; /* Aligns the box to the left on larger screens */
+    justify-content: flex-start; /* Left-aligns items inside the box */
+    text-align: left;
+  }
 }
-
 .questionItem {
   display: flex;
   align-items: center;

@@ -37,11 +37,11 @@ export default function RatingDetails({
   selectedEvaluatorId,
   questions,
 }: RatingDetailsProps) {
-  const [showDetails, setShowDetails] = useState(true);
+  const [showDetails, setShowDetails] = useState(false);
 
-  if (selectedEvaluatorId === null) {
-    return null;
-  }
+  // if (selectedEvaluatorId != null) {
+  //   setShowDetails(true);
+  // }
 
   const evaluatorRatings = personRatings.filter(
     (item) => item.evaluator_id === selectedEvaluatorId,
@@ -50,9 +50,9 @@ export default function RatingDetails({
   return (
     <fieldset className="rating-details-box legend-section-border">
       <legend>
-        <span>Rating Details</span>
+        <span>Evaluator Details</span>
 
-        <button
+        {/* <button
           type="button"
           onClick={() => setShowDetails((prev) => !prev)}
           className="toggle-btn"
@@ -62,24 +62,24 @@ export default function RatingDetails({
           }
         >
           {showDetails ? "−" : "+"}
-        </button>
+        </button> */}
       </legend>
 
-      {showDetails && (
+      {selectedEvaluatorId ? (
         <div className="rating-details-list">
           <div className="evaluatorSummary">
             <div className="summaryRow">
-              <span className="summaryLabel">Evaluator Name:</span>
+              <span className="summaryLabel">Name:</span>
               <span className="summaryValue">{evaluator?.name}</span>
             </div>
 
             <div className="summaryRow">
-              <span className="summaryLabel">Evaluator Email:</span>
+              <span className="summaryLabel">Email:</span>
               <span className="summaryValue">*********</span>
             </div>
 
             <div className="summaryRow">
-              <span className="summaryLabel">Evaluator Comments:</span>
+              <span className="summaryLabel">Comments:</span>
               <span className="summaryValue">********</span>
             </div>
           </div>
@@ -109,6 +109,8 @@ export default function RatingDetails({
             })
           )}
         </div>
+      ) : (
+        <p className="emptyMessage">Choose category and a person </p>
       )}
     </fieldset>
   );

@@ -8,6 +8,7 @@
   box-shadow:
     0 1px 3px rgba(15, 23, 42, 0.04),
     0 4px 12px rgba(15, 23, 42, 0.03);
+  --cat-pill-border: #415ea1;
 }
 
 /* Interactive pill button for each radio option */
@@ -19,7 +20,7 @@
   font-size: 0.92rem;
   font-weight: 500;
   color: #334155;
-  background-color: #f8fafc;
+  background-color: white;
   border: 1px solid #cbd5e1;
   border-radius: 8px;
   cursor: pointer;
@@ -29,15 +30,15 @@
 
 .categories-radio label:hover {
   color: #0f172a;
-  background-color: #f1f5f9;
+  background-color: white;
   border-color: #94a3b8;
 }
 
 /* Highlights the selected radio pill in emerald green */
 .categories-radio label:has(input[type="radio"]:checked) {
-  color: #065f46;
-  background-color: #ecfdf5;
-  border-color: #0d9c49;
+  color: var(--cat-pill-border);
+  background-color: white;
+  border-color: var(--cat-pill-border);
   font-weight: 600;
   box-shadow: 0 1px 2px rgba(13, 156, 73, 0.12);
 }
@@ -51,6 +52,6 @@
   width: 16px;
   height: 16px;
   margin: 0;
-  accent-color: #0d9c49;
+  accent-color: var(--cat-pill-border);
   cursor: pointer;
 }

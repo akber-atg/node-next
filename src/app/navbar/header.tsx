@@ -45,6 +45,7 @@ const navLinks: NavItem[] = [
       { label: "Add Person", href: "/person" },
       { label: "View Rating", href: "/person/view" },
       { label: "Add Rating", href: "/person/rating" },
+      { label: "Add Question", href: "/person/questions" },
     ],
   },
   { label: "Sandbox", href: "/test" },
