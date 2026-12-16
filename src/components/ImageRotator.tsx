@@ -1,15 +1,30 @@
-
 import React, { useEffect, useState } from "react";
 import styles from "./ImageRotator.module.css";
 
+interface RotatorImage {
+  id: string;
+  image: string;
+  alt: string;
+  title: string;
+  category: string;
+}
+
+interface ImageRotatorProps {
+  images: RotatorImage[];
+  direction?: string;
+  interval?: number;
+  width?: string;
+  height?: string;
+}
+
+const path ="images/rotator/"
 const ImageRotator = ({
-  images = [] as string[],
+  images = [],
   direction = "left",
   interval = 3000,
   width = "100%",
-  height = "300px"
-}) => {
-
+  height = "22vh",
+}: ImageRotatorProps) => {
   const [currentIndex, setCurrentIndex] = useState(0);
 
   useEffect(() => {
@@ -22,24 +37,28 @@ const ImageRotator = ({
     return () => clearInterval(timer);
   }, [images.length, interval]);
 
- return (
-    <div
-      className={styles.container}
-      style={{ width, height }}
-    >
-      {images.map((image, index) => (
+return (
+  <div className={styles.container} style={{ width, height }}>
+    {images.map((item, index) => (
+      <div
+        key={item.id}
+        className={`${styles.slide} ${
+          index === currentIndex ? styles.active : ""
+        }`}
+      >
         <img
-          key={image}
-          src={image}
-          alt=""
-          className={`${styles.image} ${
-            index === currentIndex ? styles.active : ""
-          }`}
+          src={path + item.image}
+          alt={item.alt}
+          className={styles.image}
         />
-      ))}
-    </div>
-  );
 
+        <div className={styles.titleOverlay}>
+          <h2>{item.title}</h2>
+        </div>
+      </div>
+    ))}
+  </div>
+);
 };
 
 export default ImageRotator;

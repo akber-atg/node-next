@@ -5,12 +5,8 @@ import { useActionState, useEffect, useState } from "react";
 import UniversalPopUp from "@/components/universal_popup";
 import FourTwoGrid from "@/components/four-two-grid";
 import ImageRotator from "@/components/ImageRotator";
+import data from "@/static_data/rotator_images.json";
 
-  const images = [
-  "images/4.png",
-  "images/5.png",
-  "images/6.png"
-];
 
 export default function TestPage() {
   const [isDialogOpen, setIsDialogOpen] = useState(false);
@@ -30,10 +26,6 @@ export default function TestPage() {
     setIsDialogOpen(true)
 
   }
-
-
-
-
 
 
   return (
@@ -75,11 +67,11 @@ export default function TestPage() {
 
 
   <ImageRotator
-      images={images}
+      images={data.filter((item)=>item.category=="waxing")}
       direction="left"
       interval={3000}
-      width="500px"
-      height="350px"
+      width="100%"
+      height="20vh"
     />
     
     </>
