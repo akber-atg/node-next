@@ -1,0 +1,47 @@
+.hero {
+  width: 100%;
+}
+
+.hero-image {
+  position: relative;
+  height: 300px; /* Set whatever height you want */
+  overflow: hidden;
+}
+
+.hero-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.hero-wave {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 80px;
+  z-index: 2;
+}
+
+.hero-content {
+  position: absolute;
+  top: 50%;
+  left: 8%;
+  transform: translateY(-50%);
+  z-index: 2;
+  color: white;
+  max-width: 600px;
+}
+
+.hero-content h6 {
+  font-size: 16px;
+  font-weight: 400;
+  margin: 10px 0;
+}
+
+.hero-content h4 {
+  font-size: 38px;
+  font-weight: 600;
+  margin: 12px 0;
+}

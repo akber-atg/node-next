@@ -23,6 +23,7 @@ const navLinks: NavItem[] = [
       { label: "Gallery", href: "/gallery" },
       { label: "Server Images", href: "/getServerImages" },
       { label: "Photo Light Gallery", href: "/photogallery" },
+      { label: "Upload Image", href: "/upload" },
     ],
   },
   {

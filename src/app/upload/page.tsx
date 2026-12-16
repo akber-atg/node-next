@@ -10,6 +10,8 @@ export default function UploadPage() {
   const [uploading, setUploading] = useState(false);
   const [category, setCategory] = useState("");
   const [previewUrl, setPreviewUrl] = useState("");
+  const [uploadedImageName, setUploadedImageName] = useState("");
+
   const [dimensions, setDimensions] = useState<{
     width: number;
     height: number;
@@ -45,13 +47,11 @@ export default function UploadPage() {
       if (!response.ok) {
         throw new Error(result.error || "Upload failed.");
       }
-
+      setUploadedImageName(result.fileName);
       setMessage("Image uploaded successfully!");
-      setFile(null);
+      // setFile(null);
     } catch (error) {
-      setMessage(
-        error instanceof Error ? error.message : "Something went wrong.",
-      );
+      setMessage(error instanceof Error ? error.message : "Something went wrong.");
     } finally {
       setUploading(false);
     }
@@ -60,12 +60,7 @@ export default function UploadPage() {
   return (
     <div className="globalContainer">
       <h1>Upload an Image</h1>
-      <RadioGroup
-        options={categories}
-        name="imageCategory"
-        selectedValue={category}
-        onChange={setCategory}
-      />
+      <RadioGroup options={categories} name="imageCategory" selectedValue={category} onChange={setCategory} />
 
       <input
         type="file"
@@ -86,8 +81,7 @@ export default function UploadPage() {
           </p>
           {dimensions && (
             <p>
-              <strong>Dimensions:</strong> {dimensions.width} ×{" "}
-              {dimensions.height} pixels
+              <strong>Dimensions:</strong> {dimensions.width} × {dimensions.height} pixels
             </p>
           )}
           <img
@@ -109,6 +103,9 @@ export default function UploadPage() {
         </div>
       )}
 
+      {uploadedImageName && (
+        <span>Uploaded File Name: {uploadedImageName}</span>
+      )}
       <div style={{ marginTop: "20px" }}>
         <button
           onClick={handleUpload}
