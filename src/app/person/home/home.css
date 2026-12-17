@@ -4,7 +4,7 @@
 
 .hero-image {
   position: relative;
-  height: 300px; /* Set whatever height you want */
+  height: 600px; /* Set whatever height you want */
   overflow: hidden;
 }
 
@@ -26,9 +26,9 @@
 
 .hero-content {
   position: absolute;
-  top: 50%;
+  top:25%;
   left: 8%;
-  transform: translateY(-50%);
+  /* transform: translateY(-50%); */
   z-index: 2;
   color: white;
   max-width: 600px;
@@ -41,7 +41,7 @@
 }
 
 .hero-content h4 {
-  font-size: 38px;
+  font-size: 22px;
   font-weight: 600;
   margin: 12px 0;
 }
