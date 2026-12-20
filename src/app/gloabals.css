@@ -7,6 +7,8 @@
   --color-background: #ffffff;
   --color-primary: #e7919d;
   --color-legend: #415ea1;
+  --color-listBackground: #e7ad2e;
+  --color-listItems: #fdfdfd;
 }
 
 /* Basic reset */
