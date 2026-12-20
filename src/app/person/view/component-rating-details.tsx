@@ -18,10 +18,13 @@ interface Question {
   question_id: number;
   description: string;
 }
+
 interface evaluator {
   evaluator_id: number;
   name: string;
   email: string;
+  person_id: number | null;
+  comments: string | null;
 }
 
 interface RatingDetailsProps {
@@ -51,18 +54,6 @@ export default function RatingDetails({
     <fieldset className="rating-details-box legend-section-border">
       <legend>
         <span>Evaluator Details</span>
-
-        {/* <button
-          type="button"
-          onClick={() => setShowDetails((prev) => !prev)}
-          className="toggle-btn"
-          aria-expanded={showDetails}
-          aria-label={
-            showDetails ? "Collapse rating details" : "Expand rating details"
-          }
-        >
-          {showDetails ? "−" : "+"}
-        </button> */}
       </legend>
 
       {selectedEvaluatorId ? (
@@ -80,7 +71,7 @@ export default function RatingDetails({
 
             <div className="summaryRow">
               <span className="summaryLabel">Comments:</span>
-              <span className="summaryValue">********</span>
+              <span className="summaryValue">{evaluator?.comments}</span>
             </div>
           </div>
 

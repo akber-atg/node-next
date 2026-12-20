@@ -41,6 +41,8 @@ interface evaluator {
   evaluator_id: number;
   name: string;
   email: string;
+  person_id: number | null;
+  comments: string | null;
 }
 
 export default function ViewPersonRating() {
@@ -107,32 +109,38 @@ export default function ViewPersonRating() {
       : 0;
 
   const evaluatorSummary = useMemo(() => {
-    return Object.values(
-      personRatings.reduce(
-        (acc, item) => {
-          if (!acc[item.evaluator_id]) {
-            acc[item.evaluator_id] = {
-              evaluator_id: item.evaluator_id,
-              totalRating: 0,
-              totalQuestions: 0,
-            };
-          }
+    const grouped = personRatings.reduce(
+      (acc, item) => {
+        if (!acc[item.evaluator_id]) {
+          acc[item.evaluator_id] = {
+            evaluator_id: item.evaluator_id,
+            totalRating: 0,
+            totalQuestions: 0,
+          };
+        }
 
-          acc[item.evaluator_id].totalRating += Number(item.rating) || 0;
-          acc[item.evaluator_id].totalQuestions += 1;
+        acc[item.evaluator_id].totalRating += Number(item.rating) || 0;
+        acc[item.evaluator_id].totalQuestions += 1;
 
-          return acc;
-        },
-        {} as Record<
-          number,
-          {
-            evaluator_id: number;
-            totalRating: number;
-            totalQuestions: number;
-          }
-        >,
-      ),
+        return acc;
+      },
+      {} as Record<
+        number,
+        {
+          evaluator_id: number;
+          totalRating: number;
+          totalQuestions: number;
+        }
+      >,
     );
+
+    return Object.values(grouped).map((summary) => ({
+      ...summary,
+      totalRating:
+        summary.totalQuestions > 0
+          ? summary.totalRating / summary.totalQuestions
+          : 0,
+    }));
   }, [personRatings]);
 
   // Get Categories
@@ -207,9 +215,12 @@ export default function ViewPersonRating() {
     if (selectedEvaluatorId == null) return;
     const fetchEvaluator = async () => {
       try {
-        const response = await fetch(
-          `/api/evaluator/?evaluator_id=${selectedEvaluatorId}`,
-        );
+        const params = new URLSearchParams({
+          evaluator_id: String(selectedEvaluatorId),
+          person_id: String(selectedPersonId),
+        });
+
+        const response = await fetch(`/api/evaluator/?${params.toString()}`);
 
         if (!response.ok) {
           throw new Error("Failed to fetch evaluator details");

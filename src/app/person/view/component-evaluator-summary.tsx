@@ -51,7 +51,9 @@ export default function EvaluatorSummaryTable({
                   <button
                     type="button"
                     className="btn btn-success"
-                    onClick={() => onSelectEvaluator(evaluator.evaluator_id)}
+                    onClick={() => {
+                      onSelectEvaluator(evaluator.evaluator_id);
+                    }}
                   >
                     Details
                   </button>

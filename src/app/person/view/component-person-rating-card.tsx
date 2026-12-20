@@ -43,8 +43,14 @@ export default function PersonRatingCard({ person }: PersonCardProps) {
           </span> */}
         </div>
 
-        <div className={styles.evaluatorCount}>
-          Evaluated by {person.evaluator_count} people
+        <div className={styles.cardFooter}>
+          <div className={styles.evaluatorCount}>
+            Evaluated by {person.evaluator_count} people
+          </div>
+
+          <button type="button" className={styles.rateButton}>
+            Rate Now
+          </button>
         </div>
       </div>
     </div>
