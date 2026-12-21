@@ -33,6 +33,8 @@ interface Person {
 }
 
 export default function Home() {
+  const router = useRouter();
+
   const [searchTerm, setSearchTerm] = useState("");
   const { persons, loading, error } = usePersons("/api/person/topratings");
 
@@ -71,9 +73,10 @@ export default function Home() {
         <SearchResults<Person>
           endpoint="/api/person/search"
           searchTerm={searchTerm}
-          renderItem={(person) => (
-            <div key={person.person_id}>{person.name}</div>
-          )}
+          renderItem={(person) => <div>{person.name}</div>}
+          onSelect={(person) => {
+            router.push(`/person/view?person_id=${person.person_id}`);
+          }}
         />
       </div>
       <div>
@@ -82,14 +85,6 @@ export default function Home() {
             <PersonRatingCard key={person.person_id} person={person} />
           ))}
         </div>
-
-        {/* <ul>
-          {persons.map((person) => (
-            <li key={person.person_id}>
-              {person.name} — {person.total_rating} ({person.evaluator_count})
-            </li>
-          ))}
-        </ul> */}
       </div>
     </>
   );

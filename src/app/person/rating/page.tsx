@@ -1,8 +1,12 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import StarRating from "@/components/star_ratings";
+import { useSearchParams } from "next/navigation";
 import Link from "next/link";
+
+//components
+import StarRating from "@/components/star_ratings";
+
 import styles from "@/app/person/person.module.css";
 import CharacterLimitedTextArea from "@/components/text_area";
 
@@ -38,20 +42,26 @@ const RatingForm = () => {
     text: string;
   } | null>(null);
 
+  //read query parameter
+  const searchParams = useSearchParams();
+  const id = searchParams.get("person_id");
+
+  console.log("Search params:", searchParams.toString());
+  console.log("Person ID:", id);
+
   const [selectedPersonId, setSelectedPersonId] = useState<number | null>(null);
   const [loading, setLoading] = useState(true);
   const [personRatings, setPersonRatings] = useState<PersonRating[]>([]);
   const [persons, setPersons] = useState<Person[]>([]);
   const [comments, setComments] = useState<string>("");
   const [showSuccess, setShowSuccess] = useState(false);
-
   const [categories, setCategories] = useState<Categories[]>([]);
-
   const [evaluator, setEvaluator] = useState<EvaluationUser>({
     name: "",
     email: "",
     id: 0,
   });
+
   const [isValidated, setIsValidated] = useState(false);
 
   useEffect(() => {
@@ -71,6 +81,9 @@ const RatingForm = () => {
     };
 
     loadPersons();
+    if (id) {
+      setSelectedPersonId(Number(id));
+    }
   }, []);
 
   // Find selected person

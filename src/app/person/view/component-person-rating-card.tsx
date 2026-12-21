@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 import StarRating from "../../../components/star_ratings";
 
 import styles from "./component-person-rating-card.module.css";
@@ -12,6 +13,7 @@ interface PersonCardProps {
 }
 
 export default function PersonRatingCard({ person }: PersonCardProps) {
+  const router = useRouter();
   const [showDetails, setShowDetails] = useState(false);
 
   const averageRating =
@@ -48,7 +50,13 @@ export default function PersonRatingCard({ person }: PersonCardProps) {
             Evaluated by {person.evaluator_count} people
           </div>
 
-          <button type="button" className={styles.rateButton}>
+          <button
+            type="button"
+            className={styles.rateButton}
+            onClick={() =>
+              router.push(`/person/rating?person_id=${person.person_id}`)
+            }
+          >
             Rate Now
           </button>
         </div>
