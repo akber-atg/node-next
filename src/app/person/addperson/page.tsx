@@ -4,14 +4,11 @@
 import styles from "./person.module.css";
 import { useActionState, useState, useEffect } from "react";
 
-import {
-  personAction,
-  type ActionResponse,
-} from "../../app/Actions/personAction";
+import { personAction, type ActionResponse } from "@/app/Actions/personAction";
 import {
   personSchema,
   PersonFormData,
-} from "./../../lib/validations/person.schema";
+} from "../../../lib/validations/person.schema";
 // import { Phone, Mail, MapPin } from 'lucide-react';
 // import { Turnstile } from '@marsidev/react-turnstile';
 

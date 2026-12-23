@@ -2,10 +2,13 @@
 "use client";
 
 import useCategories from "@/app/hooks/useCategories";
-import styles from "../person.module.css";
+import styles from "@/app/person/addperson/person.module.css";
 import { useActionState, useState, useEffect } from "react";
 
-import { questionAction, type ActionResponse } from "@/app/Actions/questionAction";
+import {
+  questionAction,
+  type ActionResponse,
+} from "@/app/Actions/questionAction";
 import { set } from "zod";
 
 interface Category {
@@ -26,11 +29,16 @@ const initialState: ActionResponse = {
 };
 
 export default function AddQuestions() {
-  const [state, formAction, isPending] = useActionState(questionAction, initialState);
+  const [state, formAction, isPending] = useActionState(
+    questionAction,
+    initialState,
+  );
   const { categories, loading, error } = useCategories();
   const [selectedCategory, setSelectedCategory] = useState<number | null>(null);
   const [description, setDescription] = useState<string>("");
-  const [selectedQuestionId, setSelectedQuestionId] = useState<number | null>(null);
+  const [selectedQuestionId, setSelectedQuestionId] = useState<number | null>(
+    null,
+  );
   const [mode, setMode] = useState<ActionMode>("add");
 
   const [questions, setQuestions] = useState<Question[]>([]);
@@ -41,14 +49,19 @@ export default function AddQuestions() {
     setIsEditing(true);
 
     try {
-      const response = await fetch("/api/questions?category=" + selectedCategory);
+      const response = await fetch(
+        "/api/questions?category=" + selectedCategory,
+      );
       if (!response.ok) {
         throw new Error("Failed to fetch questions");
       }
       const result = await response.json();
       setQuestions(result);
     } catch (err) {
-      alert("Error fetching questions: " + (err instanceof Error ? err.message : "Something went wrong"));
+      alert(
+        "Error fetching questions: " +
+          (err instanceof Error ? err.message : "Something went wrong"),
+      );
     }
   };
 
@@ -73,16 +86,26 @@ export default function AddQuestions() {
   return (
     <div>
       <h4>Add Question</h4>
-      <form action={formAction} onSubmit={handleClientSubmit} className={styles.form}>
-         <input type="hidden" name="mode" value={mode} />
-          <input type="hidden" name="question_id" value={selectedQuestionId ?? ""} />
+      <form
+        action={formAction}
+        onSubmit={handleClientSubmit}
+        className={styles.form}
+      >
+        <input type="hidden" name="mode" value={mode} />
+        <input
+          type="hidden"
+          name="question_id"
+          value={selectedQuestionId ?? ""}
+        />
 
         <label>Select Category</label>
         <select
           name="category_id"
           value={selectedCategory ?? ""}
           className={styles.select}
-          onChange={(e) => setSelectedCategory(e.target.value ? Number(e.target.value) : null)}
+          onChange={(e) =>
+            setSelectedCategory(e.target.value ? Number(e.target.value) : null)
+          }
         >
           <option value="">-- Select Category --</option>
 
@@ -107,12 +130,18 @@ export default function AddQuestions() {
         {/* )} */}
 
         <div>
-          <button type="button" className="btn btn-info" onClick={() => {handleIsEditing("add"); 
-                                                                        setSelectedCategory(null); 
-                                                                        setDescription(""); 
-                                                                        setSelectedQuestionId(null);
-                                                                        setIsEditing(false);
-                                                                        setQuestions([]);}}>
+          <button
+            type="button"
+            className="btn btn-info"
+            onClick={() => {
+              handleIsEditing("add");
+              setSelectedCategory(null);
+              setDescription("");
+              setSelectedQuestionId(null);
+              setIsEditing(false);
+              setQuestions([]);
+            }}
+          >
             Add
           </button>
 
@@ -123,10 +152,7 @@ export default function AddQuestions() {
           >
             View Questions
           </button>
-          <button
-            type="submit"
-            className="btn btn-info"
-          >
+          <button type="submit" className="btn btn-info">
             Save
           </button>
         </div>
@@ -144,10 +170,11 @@ export default function AddQuestions() {
 
                   <button
                     type="button"
-                    onClick={() => {setSelectedQuestionId(q.question_id);
-                                    setDescription(q.description);
-                                    handleIsEditing("edit")}}
-
+                    onClick={() => {
+                      setSelectedQuestionId(q.question_id);
+                      setDescription(q.description);
+                      handleIsEditing("edit");
+                    }}
                     className={styles.editBtn}
                   >
                     Edit

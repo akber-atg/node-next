@@ -75,7 +75,9 @@ export default function Home() {
           searchTerm={searchTerm}
           renderItem={(person) => <div>{person.name}</div>}
           onSelect={(person) => {
-            router.push(`/person/view?person_id=${person.person_id}`);
+            router.push(
+              `/person/viewpersonrating?person_id=${person.person_id}`,
+            );
           }}
         />
       </div>

@@ -6,7 +6,7 @@ import Questions from "./component-questions";
 import Profile from "./component-profile";
 import EvaluatorSummaryTable from "./component-evaluator-summary";
 import RatingDetails from "./component-rating-details";
-import styles from "../person.module.css";
+import styles from "@/app/person/addperson/person.module.css";
 import { useEffect, useState, useMemo } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";

@@ -43,8 +43,8 @@ const navLinks: NavItem[] = [
   {
     label: "Ratings",
     children: [
-      { label: "Add Person", href: "/person" },
-      { label: "View Rating", href: "/person/view" },
+      { label: "Add Person", href: "/person/addperson" },
+      { label: "View Rating By Category", href: "/person/view" },
       { label: "Add Rating", href: "/person/rating" },
       { label: "Add Question", href: "/person/questions" },
       { label: "Home", href: "/person/home" },

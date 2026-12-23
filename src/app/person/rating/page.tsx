@@ -7,7 +7,7 @@ import Link from "next/link";
 //components
 import StarRating from "@/components/star_ratings";
 
-import styles from "@/app/person/person.module.css";
+import styles from "@/app/person/addperson/person.module.css";
 import CharacterLimitedTextArea from "@/components/text_area";
 
 import type {
