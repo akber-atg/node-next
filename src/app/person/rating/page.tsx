@@ -10,11 +10,7 @@ import StarRating from "@/components/star_ratings";
 import styles from "@/app/person/addperson/person.module.css";
 import CharacterLimitedTextArea from "@/components/text_area";
 
-import type {
-  Person,
-  Category,
-  EvaluationUser,
-} from "@/components/star_ratings";
+import type { Person, Category, EvaluationUser } from "@/components/star_ratings";
 import { useRouter } from "next/navigation";
 
 interface PersonRating {
@@ -67,7 +63,7 @@ const RatingForm = () => {
   useEffect(() => {
     const loadPersons = async () => {
       try {
-        const response = await fetch("/api/person");
+        const response = await fetch("/api/person/person-rating");
         if (!response.ok) {
           throw new Error("Failed to load persons");
         }
@@ -90,17 +86,11 @@ const RatingForm = () => {
   const selectedPerson = persons.find((p) => p.person_id === selectedPersonId);
 
   // Find person's category
-  const selectedCategory = categories.find(
-    (c) => c.category_id === selectedPerson?.category_id,
-  );
+  const selectedCategory = categories.find((c) => c.category_id === selectedPerson?.category_id);
 
   // Get existing rating for a question
   const getRating = (questionId: number) => {
-    return (
-      personRatings.find(
-        (r) => r.personId === selectedPersonId && r.questionId === questionId,
-      )?.rating ?? 0
-    );
+    return personRatings.find((r) => r.personId === selectedPersonId && r.questionId === questionId)?.rating ?? 0;
   };
 
   const addRatingsToDatabase = async () => {
@@ -183,10 +173,7 @@ const RatingForm = () => {
     } catch (error) {
       setStatusMessage({
         type: "error",
-        text:
-          error instanceof Error
-            ? error.message
-            : "You have already rated this person",
+        text: error instanceof Error ? error.message : "You have already rated this person",
       });
     }
   };
@@ -195,14 +182,10 @@ const RatingForm = () => {
   const updateRating = (questionId: number, rating: number) => {
     if (selectedPersonId === null) return;
     setPersonRatings((prev) => {
-      const existingIndex = prev.findIndex(
-        (r) => r.personId === selectedPersonId && r.questionId === questionId,
-      );
+      const existingIndex = prev.findIndex((r) => r.personId === selectedPersonId && r.questionId === questionId);
 
       if (existingIndex !== -1) {
-        return prev.map((item, index) =>
-          index === existingIndex ? { ...item, rating } : item,
-        );
+        return prev.map((item, index) => (index === existingIndex ? { ...item, rating } : item));
       }
       return [
         ...prev,
@@ -222,31 +205,15 @@ const RatingForm = () => {
       <div className={styles.leftColumn}>
         <h2>Rate A Person</h2>
         <h6>Professional Performance & Peer Evaluation</h6>
-        <p>
-          Share honest, constructive feedback to help evaluate performance
-          across key categories.
-        </p>
+        <p>Share honest, constructive feedback to help evaluate performance across key categories.</p>
         <ul className="checklist">
-          <li>
-            Verify your identity - Enter your name and email address to verify
-            your session.
-          </li>
-          <li>
-            Select Evaluation - Select the person you want to evaluate from the
-            list.
-          </li>
-          <li>
-            Access Core competencies - Rate each question from 1 to 5 stars and
-            save your submission.
-          </li>
-          <li>
-            Submit Securely - Rate each question from 1 to 5 stars and save your
-            submission.
-          </li>
+          <li>Verify your identity - Enter your name and email address to verify your session.</li>
+          <li>Select Evaluation - Select the person you want to evaluate from the list.</li>
+          <li>Access Core competencies - Rate each question from 1 to 5 stars and save your submission.</li>
+          <li>Submit Securely - Rate each question from 1 to 5 stars and save your submission.</li>
         </ul>
         <p className="mutedNote">
-          All responses are confidential and used exclusively for constructive
-          feedback and performace development
+          All responses are confidential and used exclusively for constructive feedback and performace development
         </p>
       </div>
 
@@ -292,11 +259,7 @@ const RatingForm = () => {
             <label>Select Person</label>
             <select
               value={selectedPersonId ?? ""}
-              onChange={(e) =>
-                setSelectedPersonId(
-                  e.target.value ? Number(e.target.value) : null,
-                )
-              }
+              onChange={(e) => setSelectedPersonId(e.target.value ? Number(e.target.value) : null)}
               className={styles.select}
             >
               <option value="">-- Select A Person --</option>
@@ -309,25 +272,14 @@ const RatingForm = () => {
           </div>
 
           {statusMessage && (
-            <div
-              role="alert"
-              className={
-                statusMessage.type === "error"
-                  ? styles.errorBanner
-                  : styles.successBanner
-              }
-            >
+            <div role="alert" className={statusMessage.type === "error" ? styles.errorBanner : styles.successBanner}>
               {statusMessage.text}
             </div>
           )}
 
           {!isValidated && (
             <div className="buttonGroup">
-              <button
-                type="button"
-                onClick={validateEvaluator}
-                className="btn btn-info actionBtn"
-              >
+              <button type="button" onClick={validateEvaluator} className="btn btn-info actionBtn">
                 Confirm
               </button>
               <Link href="/person/view" className="btn btn-info actionBtn">
@@ -350,9 +302,7 @@ const RatingForm = () => {
                     <div>
                       <StarRating
                         value={getRating(question.question_id)}
-                        onChange={(rating) =>
-                          updateRating(question.question_id, rating)
-                        }
+                        onChange={(rating) => updateRating(question.question_id, rating)}
                       />
                     </div>
                   </div>
@@ -368,11 +318,7 @@ const RatingForm = () => {
               placeholder="Enter evaluator comments..."
             />
 
-            <button
-              type="button"
-              onClick={addRatingsToDatabase}
-              className="btn btn-info"
-            >
+            <button type="button" onClick={addRatingsToDatabase} className="btn btn-info">
               Save My Ratings
             </button>
           </>

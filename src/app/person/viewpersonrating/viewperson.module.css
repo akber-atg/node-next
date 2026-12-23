@@ -140,7 +140,15 @@
   margin-bottom: 0.35rem;
 }
 
-@media (max-width: 640px) {
+.container p {
+  width: 100% !important;
+}
+.profileImage {
+  display: block;
+  margin: 0 auto;
+}
+
+@media (max-width: 768px) {
   .container {
     margin: 1rem;
     padding: 1.25rem;

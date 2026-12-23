@@ -1,0 +1,32 @@
+.wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.dropdown {
+  position: absolute;
+  top: 100%; /* sits right below the search input */
+  left: 0;
+  right: 0;
+  z-index: 1000; /* stays on top of everything else */
+  background: #ffffff;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  max-height: 300px; /* scrolls if there are lots of results */
+  overflow-y: auto;
+}
+
+.item {
+  padding: 0.65rem 1rem;
+  cursor: pointer;
+}
+
+.item:hover {
+  background-color: #f3f4f6;
+}
+
+.status {
+  padding: 0.65rem 1rem;
+  margin: 0;
+}

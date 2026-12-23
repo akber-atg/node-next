@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { useRouter } from "next/navigation";
+import styles from "./search.module.css";
 
 interface SearchResultsProps<T> {
   endpoint: string;
@@ -10,14 +10,7 @@ interface SearchResultsProps<T> {
   onSelect: (item: T) => void;
 }
 
-function SearchResults<T>({
-  endpoint,
-  searchTerm,
-  renderItem,
-  onSelect,
-}: SearchResultsProps<T>) {
-  const router = useRouter();
-
+function SearchResults<T>({ endpoint, searchTerm, renderItem, onSelect }: SearchResultsProps<T>) {
   const [results, setResults] = useState<T[]>([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
@@ -35,17 +28,13 @@ function SearchResults<T>({
         setLoading(true);
         setError("");
 
-        const response = await fetch(
-          `${endpoint}?q=${encodeURIComponent(searchTerm)}`,
-          { signal: controller.signal },
-        );
+        const response = await fetch(`${endpoint}?q=${encodeURIComponent(searchTerm)}`, { signal: controller.signal });
 
         if (!response.ok) {
           throw new Error("Unable to retrieve data.");
         }
 
         const data: T[] = await response.json();
-
         setResults(data);
       } catch (err) {
         if (err instanceof Error && err.name !== "AbortError") {
@@ -66,32 +55,22 @@ function SearchResults<T>({
     };
   }, [endpoint, searchTerm]);
 
-  if (loading) return <p>Loading...</p>;
-
-  if (error) return <p>{error}</p>;
-
-  if (!results.length) return <p>No matching records found.</p>;
+  if (!searchTerm.trim()) return null;
 
   return (
-    <div>
-      {results.map((item, index) => (
-        <div
-          key={index}
-          onClick={() => onSelect(item)}
-          style={{ cursor: "pointer" }}
-        >
-          {renderItem(item)}
-        </div>
-      ))}
+    <div className={styles.wrapper}>
+      <div className={styles.dropdown}>
+        {loading && <p className={styles.status}>Loading...</p>}
+        {error && <p className={styles.status}>{error}</p>}
+        {!loading &&
+          !error &&
+          results.map((item, index) => (
+            <div key={index} className={styles.item} onClick={() => onSelect(item)}>
+              {renderItem(item)}
+            </div>
+          ))}
+      </div>
     </div>
-
-    // <div>
-    //     {results.map((item, index) => (
-    //         <React.Fragment key={index}>
-    //             {renderItem(item)}
-    //         </React.Fragment>
-    //     ))}
-    // </div>
   );
 }
 

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useSearchParams } from "next/navigation";
 
 import styles from "./viewperson.module.css";
 
@@ -57,17 +58,20 @@ export interface PersonEvaluationResult {
 }
 
 export default function ViewPerson() {
-  const [evaluation, setEvaluation] = useState<PersonEvaluationResult | null>(
-    null,
-  );
+  const [evaluation, setEvaluation] = useState<PersonEvaluationResult | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
+  //
+  const imageBasePath = process.env.NEXT_PUBLIC_PROFILE_IMAGE_PATH ?? "/images/rotator/";
+
+  const searchParams = useSearchParams();
+  const personId = searchParams.get("person_id");
+
   useEffect(() => {
-    debugger;
     const loadPersonEvaluation = async () => {
       try {
-        const response = await fetch("/api/person/rating?person_id=6");
+        const response = await fetch(`/api/person/rating?person_id=${personId}`);
         if (!response.ok) {
           throw new Error("Failed to load person evaluation");
         }
@@ -80,8 +84,7 @@ export default function ViewPerson() {
           return;
         }
 
-        const parsed: PersonEvaluationResult =
-          typeof raw === "string" ? JSON.parse(raw) : raw;
+        const parsed: PersonEvaluationResult = typeof raw === "string" ? JSON.parse(raw) : raw;
 
         setEvaluation(parsed);
       } catch (err) {
@@ -104,16 +107,13 @@ export default function ViewPerson() {
       <div className={styles.header}>
         <h1 className={styles.title}>{evaluation.person.name}</h1>
         <div className={styles.metaBar}>
-          <span className={styles.badge}>
-            Category: {evaluation.person.category_name}
-          </span>
+          <span className={styles.badge}>Category: {evaluation.person.category_name}</span>
           <span className={`${styles.badge} ${styles.badgeHighlight}`}>
             Average Rating: {evaluation.person.average_rating ?? "N/A"}
           </span>
-          <span className={styles.badge}>
-            Evaluators: {evaluation.person.total_evaluators}
-          </span>
+          <span className={styles.badge}>Evaluators: {evaluation.person.total_evaluators}</span>
         </div>
+        <img src={`${imageBasePath}${evaluation.person.image_url}`} className={styles.profileImage}></img>
         <p className={styles.profile}>{evaluation.person.profile}</p>
       </div>
 
