@@ -117,7 +117,7 @@ export default function ViewPerson() {
         <p className={styles.profile}>{evaluation.person.profile}</p>
       </div>
 
-      <h2 className={styles.sectionTitle}>Question Ratings</h2>
+      <h2 className={styles.sectionTitle}>Individual Question Rating</h2>
       <ul className={styles.list}>
         {evaluation.question_ratings.map((q) => (
           <li key={q.question_id} className={styles.card}>

@@ -14,13 +14,14 @@ import { usePersons } from "@/app/hooks/usePersons";
 import SearchResults from "@/components/search";
 import CheckList from "@/components/list_items";
 import { SearchInput } from "@/components/search_input";
-import PersonRatingCard from "../view/component-person-rating-card";
+import PersonRatingCard from "@/app/person/view/component-person-rating-card";
+// import PersonRatingCard from "../view/component-person-rating-card";
 
 // css
 import "./home.css";
 
 const features = [
-  "Professional Hair Styling",
+  "Rate your politician",
   "Expert Hair Coloring",
   "Personalized Consultation",
   "Premium Beauty Products",
@@ -41,29 +42,38 @@ export default function Home() {
   return (
     <>
       <section className="hero">
-        <div className="hero-image">
-          <img src="/images/rotator/1.jpg"></img>
-          <div className="hero-content">
-            <h6>WELCOME TO ABC</h6>
-            <h4>The Rating you were looking for</h4>
-            <h6>Discover the art of beauty and relaxation.</h6>
+        <img src="/images/rotator/1.jpg" alt="Honest Rating" className="hero-bg" />
 
+        <div className="hero-overlay">
+          <div className="hero-left">
+            <h3>Welcome to Honest Rating</h3>
+            <h4>The Rating you were looking for</h4>
+            <h5>Discover before you decide</h5>
             <CheckList items={features} />
           </div>
-          <svg
-            className="hero-wave"
-            viewBox="0 0 1440 150"
-            preserveAspectRatio="none"
-          >
-            <path
-              d="M0,60 C360,150 900,0 1440,80 L1440,150 L0,150 Z"
-              fill="white"
-            />
-          </svg>
+
+          <div className="hero-right" style={{ border: "solid 1px red" }}>
+            <div className="search-container">
+              <SearchInput
+                value={searchTerm}
+                onChange={(e) => setSearchTerm(e.target.value)}
+                placeholder="Search person..."
+                ariaLabel="Search person"
+              />
+              <SearchResults<Person>
+                endpoint="/api/person/search"
+                searchTerm={searchTerm}
+                renderItem={(person) => <div style={{ color: "red" }}>{person.name}</div>}
+                onSelect={(person) => {
+                  router.push(`/person/viewpersonrating?person_id=${person.person_id}`);
+                }}
+              />
+            </div>
+          </div>
         </div>
       </section>
 
-      <div className="search-container">
+      {/* <div className="search-container">
         <SearchInput
           value={searchTerm}
           onChange={(e) => setSearchTerm(e.target.value)}
@@ -75,12 +85,10 @@ export default function Home() {
           searchTerm={searchTerm}
           renderItem={(person) => <div>{person.name}</div>}
           onSelect={(person) => {
-            router.push(
-              `/person/viewpersonrating?person_id=${person.person_id}`,
-            );
+            router.push(`/person/viewpersonrating?person_id=${person.person_id}`);
           }}
         />
-      </div>
+      </div> */}
       <div>
         <div className="personsGrid">
           {persons.map((person) => (

@@ -58,19 +58,19 @@ function SearchResults<T>({ endpoint, searchTerm, renderItem, onSelect }: Search
   if (!searchTerm.trim()) return null;
 
   return (
-    <div className={styles.wrapper}>
-      <div className={styles.dropdown}>
-        {loading && <p className={styles.status}>Loading...</p>}
-        {error && <p className={styles.status}>{error}</p>}
-        {!loading &&
-          !error &&
-          results.map((item, index) => (
-            <div key={index} className={styles.item} onClick={() => onSelect(item)}>
-              {renderItem(item)}
-            </div>
-          ))}
-      </div>
+    // <div className={styles.wrapper}>
+    <div className={styles.dropdown}>
+      {loading && <p className={styles.status}>Loading...</p>}
+      {error && <p className={styles.status}>{error}</p>}
+      {!loading &&
+        !error &&
+        results.map((item, index) => (
+          <div key={index} className={styles.item} onClick={() => onSelect(item)}>
+            {renderItem(item)}
+          </div>
+        ))}
     </div>
+    // </div>
   );
 }
 

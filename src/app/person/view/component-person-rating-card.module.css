@@ -11,7 +11,9 @@
   display: flex;
   flex-direction: column;
 }
-
+.card p {
+  width: 100% !important;
+}
 .imageContainer {
   width: 100%;
   height: 220px;
@@ -38,6 +40,7 @@
   font-weight: 600;
   margin: 0 0 10px;
   color: #333333;
+  text-transform: capitalize;
 }
 
 .profile {

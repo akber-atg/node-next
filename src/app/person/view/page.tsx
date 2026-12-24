@@ -46,9 +46,7 @@ interface evaluator {
 }
 
 export default function ViewPersonRating() {
-  const [selectedCategoryId, setSelectedCategoryId] = useState<number | null>(
-    null,
-  );
+  const [selectedCategoryId, setSelectedCategoryId] = useState<number | null>(null);
 
   const [alertData, setAlertData] = useState<Categories[]>([]);
   const [persons, setPersons] = useState<Person[]>([]);
@@ -56,9 +54,7 @@ export default function ViewPersonRating() {
 
   // const [hoveredRatingId, setHoveredRatingId] = useState<number | null>(null);
   const [selectedPersonId, setSelectedPersonId] = useState<number | null>(null);
-  const [selectedEvaluatorId, setSelectedEvaluatorId] = useState<number | null>(
-    null,
-  );
+  const [selectedEvaluatorId, setSelectedEvaluatorId] = useState<number | null>(null);
   const [personRatings, setPersonRatings] = useState<personRating[]>([]);
   const [ratingLoading, setRatingLoading] = useState(false);
   const [showSection, setShowSection] = useState(false);
@@ -101,11 +97,8 @@ export default function ViewPersonRating() {
 
   const overallRating =
     totalEvaluators > 0
-      ? ratingSummary.reduce(
-          (sum, evaluator) =>
-            sum + evaluator.totalRating / evaluator.totalQuestions,
-          0,
-        ) / totalEvaluators
+      ? ratingSummary.reduce((sum, evaluator) => sum + evaluator.totalRating / evaluator.totalQuestions, 0) /
+        totalEvaluators
       : 0;
 
   const evaluatorSummary = useMemo(() => {
@@ -136,10 +129,7 @@ export default function ViewPersonRating() {
 
     return Object.values(grouped).map((summary) => ({
       ...summary,
-      totalRating:
-        summary.totalQuestions > 0
-          ? summary.totalRating / summary.totalQuestions
-          : 0,
+      totalRating: summary.totalQuestions > 0 ? summary.totalRating / summary.totalQuestions : 0,
     }));
   }, [personRatings]);
 
@@ -167,9 +157,7 @@ export default function ViewPersonRating() {
 
     const fetchPersons = async () => {
       try {
-        const response = await fetch(
-          `/api/person?categoryId=${selectedCategoryId}`,
-        );
+        const response = await fetch(`/api/person/person-rating?categoryId=${selectedCategoryId}`);
 
         if (!response.ok) {
           throw new Error("Failed to fetch persons");
@@ -275,11 +263,7 @@ export default function ViewPersonRating() {
           <> */}
         <select
           value={selectedPersonId ?? ""}
-          onChange={(e) =>
-            handlePersonChangeClick(
-              e.target.value ? Number(e.target.value) : null,
-            )
-          }
+          onChange={(e) => handlePersonChangeClick(e.target.value ? Number(e.target.value) : null)}
         >
           <option value="">-- Select Person --</option>
 
@@ -316,19 +300,14 @@ export default function ViewPersonRating() {
           {showSection ? (
             <div className={styles.ratingSummary}>
               <span className={styles.ratingPart}>
-                <span className={styles.highlightNumber}>
-                  {overallRating.toFixed(1)}
-                </span>{" "}
+                <span className={styles.highlightNumber}>{overallRating.toFixed(1)}</span>{" "}
                 <span className={styles.highlightNumber}>/ 5</span>
               </span>
 
               <span className={styles.divider}>•</span>
 
               <span className={styles.ratingPart}>
-                Based on{" "}
-                <span className={styles.highlightNumber}>
-                  {totalEvaluators}
-                </span>{" "}
+                Based on <span className={styles.highlightNumber}>{totalEvaluators}</span>{" "}
                 {totalEvaluators === 1 ? "evaluator" : "evaluators"}
               </span>
             </div>
@@ -347,10 +326,7 @@ export default function ViewPersonRating() {
             <legend>
               <span>Rating Details</span>
             </legend>
-            <EvaluatorSummaryTable
-              evaluatorSummary={evaluatorSummary}
-              onSelectEvaluator={setSelectedEvaluatorId}
-            />
+            <EvaluatorSummaryTable evaluatorSummary={evaluatorSummary} onSelectEvaluator={setSelectedEvaluatorId} />
           </fieldset>
         </div>
 
