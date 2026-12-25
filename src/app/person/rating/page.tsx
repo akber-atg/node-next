@@ -3,15 +3,15 @@
 import { useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { ArrowUpRight } from "lucide-react";
+// css
+import styles from "@/app/person/addperson/person.module.css";
 
 //components
 import StarRating from "@/components/star_ratings";
-
-import styles from "@/app/person/addperson/person.module.css";
 import CharacterLimitedTextArea from "@/components/text_area";
-
 import type { Person, Category, EvaluationUser } from "@/components/star_ratings";
-import { useRouter } from "next/navigation";
 
 interface PersonRating {
   evaluatorId: number;
@@ -203,14 +203,20 @@ const RatingForm = () => {
     <div className={styles.wrapper}>
       {/* LEFT COLUMN (50%) */}
       <div className={styles.leftColumn}>
-        <h2>Rate A Person</h2>
-        <h6>Professional Performance & Peer Evaluation</h6>
         <p>Share honest, constructive feedback to help evaluate performance across key categories.</p>
         <ul className="checklist">
-          <li>Verify your identity - Enter your name and email address to verify your session.</li>
-          <li>Select Evaluation - Select the person you want to evaluate from the list.</li>
-          <li>Access Core competencies - Rate each question from 1 to 5 stars and save your submission.</li>
-          <li>Submit Securely - Rate each question from 1 to 5 stars and save your submission.</li>
+          <li>
+            <span>Verify your identity</span> - Enter your name and email address to verify your session.
+          </li>
+          <li>
+            <span>Select Evaluation</span> - Select the person you want to evaluate from the list.
+          </li>
+          <li>
+            <span>Access Core competencies</span> - Rate each question from 1 to 5 stars and save your submission.
+          </li>
+          <li>
+            <span>Submit Securely</span> - Rate each question from 1 to 5 stars and save your submission.
+          </li>
         </ul>
         <p className="mutedNote">
           All responses are confidential and used exclusively for constructive feedback and performace development
@@ -283,7 +289,8 @@ const RatingForm = () => {
                 Confirm
               </button>
               <Link href="/person/view" className="btn btn-info actionBtn">
-                View Ratings
+                <span>View Ratings</span>
+                <ArrowUpRight size={18} strokeWidth={2} />
               </Link>
             </div>
           )}
@@ -329,11 +336,8 @@ const RatingForm = () => {
         <div className="successOverlay">
           <div className="successPopup">
             <div className="successIcon">✓</div>
-
             <h2>Success!</h2>
-
-            <p>Your information has been saved successfully.</p>
-
+            <p>thanks - ratings submitted successfully.</p>
             <button
               type="button"
               onClick={() => {

@@ -28,24 +28,6 @@ const serviceColumns: FooterColumn[] = [
       { label: "Performance Audit", href: "/services/performance" },
     ],
   },
-  {
-    title: "Design & Creative",
-    links: [
-      { label: "UI/UX Design", href: "/services/ui-ux" },
-      { label: "Design Systems", href: "/services/design-systems" },
-      { label: "Prototyping", href: "/services/prototyping" },
-      { label: "Brand Identity", href: "/services/branding" },
-    ],
-  },
-  {
-    title: "Support & Security",
-    links: [
-      { label: "Managed Maintenance", href: "/services/maintenance" },
-      { label: "Security & Compliance", href: "/services/security" },
-      { label: "Data Recovery", href: "/services/recovery" },
-      { label: "24/7 SLA Support", href: "/services/support" },
-    ],
-  },
 ];
 
 export default function Footer() {
@@ -60,7 +42,7 @@ export default function Footer() {
             <h3 className={styles.brandTitle}>AkberAL</h3>
           </div>
 
-          {/* 2–5. Service Columns */}
+          {/* 2–3. Service Columns */}
           {serviceColumns.map((col) => (
             <div key={col.title} className={`${styles.columnItem} ${styles.address}`}>
               <strong>{col.title}</strong>
@@ -76,7 +58,7 @@ export default function Footer() {
             </div>
           ))}
 
-          {/* 6. Address */}
+          {/* 4. Address */}
           <div className={styles.columnItem}>
             <address className={styles.address}>
               <strong>Address</strong>

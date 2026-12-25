@@ -22,12 +22,12 @@
   box-sizing: border-box;
 }
 
-/* 6 equal columns on desktop: Logo + 5 sections */
+/* 4 equal columns on desktop: Logo + 2 services + Address */
 .columns {
   display: grid;
-  grid-template-columns: repeat(6, 1fr);
-  gap: 32px; /* increased from 16px */
-  max-width: 1200px; /* increased from 1000px so columns aren't squeezed */
+  grid-template-columns: repeat(4, 1fr);
+  gap: 48px;
+  max-width: 1200px;
   margin: 0 auto;
   text-align: left;
   align-items: start;
@@ -42,6 +42,7 @@
   align-items: center;
   justify-content: center;
   padding: 0;
+  border: solid 1px red;
 }
 
 .brandTitle {
@@ -65,28 +66,6 @@
   margin: 0;
 }
 
-.columnHeading {
-  font-family: var(--font-playfair), Didot, Georgia, serif;
-  font-size: 0.95rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
-  margin: 0;
-  position: relative;
-  padding-bottom: 6px;
-}
-
-.columnHeading::after {
-  content: "";
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  width: 24px;
-  height: 1.5px;
-  background: var(--footer-accent);
-  border-radius: 1px;
-}
-
 .address {
   font-style: normal;
   font-size: 0.875rem;
@@ -104,7 +83,7 @@
 }
 
 .contactLink {
-  color: inherit;
+  color: var(--footer-accent);
   text-decoration: none;
   transition: color 0.2s ease;
 }
@@ -188,7 +167,7 @@
   .columns {
     grid-template-columns: repeat(2, 1fr);
     max-width: 100%;
-    gap: 28px; /* slightly more space on mobile too */
+    gap: 32px;
   }
 
   .brandTitle {

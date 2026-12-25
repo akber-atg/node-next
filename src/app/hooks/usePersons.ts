@@ -7,6 +7,7 @@ export interface PersonWithRating {
   image_url: string | null;
   total_rating: number;
   evaluator_count: number;
+  category_name: string | null;
 }
 
 interface PersonsApiResponse {
@@ -35,9 +36,7 @@ export function usePersons(endpoint = "/api/person/topratings") {
         setPersons(Array.isArray(data.persons) ? data.persons : []);
       } catch (err) {
         if ((err as Error).name !== "AbortError") {
-          setError(
-            err instanceof Error ? err.message : "Failed to load persons",
-          );
+          setError(err instanceof Error ? err.message : "Failed to load persons");
         }
       } finally {
         if (!controller.signal.aborted) {

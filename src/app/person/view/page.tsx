@@ -26,6 +26,7 @@ interface Person {
   person_id: number;
   name: string;
   profile: string;
+  image_url: string;
 }
 
 interface personRating {
@@ -46,6 +47,8 @@ interface evaluator {
 }
 
 export default function ViewPersonRating() {
+  const imageBasePath = process.env.NEXT_PUBLIC_PROFILE_IMAGE_PATH ?? "/images/rotator/";
+
   const [selectedCategoryId, setSelectedCategoryId] = useState<number | null>(null);
 
   const [alertData, setAlertData] = useState<Categories[]>([]);
@@ -283,11 +286,7 @@ export default function ViewPersonRating() {
         )} */}
       </div>
       {selectedPerson && (
-        <Profile
-          profile={selectedPerson.profile}
-          imageUrl="
-          /images/profile-default.png"
-        />
+        <Profile profile={selectedPerson.profile} imageUrl={`${imageBasePath}${selectedPerson.image_url}`} />
       )}
 
       {/* Display Ratings for selected person */}

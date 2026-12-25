@@ -7,7 +7,7 @@
   transition:
     transform 0.2s ease,
     box-shadow 0.2s ease;
-  height: 430px; /* Adjust to match your card height */
+  min-height: 460px; /* Replaces fixed height: 430px so buttons never clip */
   display: flex;
   flex-direction: column;
 }
@@ -17,6 +17,7 @@
 .imageContainer {
   width: 100%;
   height: 220px;
+  flex-shrink: 0;
   overflow: hidden;
   background: #f5f5f5;
 }
@@ -43,6 +44,20 @@
   text-transform: capitalize;
 }
 
+.category {
+  display: inline-block;
+  width: fit-content;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #6b7280;
+  background-color: #f3f4f6;
+  padding: 4px 10px;
+  border-radius: 999px;
+  margin: 0 0 10px;
+}
+
 .profile {
   font-size: 14px;
   line-height: 1.6;
@@ -59,6 +74,7 @@
   display: flex;
   align-items: center;
   gap: 10px;
+  margin-top: auto; /* Pushes rating AND footer to the bottom together */
   margin-bottom: 10px;
 }
 
@@ -72,7 +88,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  margin-top: auto;
+  margin-top: 0; /* Removed auto so it stays grouped right under .rating */
 }
 
 .evaluatorCount {
@@ -100,6 +116,7 @@
 @media (max-width: 480px) {
   .imageContainer {
     height: 180px;
+    flex-shrink: 0;
   }
 
   .cardContent {

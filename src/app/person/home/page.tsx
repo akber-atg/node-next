@@ -38,7 +38,7 @@ export default function Home() {
 
   const [searchTerm, setSearchTerm] = useState("");
   const { persons, loading, error } = usePersons("/api/person/topratings");
-
+  debugger;
   return (
     <>
       <section className="hero">
