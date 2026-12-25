@@ -40,7 +40,7 @@
   font-size: 20px;
   font-weight: 600;
   margin: 0 0 10px;
-  color: #333333;
+  color: black;
   text-transform: capitalize;
 }
 
@@ -92,8 +92,8 @@
 }
 
 .evaluatorCount {
-  font-size: 12px;
-  color: #888888;
+  font-size: 14px;
+  color: #000000;
 }
 
 .rateButton {
@@ -108,7 +108,12 @@
   white-space: nowrap;
   transition: background-color 0.2s ease;
 }
-
+.buttonGroup {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr; /* Forces both buttons to match the wider one */
+  gap: 8px;
+}
 .rateButton:hover {
   background-color: #1d4ed8;
 }

@@ -63,7 +63,7 @@ export default function ViewPerson() {
   const [error, setError] = useState<string | null>(null);
 
   //
-  const imageBasePath = process.env.NEXT_PUBLIC_PROFILE_IMAGE_PATH ?? "/images/rotator/";
+  const imageBasePath = process.env.NEXT_PUBLIC_PROFILE_IMAGE_PATH_VERCEL ?? "/images/rotator/";
 
   const searchParams = useSearchParams();
   const personId = searchParams.get("person_id");

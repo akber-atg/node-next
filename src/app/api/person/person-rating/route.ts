@@ -18,10 +18,7 @@ export async function GET(request: NextRequest) {
   } catch (error) {
     console.error("Error fetching persons:", error);
 
-    return NextResponse.json(
-      { error: "Could not retrieve persons" },
-      { status: 500 },
-    );
+    return NextResponse.json({ error: "Could not retrieve persons" }, { status: 500 });
   }
 }
 
@@ -30,8 +27,8 @@ export async function POST(request: Request) {
     const person = await request.json();
     await sql`
      INSERT INTO persons
-     (name, category_id, profile)
-     values (${person.firstName + " " + person.lastName}, ${person.categoryId}, ${person.profile})
+     (name, category_id, profile, image_url)
+     values (${person.firstName + " " + person.lastName}, ${person.categoryId}, ${person.profile}, ${person.image_url})
     `;
 
     return NextResponse.json({
@@ -40,10 +37,7 @@ export async function POST(request: Request) {
     });
   } catch (error) {
     console.error("Error validating evaluator:", error);
-    return NextResponse.json(
-      { error: "Could not add person" },
-      { status: 500 },
-    );
+    return NextResponse.json({ error: "Could not add person" }, { status: 500 });
   }
 }
 
@@ -52,17 +46,14 @@ export async function PUT(request: Request) {
     const person = await request.json();
 
     if (!person.personId) {
-      return NextResponse.json(
-        { error: "Person ID is required" },
-        { status: 400 },
-      );
+      return NextResponse.json({ error: "Person ID is required" }, { status: 400 });
     }
 
     const updated = await sql`
       UPDATE persons
       SET
         profile = ${person.profile},
-        image_url=${person.imageUrl}
+        image_url=${person.image_url}
       WHERE person_id = ${person.personId}
       RETURNING *
     `;
@@ -78,9 +69,6 @@ export async function PUT(request: Request) {
     });
   } catch (error) {
     console.error("Error updating person:", error);
-    return NextResponse.json(
-      { error: "Could not update person" },
-      { status: 500 },
-    );
+    return NextResponse.json({ error: "Could not update person" }, { status: 500 });
   }
 }

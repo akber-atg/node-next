@@ -7,10 +7,7 @@ export type ActionResponse = {
   errors?: Record<string, string>;
   message?: string;
 };
-export async function personEditAction(
-  _prevState: ActionResponse | null,
-  formData: FormData,
-): Promise<ActionResponse> {
+export async function personEditAction(_prevState: ActionResponse | null, formData: FormData): Promise<ActionResponse> {
   // Convert FormData to a plain object
   const data = Object.fromEntries(formData.entries());
   // now validate agains schema
@@ -29,7 +26,7 @@ export async function personEditAction(
   }
 
   try {
-    const response = await fetch("http://localhost:3000/api/person", {
+    const response = await fetch("http://localhost:3000/api/person/person-rating", {
       method: "PUT",
       headers: {
         "Content-Type": "application/json",

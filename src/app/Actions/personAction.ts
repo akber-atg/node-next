@@ -1,5 +1,5 @@
 "use server";
-import { personSchema } from "../../lib/validations/person.schema";
+import { personSchema } from "@/lib/validations/person.schema";
 import { revalidatePath } from "next/cache";
 
 export type ActionResponse = {

@@ -6,7 +6,6 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 
 //hooks
-
 import { usePersons } from "@/app/hooks/usePersons";
 
 // components
@@ -15,16 +14,16 @@ import SearchResults from "@/components/search";
 import CheckList from "@/components/list_items";
 import { SearchInput } from "@/components/search_input";
 import PersonRatingCard from "@/app/person/view/component-person-rating-card";
-// import PersonRatingCard from "../view/component-person-rating-card";
 
 // css
 import "./home.css";
+import ResponsiveImage from "@/components/responsive_image";
 
 const features = [
-  "Rate your politician",
-  "Expert Hair Coloring",
-  "Personalized Consultation",
-  "Premium Beauty Products",
+  "Live & actual ratings",
+  "No editing or manipulation",
+  "Help community make informed decisions",
+  "Suggest your own ratings",
 ];
 
 interface Person {
@@ -34,20 +33,27 @@ interface Person {
 }
 
 export default function Home() {
+  const imageBasePath = process.env.NEXT_PUBLIC_PROFILE_IMAGE_PATH ?? "/images/rotator/";
+  const vercelImageBasePath = process.env.NEXT_PUBLIC_PROFILE_IMAGE_PATH_VERCEL ?? "";
   const router = useRouter();
 
   const [searchTerm, setSearchTerm] = useState("");
   const { persons, loading, error } = usePersons("/api/person/topratings");
-  debugger;
   return (
     <>
       <section className="hero">
-        <img src="/images/rotator/1.jpg" alt="Honest Rating" className="hero-bg" />
+        <ResponsiveImage
+          smallImage={`${vercelImageBasePath}background-sm.jpg`}
+          largeImage={`${vercelImageBasePath}background.jpg`}
+          alt="Honest Rating"
+          className="hero-bg"
+        />
+
+        {/* <img src={`${vercelImageBasePath}` + "background.jpg"} alt="Honest Rating" className="hero-bg" /> */}
 
         <div className="hero-overlay">
           <div className="hero-left">
             <h3>Welcome to Honest Rating</h3>
-            <h4>The Rating you were looking for</h4>
             <h5>Discover before you decide</h5>
             <div className="glassWrapper">
               <CheckList items={features} />
@@ -65,7 +71,7 @@ export default function Home() {
               <SearchResults<Person>
                 endpoint="/api/person/search"
                 searchTerm={searchTerm}
-                renderItem={(person) => <div style={{ color: "red" }}>{person.name}</div>}
+                renderItem={(person) => <div className="search-results">{person.name}</div>}
                 onSelect={(person) => {
                   router.push(`/person/viewpersonrating?person_id=${person.person_id}`);
                 }}

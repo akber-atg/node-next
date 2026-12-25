@@ -1,18 +1,12 @@
 // // app/contact/page.tsx
 "use client";
 
-import styles from "../person.module.css";
+import styles from "@/app/person/addperson/person.module.css";
 import { useActionState, useState, useEffect } from "react";
 
-import {
-  personEditAction,
-  type ActionResponse,
-} from "@/app/Actions/personEditAction";
+import { personEditAction, type ActionResponse } from "@/app/Actions/personEditAction";
 
-import {
-  personEditSchema,
-  PersonEditFormData,
-} from "@/lib/validations/person-edit.schema";
+import { personEditSchema, PersonEditFormData } from "@/lib/validations/person-edit.schema";
 
 // import { Turnstile } from '@marsidev/react-turnstile';
 
@@ -35,10 +29,7 @@ const initialState: ActionResponse = {
 };
 
 export default function EditPersonPage() {
-  const [state, formAction, isPending] = useActionState(
-    personEditAction,
-    initialState,
-  );
+  const [state, formAction, isPending] = useActionState(personEditAction, initialState);
   const [selectedCategry, setSelectedCategry] = useState<number | null>(null);
   const [selectedPerson, setSelectedPerson] = useState<Person | null>(null);
 
@@ -73,7 +64,7 @@ export default function EditPersonPage() {
         return;
       }
       setSelectedCategry(categoryId);
-      const response = await fetch(`/api/person/?categoryId=${categoryId}`);
+      const response = await fetch(`/api/person/person-rating/?categoryId=${categoryId}`);
 
       if (!response.ok) {
         throw new Error("Failed to fetch categories");
@@ -107,7 +98,7 @@ export default function EditPersonPage() {
     const rawData = {
       personId: selectedPerson?.person_id,
       profile: formData.get("profile") ?? "",
-      imageUrl: formData.get("imageUrl") ?? "",
+      image_url: formData.get("image_url") ?? "",
     };
 
     // Client-side pre-check with Zod
@@ -131,10 +122,8 @@ export default function EditPersonPage() {
 
   function handleInputChange(fieldName: FieldName, value?: string) {
     if (value !== undefined) {
-      const dbField = fieldName === "imageUrl" ? "image_url" : fieldName;
-      setSelectedPerson((prev) =>
-        prev ? { ...prev, [dbField]: value } : prev,
-      );
+      const dbField = fieldName === "image_url" ? "image_url" : fieldName;
+      setSelectedPerson((prev) => (prev ? { ...prev, [dbField]: value } : prev));
     }
 
     if (clientErrors[fieldName]) {
@@ -151,19 +140,13 @@ export default function EditPersonPage() {
   return (
     <div className={styles.wrapper}>
       <h4>Edit Person</h4>
-      <form
-        action={formAction}
-        onSubmit={handleClientSubmit}
-        className={styles.form}
-      >
+      <form action={formAction} onSubmit={handleClientSubmit} className={styles.form}>
         <label>Select Category</label>
         <select
           name="categoryId"
           value={selectedCategry ?? ""}
           className={styles.select}
-          onChange={(e) =>
-            handleCategorySelect(e.target.value ? Number(e.target.value) : null)
-          }
+          onChange={(e) => handleCategorySelect(e.target.value ? Number(e.target.value) : null)}
         >
           <option value="">-- Select Category --</option>
 
@@ -173,18 +156,14 @@ export default function EditPersonPage() {
             </option>
           ))}
         </select>
-        {activeErrors.categoryId && (
-          <span className={styles.errorText}>{activeErrors.categoryId}</span>
-        )}
+        {activeErrors.categoryId && <span className={styles.errorText}>{activeErrors.categoryId}</span>}
 
         <label>Select Person</label>
         <select
           name="personId"
           value={selectedPerson?.person_id ?? ""}
           className={styles.select}
-          onChange={(e) =>
-            handlePersonSelect(e.target.value ? Number(e.target.value) : null)
-          }
+          onChange={(e) => handlePersonSelect(e.target.value ? Number(e.target.value) : null)}
         >
           <option value="">-- Select Person --</option>
 
@@ -194,9 +173,7 @@ export default function EditPersonPage() {
             </option>
           ))}
         </select>
-        {activeErrors.personId && (
-          <span className={styles.errorText}>{activeErrors.personId}</span>
-        )}
+        {activeErrors.personId && <span className={styles.errorText}>{activeErrors.personId}</span>}
 
         <div>
           <label htmlFor="profile" className={styles.label}>
@@ -210,31 +187,25 @@ export default function EditPersonPage() {
             onChange={(e) => handleInputChange("profile", e.target.value)}
             className={`${styles.textarea} ${activeErrors.profile ? styles.inputError : ""}`}
           />
-          {activeErrors.profile && (
-            <span className={styles.errorText}>{activeErrors.profile}</span>
-          )}
+          {activeErrors.profile && <span className={styles.errorText}>{activeErrors.profile}</span>}
         </div>
         <div>
           <label htmlFor="lastName" className={styles.label}>
             Image Url
           </label>
           <input
-            id="imageUrl"
-            name="imageUrl"
+            id="image_url"
+            name="image_url"
             type="text"
             value={selectedPerson?.image_url ?? ""}
-            onChange={(e) => handleInputChange("imageUrl", e.target.value)}
-            className={`${styles.input} ${activeErrors.imageUrl ? styles.inputError : ""}`}
+            onChange={(e) => handleInputChange("image_url", e.target.value)}
+            className={`${styles.input} ${activeErrors.image_url ? styles.inputError : ""}`}
           />
-          {activeErrors.firstName && (
-            <span className={styles.errorText}>{activeErrors.imageUrl}</span>
-          )}
+          {activeErrors.image_url && <span className={styles.errorText}>{activeErrors.image_url}</span>}
         </div>
 
         {/* Top-level server error banner if sending failed */}
-        {state.message && !state.success && (
-          <div className={styles.serverError}>{state.message}</div>
-        )}
+        {state.message && !state.success && <div className={styles.serverError}>{state.message}</div>}
 
         {/* Submit Button */}
         <div>

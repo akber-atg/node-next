@@ -8,7 +8,9 @@
   --color-primary: #e7919d;
   --color-legend: #415ea1;
   --color-listBackground: #e7ad2e;
-  --color-listItems: #fdfdfd;
+  --color-listItems: white;
+  --color-h2: #e7ad2e;
+  --color-li: #white;
 }
 
 /* Basic reset */
@@ -60,33 +62,40 @@ h6 {
   line-height: 1.2;
   font-family: var(--font-heading);
   font-weight: 600;
+  text-transform: capitalize !important;
 }
 
 /* Main heading */
 h1 {
   font-size: clamp(1.8rem, 3vw, 2.8rem);
+  color: var(--color-h2);
 }
 
 /* Section heading */
 h2 {
   font-size: clamp(1.5rem, 2.5vw, 2.2rem);
+  color: var(--color-h2);
 }
 
 /* Subsection heading */
 h3 {
   font-size: clamp(1.3rem, 2vw, 1.8rem);
+  color: var(--color-h2);
 }
 
 h4 {
   font-size: clamp(1.15rem, 1.5vw, 1.5rem);
+  color: var(--color-h2);
 }
 
 h5 {
   font-size: clamp(1rem, 1.2vw, 1.25rem);
+  color: var(--color-h2);
 }
 
 h6 {
   font-size: clamp(0.9rem, 1vw, 1.1rem);
+  color: var(--color-h2);
 }
 
 p {

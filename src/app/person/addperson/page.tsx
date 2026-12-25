@@ -5,10 +5,7 @@ import styles from "./person.module.css";
 import { useActionState, useState, useEffect } from "react";
 
 import { personAction, type ActionResponse } from "@/app/Actions/personAction";
-import {
-  personSchema,
-  PersonFormData,
-} from "../../../lib/validations/person.schema";
+import { personSchema, PersonFormData } from "../../../lib/validations/person.schema";
 // import { Phone, Mail, MapPin } from 'lucide-react';
 // import { Turnstile } from '@marsidev/react-turnstile';
 
@@ -24,10 +21,7 @@ const initialState: ActionResponse = {
 };
 
 export default function PersonPage() {
-  const [state, formAction, isPending] = useActionState(
-    personAction,
-    initialState,
-  );
+  const [state, formAction, isPending] = useActionState(personAction, initialState);
   const [selectedCategry, setSelectedCategry] = useState<number | null>(null);
   const [clientErrors, setClientErrors] = useState<Record<string, string>>({});
   const [categories, setCategories] = useState<Category[]>([]);
@@ -63,6 +57,7 @@ export default function PersonPage() {
       lastName: formData.get("lastName"),
       categoryId: selectedCategry,
       profile: formData.get("profile"),
+      image_url: formData.get("image_url"),
     };
 
     // Client-side pre-check with Zod
@@ -98,11 +93,7 @@ export default function PersonPage() {
   return (
     <div className={styles.wrapper}>
       <h4>Add Person</h4>
-      <form
-        action={formAction}
-        onSubmit={handleClientSubmit}
-        className={styles.form}
-      >
+      <form action={formAction} onSubmit={handleClientSubmit} className={styles.form}>
         {/* Top row: 3 columns */}
         <div className={styles.topRow1}>
           <div>
@@ -113,13 +104,11 @@ export default function PersonPage() {
               id="firstName"
               name="firstName"
               type="text"
-              placeholder="Jane Doe"
+              placeholder="Jane"
               onChange={() => handleInputChange("firstName")}
               className={`${styles.input} ${activeErrors.firstName ? styles.inputError : ""}`}
             />
-            {activeErrors.firstName && (
-              <span className={styles.errorText}>{activeErrors.firstName}</span>
-            )}
+            {activeErrors.firstName && <span className={styles.errorText}>{activeErrors.firstName}</span>}
           </div>
 
           <div>
@@ -130,14 +119,27 @@ export default function PersonPage() {
               id="lastName"
               name="lastName"
               type="text"
-              placeholder="Jane Doe"
+              placeholder="Doe"
               onChange={() => handleInputChange("lastName")}
               className={`${styles.input} ${activeErrors.lastName ? styles.inputError : ""}`}
             />
-            {activeErrors.lasttName && (
-              <span className={styles.errorText}>{activeErrors.lastName}</span>
-            )}
+            {activeErrors.lastName && <span className={styles.errorText}>{activeErrors.lastName}</span>}
           </div>
+        </div>
+
+        <div>
+          <label htmlFor="image_url" className={styles.label}>
+            Image URL
+          </label>
+          <input
+            id="image_url"
+            name="image_url"
+            type="text"
+            placeholder="xyz.jpg"
+            onChange={() => handleInputChange("image_url")}
+            className={`${styles.input} ${activeErrors.image_url ? styles.inputError : ""}`}
+          />
+          {activeErrors.image_url && <span className={styles.errorText}>{activeErrors.image_url}</span>}
         </div>
 
         {/* Full width: Message */}
@@ -153,9 +155,7 @@ export default function PersonPage() {
             onChange={() => handleInputChange("profile")}
             className={`${styles.textarea} ${activeErrors.profile ? styles.inputError : ""}`}
           />
-          {activeErrors.profile && (
-            <span className={styles.errorText}>{activeErrors.profile}</span>
-          )}
+          {activeErrors.profile && <span className={styles.errorText}>{activeErrors.profile}</span>}
         </div>
 
         <label>Select Category</label>
@@ -173,14 +173,10 @@ export default function PersonPage() {
             </option>
           ))}
         </select>
-        {activeErrors.categoryId && (
-          <span className={styles.errorText}>{activeErrors.categoryId}</span>
-        )}
+        {activeErrors.categoryId && <span className={styles.errorText}>{activeErrors.categoryId}</span>}
 
         {/* Top-level server error banner if sending failed */}
-        {state.message && !state.success && (
-          <div className={styles.serverError}>{state.message}</div>
-        )}
+        {state.message && !state.success && <div className={styles.serverError}>{state.message}</div>}
 
         {/* Submit Button */}
         <div>

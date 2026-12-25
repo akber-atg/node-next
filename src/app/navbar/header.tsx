@@ -44,6 +44,7 @@ const navLinks: NavItem[] = [
     label: "Ratings",
     children: [
       { label: "Add Person", href: "/person/addperson" },
+      { label: "Edit Person", href: "/person/edit" },
       { label: "View Rating By Category", href: "/person/view" },
       { label: "Add Rating", href: "/person/rating" },
       { label: "Add Question", href: "/person/questions" },
@@ -96,9 +97,7 @@ export default function Navbar() {
                 <li key={item.label} className={styles.dropdownItem}>
                   <button
                     type="button"
-                    className={`${styles.navLink} ${styles.dropdownTrigger} ${
-                      active ? styles.navLinkActive : ""
-                    }`}
+                    className={`${styles.navLink} ${styles.dropdownTrigger} ${active ? styles.navLinkActive : ""}`}
                     aria-expanded={openSubMenu === item.label}
                     onClick={() => toggleSubMenu(item.label)}
                   >
@@ -113,9 +112,7 @@ export default function Navbar() {
                           <Link
                             href={sub.href}
                             onClick={handleLinkClick}
-                            className={`${styles.dropdownLink} ${
-                              subActive ? styles.navLinkActive : ""
-                            }`}
+                            className={`${styles.dropdownLink} ${subActive ? styles.navLinkActive : ""}`}
                           >
                             {sub.label}
                           </Link>
@@ -129,12 +126,7 @@ export default function Navbar() {
 
             return (
               <li key={item.href}>
-                <Link
-                  href={item.href!}
-                  className={`${styles.navLink} ${
-                    active ? styles.navLinkActive : ""
-                  }`}
-                >
+                <Link href={item.href!} className={`${styles.navLink} ${active ? styles.navLinkActive : ""}`}>
                   {item.label}
                 </Link>
               </li>
@@ -185,9 +177,7 @@ export default function Navbar() {
                               <Link
                                 href={sub.href}
                                 onClick={handleLinkClick}
-                                className={`${styles.mobileSubLink} ${
-                                  subActive ? styles.mobileLinkActive : ""
-                                }`}
+                                className={`${styles.mobileSubLink} ${subActive ? styles.mobileLinkActive : ""}`}
                               >
                                 {sub.label}
                               </Link>
@@ -205,9 +195,7 @@ export default function Navbar() {
                   <Link
                     href={item.href!}
                     onClick={handleLinkClick}
-                    className={`${styles.mobileLink} ${
-                      active ? styles.mobileLinkActive : ""
-                    }`}
+                    className={`${styles.mobileLink} ${active ? styles.mobileLinkActive : ""}`}
                   >
                     {item.label}
                   </Link>

@@ -11,21 +11,21 @@ interface FooterColumn {
 
 const serviceColumns: FooterColumn[] = [
   {
+    title: "Ratings & Reviews",
+    links: [
+      { label: "Collect Ratings", href: "/services/nextjs" },
+      { label: "Headless CMS", href: "/services/cms" },
+      { label: "API Development", href: "/services/api" },
+      { label: "Performance Audit", href: "/services/performance" },
+    ],
+  },
+  {
     title: "Cloud Services",
     links: [
       { label: "AWS Architecture", href: "/services/aws" },
       { label: "Cloud Migration", href: "/services/migration" },
       { label: "DevOps & CI/CD", href: "/services/devops" },
       { label: "Serverless Solutions", href: "/services/serverless" },
-    ],
-  },
-  {
-    title: "Web Engineering",
-    links: [
-      { label: "Next.js & React Apps", href: "/services/nextjs" },
-      { label: "Headless CMS", href: "/services/cms" },
-      { label: "API Development", href: "/services/api" },
-      { label: "Performance Audit", href: "/services/performance" },
     ],
   },
 ];

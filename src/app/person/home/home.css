@@ -61,7 +61,7 @@
 .hero-left h6 {
   font-size: 16px;
   font-weight: 400;
-  margin: 10px 0;
+  margin: 0px 0;
 }
 
 .hero-left h5 {
@@ -76,11 +76,11 @@
   margin: 12px 0;
 }
 
-.hero-left h3 {
+/* .hero-left h3 {
   font-size: 36px;
   font-weight: 600;
   margin: 12px 0;
-}
+} */
 
 .search-container {
   display: flex;
@@ -93,6 +93,9 @@
   position: relative;
 }
 
+.search-results {
+  color: black;
+}
 .personsGrid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -101,7 +104,8 @@
 }
 
 .glassWrapper {
-  background: rgba(255, 255, 255, 0.2);
+  margin-top: 60px;
+  background: rgba(102, 102, 102, 0.2);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border: 1px solid rgba(255, 255, 255, 0.35);
@@ -118,9 +122,15 @@
     inset -2px -2px 6px rgba(0, 0, 0, 0.25); */
 }
 
+/* this applies to small screen */
 @media (max-width: 900px) {
   .personsGrid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .glassWrapper {
+    margin-top: 60px;
+    width: 100% !important;
   }
 }
 
