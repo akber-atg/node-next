@@ -49,10 +49,12 @@ export default function Home() {
             <h3>Welcome to Honest Rating</h3>
             <h4>The Rating you were looking for</h4>
             <h5>Discover before you decide</h5>
-            <CheckList items={features} />
+            <div className="glassWrapper">
+              <CheckList items={features} />
+            </div>
           </div>
 
-          <div className="hero-right" style={{ border: "solid 1px red" }}>
+          <div className="hero-right ">
             <div className="search-container">
               <SearchInput
                 value={searchTerm}
@@ -73,22 +75,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* <div className="search-container">
-        <SearchInput
-          value={searchTerm}
-          onChange={(e) => setSearchTerm(e.target.value)}
-          placeholder="Search person..."
-          ariaLabel="Search person"
-        />
-        <SearchResults<Person>
-          endpoint="/api/person/search"
-          searchTerm={searchTerm}
-          renderItem={(person) => <div>{person.name}</div>}
-          onSelect={(person) => {
-            router.push(`/person/viewpersonrating?person_id=${person.person_id}`);
-          }}
-        />
-      </div> */}
       <div>
         <div className="personsGrid">
           {persons.map((person) => (
