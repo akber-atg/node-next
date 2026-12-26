@@ -16,7 +16,6 @@ interface NavItem {
 const navLinks: NavItem[] = [
   { label: "Home", href: "/" },
   { label: "Services", href: "/services" },
-  { label: "Booking ZOD", href: "/booking" },
   {
     label: "Galleries",
     children: [

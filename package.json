@@ -3,11 +3,9 @@
   "version": "1.0.0",
   "main": "index.js",
   "scripts": {
-    "dev": "tsx watch src/server/index.ts",
-    "build:next": "next build",
-    "build:server": "tsc -p tsconfig.server.json",
-    "build": "npm run build:next && npm run build:server",
-    "start": "NODE_ENV=production node dist-server/index.js"
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start"
   },
   "keywords": [],
   "author": "",

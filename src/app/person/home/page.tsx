@@ -53,8 +53,12 @@ export default function Home() {
 
         <div className="hero-overlay">
           <div className="hero-left">
-            <h3>Welcome to Honest Rating</h3>
-            <h5>Discover before you decide</h5>
+            <h3>Know your representative</h3>
+            <h5>Make your voice count</h5>
+            <p style={{ color: "white" }}>
+              Explore government officials, share your ratings, participate in public opinion polls, and follow
+              elections, all in one place.{" "}
+            </p>
             <div className="glassWrapper">
               <CheckList items={features} />
             </div>

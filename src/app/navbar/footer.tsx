@@ -61,7 +61,7 @@ export default function Footer() {
           {/* 4. Address */}
           <div className={styles.columnItem}>
             <address className={styles.address}>
-              <strong>Address</strong>
+              <strong>Contact Us</strong>
               <br />
               700 SE Prairie Park Ln,
               <br />
