@@ -47,7 +47,7 @@ interface evaluator {
 }
 
 export default function ViewPersonRating() {
-  const imageBasePath = process.env.NEXT_PUBLIC_PROFILE_IMAGE_PATH ?? "/images/rotator/";
+  const imageBasePath = process.env.NEXT_PUBLIC_PROFILE_IMAGE_PATH_VERCEL ?? "/images/rotator/";
 
   const [selectedCategoryId, setSelectedCategoryId] = useState<number | null>(null);
 

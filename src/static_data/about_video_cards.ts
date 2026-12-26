@@ -1,15 +1,52 @@
 export interface GalleryItem {
   id: string;
-  src: string;
+  src: string; // YouTube watch URL
+  videoId: string; // Used to auto-load the thumbnail
   title: string;
   alt: string;
 }
 
 export const galleryItems: GalleryItem[] = [
-  { id: "1", src: "/images/1.png", title: "My Opinion", alt: "Scenic mountain landscape" },
-  { id: "2", src: "/images/2.png", title: "Some thing", alt: "Blue waves crashing on the shore" },
-  { id: "3", src: "/images/3.png", title: "City Skyline", alt: "Night cityscape with bright lights" },
-  { id: "4", src: "/images/4.png", title: "Forest Trail", alt: "Green forest walking trail" },
-  { id: "5", src: "/images/5.png", title: "Desert Dunes", alt: "Golden sand dunes at sunset" },
-  { id: "6", src: "/images/6.png", title: "Desert Dunes", alt: "Golden sand dunes at sunset" },
+  {
+    id: "1",
+    src: "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+    videoId: "dQw4w9WgXcQ",
+    title: "Never Gonna Give You Up",
+    alt: "Classic internet prank music video",
+  },
+  {
+    id: "2",
+    src: "https://www.youtube.com/watch?v=jNQXAC9IVRw",
+    videoId: "jNQXAC9IVRw",
+    title: "Me at the zoo",
+    alt: "The very first video uploaded to YouTube",
+  },
+  {
+    id: "3",
+    src: "https://www.youtube.com/watch?v=_OBlgSz8sSM",
+    videoId: "_OBlgSz8sSM",
+    title: "Charlie Bit My Finger",
+    alt: "Classic funny viral brothers clip",
+  },
+  {
+    id: "4",
+    src: "https://www.youtube.com/watch?v=kfVsfOSbJY0",
+    videoId: "kfVsfOSbJY0",
+    title: "Friday Throwback",
+    alt: "Viral internet pop song throwback",
+  },
+  {
+    id: "5",
+    src: "https://www.youtube.com/watch?v=QH2-TGUlwu4",
+    videoId: "QH2-TGUlwu4",
+    title: "Nyan Cat",
+    alt: "Original Nyan Cat looping meme video",
+  },
+  {
+    id: "6",
+    src: "https://www.youtube.com/watch?v=oavMtUWDBTM",
+    videoId: "oavMtUWDBTM",
+    title: "Trololo Song",
+    alt: "Classic smiling singer meme video",
+  },
 ];
