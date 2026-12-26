@@ -1,0 +1,38 @@
+.gallery-section {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 3rem 1rem;
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: 1fr; /* 1 card per row on small screens */
+  gap: 1.5rem;
+}
+
+@media (min-width: 1024px) {
+  .gallery-grid {
+    grid-template-columns: repeat(4, 1fr); /* 4 cards per row on large screens */
+  }
+}
+
+.gallery-card {
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #ffffff;
+}
+
+.gallery-card img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  display: block;
+}
+
+.gallery-card-title {
+  padding: 1rem;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #111827;
+}

@@ -39,7 +39,8 @@ export default function Footer() {
         <div className={styles.columns}>
           {/* 1. Logo (first column) */}
           <div className={`${styles.columnItem} ${styles.mainLogo}`}>
-            <h3 className={styles.brandTitle}>AkberAL</h3>
+            {/* <h3 className={styles.brandTitle}>Akber Ali</h3> */}
+            <img src="/images/rating.png" alt="My App Logo" style={{ width: "200px", height: "auto" }} />
           </div>
 
           {/* 2–3. Service Columns */}
@@ -87,7 +88,7 @@ export default function Footer() {
 
         {/* Bottom Bar: Copyright & Legal */}
         <div className={styles.bottomBar}>
-          <p className={styles.copy}>&copy; {currentYear} Mahlaha Salon. All rights reserved.</p>
+          <p className={styles.copy}>&copy; {currentYear} Public Ratings. All rights reserved.</p>
           <div className={styles.legalLinks}>
             <Link href="/privacy" className={styles.legalLink}>
               Privacy Policy

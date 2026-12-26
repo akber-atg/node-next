@@ -14,43 +14,18 @@ interface NavItem {
 }
 
 const navLinks: NavItem[] = [
-  { label: "Home", href: "/" },
-  { label: "Services", href: "/services" },
+  { label: "About", href: "/about" },
+  { label: "Categories", href: "/person/view" },
+  { label: "Suggest", href: "/services1" },
   {
-    label: "Galleries",
-    children: [
-      { label: "Gallery", href: "/gallery" },
-      { label: "Server Images", href: "/getServerImages" },
-      { label: "Photo Light Gallery", href: "/photogallery" },
-      { label: "Upload Image", href: "/upload" },
-    ],
-  },
-  {
-    label: "Coupons",
-    children: [
-      { label: "View Coupons", href: "/coupon/list" },
-      { label: "Add Coupons", href: "/coupon" },
-    ],
-  },
-  {
-    label: "Alerts",
-    children: [
-      { label: "GET Alerts", href: "/alerts-temp/getall" },
-      { label: "Add Alert", href: "/alerts-temp" },
-    ],
-  },
-  {
-    label: "Ratings",
+    label: "Administration",
     children: [
       { label: "Add Person", href: "/person/addperson" },
       { label: "Edit Person", href: "/person/edit" },
-      { label: "View Rating By Category", href: "/person/view" },
       { label: "Add Rating", href: "/person/rating" },
       { label: "Add Question", href: "/person/questions" },
-      { label: "Home", href: "/person/home" },
     ],
   },
-  { label: "Sandbox", href: "/test" },
   { label: "Contact Us", href: "/contactus" },
 ];
 
@@ -79,11 +54,15 @@ export default function Navbar() {
 
   return (
     <nav className={styles.nav}>
-      <DirectContact />
+      {/* <DirectContact /> */}
       <div className={styles.container}>
         {/* Brand */}
         <Link href="/" className={styles.brand} onClick={handleLinkClick}>
-          MyApp
+          <img
+            src="/images/rating.png"
+            alt="My App Logo"
+            style={{ width: "100px", height: "auto", border: "1px solid #f2d65a", borderRadius: "50%" }}
+          />
         </Link>
 
         {/* Desktop List */}

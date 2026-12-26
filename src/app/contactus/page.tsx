@@ -1,4 +1,3 @@
-// // app/contact/page.tsx
 "use client";
 
 import styles from "./contactus.module.css";
@@ -8,13 +7,19 @@ import { contactSchema, ContactFormData } from "./../../lib/validations/contactu
 import { Phone, Mail, MapPin } from "lucide-react";
 import { Turnstile } from "@marsidev/react-turnstile";
 import { useRouter } from "next/navigation";
+import CheckList from "@/components/list_items";
 
 type FieldName = keyof ContactFormData;
 
 const initialState: ActionResponse = {
   success: false,
 };
-
+const features = [
+  "Suggest your own ratings",
+  "You want ",
+  "Help community make informed decisions",
+  "Suggest your own ratings",
+];
 export default function ContactPage() {
   const [state, formAction, isPending] = useActionState(contactAction, initialState);
   const [clientErrors, setClientErrors] = useState<Record<string, string>>({});
@@ -154,32 +159,7 @@ export default function ContactPage() {
 
       {/* Right-hand side */}
       <div className={styles.rightArea}>
-        <div className={styles.contactDetails}>
-          <p>
-            <Phone size={18} className={styles.icon} /> <a href="tel:+15551234567">+1 (555) 123-4567</a>
-          </p>
-          <p>
-            <Mail size={18} className={styles.icon} /> <a href="mailto:info@example.com">info@example.com</a>
-          </p>
-          <p>
-            <MapPin size={18} className={styles.icon} />{" "}
-            <a
-              href="https://maps.google.com/?q=123+Main+Street,+City,+ST+12345"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              123 Main Street, Suite 100, City, ST 12345
-            </a>
-          </p>
-        </div>
-
-        {/* <iframe
-      title="Google Map"
-      className={styles.mapFrame}
-      src="https://maps.google.com/maps?q=123%20Main%20Street%2C%20City%2C%20ST&t=&z=14&ie=UTF8&iwloc=&output=embed"
-      loading="lazy"
-      referrerPolicy="no-referrer-when-downgrade"
-    /> */}
+        <CheckList items={features} />
       </div>
       {showSuccess && (
         <div className="successOverlay">

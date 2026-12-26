@@ -25,7 +25,7 @@ const inter = Inter({
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.mahlaha.com"),
   title: {
-    default: "Mahalaha Salon", // Used on pages without an explicit title
+    default: "Rate A Person", // Used on pages without an explicit title
     template: "%s | Mahlaha Salon", // %s gets replaced by the child page's title
   },
   description:
@@ -40,26 +40,18 @@ export const metadata: Metadata = {
     url: "https://www.mahlaha.com",
     siteName: "Mahlaha Salon",
     title: "Mahlaha Salon | Haircuts & Beauty Services",
-    description:
-      "Explore haircuts, hair coloring, waxing, facials, and threading in the Des Moines metro area.",
+    description: "Explore haircuts, hair coloring, waxing, facials, and threading in the Des Moines metro area.",
   },
   icons: {
     icon: "/favicon.ico",
   },
 };
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${playfair.variable} ${inter.variable}`}>
       <head>
-        <link
-          rel="stylesheet"
-          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
-        />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
       </head>
 
       <body>

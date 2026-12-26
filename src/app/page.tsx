@@ -1,201 +1,96 @@
+// // app/contact/page.tsx
 "use client";
 
-import { useState, useEffect, useRef } from "react";
-import { CalendarHeart } from "lucide-react";
+import { useEffect, useState, useMemo } from "react";
+import { useRouter } from "next/navigation";
+import Link from "next/link";
 
-// css modules
-import styles from "@/app/homepage.module.css";
 //hooks
-import {
-  useLandingPageContents,
-  useGoogleReviews,
-} from "@/app/hooks/useLandingPageContents";
-//components
-import { Button } from "@/components/btn_booking";
-import GoogleReviews from "@/components/google_reviews";
-import OfferDialog from "@/components/dialog_general";
-import MarqueeBanner from "@/components/homepage_marquee";
-import HeroBanner from "@/components/hero_banner";
-import Card from "@/components/homepage_card";
-import CenterHeroCarousel from "@/components/center_hero_carousel";
-import HeroSection from "@/components/hero_section_image";
+import { usePersons } from "@/app/hooks/usePersons";
 
-// static data
-import reviews from "@/static_data/ratings.json";
-import Chat from "@/components/chatbot";
+// components
 
-interface PageItem {
-  id: number;
-  title: string;
-  contents: string;
-  image_url1?: string | null;
-  image_url2?: string | null;
-  is_active: boolean;
-  page_id: number;
-  ord: number;
-}
+import SearchResults from "@/components/search";
+import CheckList from "@/components/list_items";
+import { SearchInput } from "@/components/search_input";
+import PersonRatingCard from "@/app/person/view/component-person-rating-card";
 
-enum ServiceType {
-  Hair = 1,
-  Facial = 2,
-  Waxing = 3,
-  Threading = 4,
-  Microblading = 5,
+// css
+import "./home.css";
+import ResponsiveImage from "@/components/responsive_image";
+
+const features = [
+  "Live & actual ratings",
+  "No editing or manipulation",
+  "Help community make informed decisions",
+  "Suggest your own ratings",
+];
+
+interface Person {
+  person_id: number;
+  category_id: number;
+  name: string;
 }
 
 export default function Home() {
-  const hasLoaded = useRef(false);
+  const imageBasePath = process.env.NEXT_PUBLIC_PROFILE_IMAGE_PATH ?? "/images/rotator/";
+  const vercelImageBasePath = process.env.NEXT_PUBLIC_PROFILE_IMAGE_PATH_VERCEL ?? "";
+  const router = useRouter();
 
-  const [isDialogOpen, setIsDialogOpen] = useState(true);
-  const { data, isLoading, error } = useLandingPageContents();
-  const {
-    data: reviewsData,
-    isLoading: reviewsLoading,
-    error: reviewsError,
-  } = useGoogleReviews();
-
-  const pageData: PageItem[] = data?.data ?? [];
-
-  const dialogItems: PageItem | null =
-    pageData.find((item: PageItem) => item.id === ServiceType.Hair) || null;
-  const videoRef = useRef<HTMLVideoElement>(null);
-
-  // const getGoogleLocation = async () => {
-  //   try {
-  //     const response = await fetch("/api/googlereviews");
-
-  //     if (!response.ok) {
-  //       throw new Error("Failed to retrieve Google location");
-  //     }
-
-  //     const data = await response.json();
-
-  //     console.log("Google Location:", data);
-  //   } catch (error) {
-  //     console.error(error);
-  //   }
-  // };
-
-  useEffect(() => {
-    if (videoRef.current) {
-      videoRef.current.playbackRate = 0.2;
-    }
-    if (hasLoaded.current) return;
-    hasLoaded.current = true;
-
-    //getGoogleLocation();
-  }, []);
-
-  if (isLoading) return <div>Loading...</div>;
-
-  if (error) return <div>Error loading content.</div>;
-
-  if (reviewsLoading) {
-    console.log("Loading Google reviews");
-  }
-
-  if (reviewsError) {
-    console.log("Error:", reviewsError);
-  }
-
-  if (reviewsData) {
-    console.log("Google reviews from api:", reviewsData.data.reviews);
-  }
-
+  const [searchTerm, setSearchTerm] = useState("");
+  const { persons, loading, error } = usePersons("/api/person/topratings");
   return (
     <>
-      <h1>Welcome</h1>
-
-      
-      <GoogleReviews reviews={reviewsData?.data?.reviews??[]} />
-
-      <HeroSection
-        image="/images/landingpage/mobile-full-screen.png"
-        title="Welcome to My APP"
-        subtitle="Experience the best in software services"
-        description="Discover our range of premium services designed to enhance your natural requierements."
-      />
-
-      {dialogItems ? (
-        <OfferDialog
-          isOpen={isDialogOpen}
-          onClose={() => setIsDialogOpen(false)}
-          title={dialogItems.title}
-          description={dialogItems.contents}
+      <section className="hero">
+        <ResponsiveImage
+          smallImage={`${vercelImageBasePath}background-sm.jpg`}
+          largeImage={`${vercelImageBasePath}background.jpg`}
+          alt="Honest Rating"
+          className="hero-bg"
         />
-      ) : null}
 
+        {/* <img src={`${vercelImageBasePath}` + "background.jpg"} alt="Honest Rating" className="hero-bg" /> */}
 
-      <div className={styles.globalContainer}>
-        <div className={styles.videoContainer}>
-          <video
-            ref={videoRef}
-            autoPlay
-            loop
-            muted
-            playsInline
-            className={styles.landingVideo}
-          >
-            <source src="/images/introvideo.mp4" type="video/mp4" />
-            Your browser does not support video playback.
-          </video>
-          <div className={styles.overlay}>
-            <div className={styles.buttonWrapper}>
-              <Button
-                label="whatever"
-                url="http://akberalikhan.com"
-                variant="outlinePink"
-                icon={CalendarHeart}
-                iconPosition="right"
-                iconSize={30}
-                iconColor="pink"
-                fillColor=""
+        <div className="hero-overlay">
+          <div className="hero-left">
+            <h3>Know your representative</h3>
+            <h5>Make your voice count</h5>
+            <p style={{ color: "white" }}>
+              Explore government officials, share your ratings, participate in public opinion polls, and follow
+              elections, all in one place.{" "}
+            </p>
+            <div className="glassWrapper">
+              <CheckList items={features} />
+            </div>
+          </div>
+
+          <div className="hero-right ">
+            <div className="search-container">
+              <SearchInput
+                value={searchTerm}
+                onChange={(e) => setSearchTerm(e.target.value)}
+                placeholder="Search person..."
+                ariaLabel="Search person"
+              />
+              <SearchResults<Person>
+                endpoint="/api/person/search"
+                searchTerm={searchTerm}
+                renderItem={(person) => <div className="search-results">{person.name}</div>}
+                onSelect={(person) => {
+                  router.push(`/person/viewpersonrating?person_id=${person.person_id}`);
+                }}
               />
             </div>
           </div>
         </div>
+      </section>
 
-        <HeroBanner
-          dayOfWeek={new Date()
-            .toLocaleDateString("en-US", { weekday: "long" })
-            .toLowerCase()}
-        />
-
-        {/* {apiData && (
-          <pre
-            style={{
-              marginTop: "1rem",
-              background: "#f4f4f4",
-              padding: "1rem",
-            }}
-          >
-            {apiData}
-          </pre>
-        )} */}
-        <MarqueeBanner />
-
-        <div className={styles.cardContainer} style={{ marginTop: "2rem" }}>
-          <Card cardId={"facials"} />
-
-          <div className={styles.buttonWrapper1}>
-            <Button
-              label="whatever"
-              url="http://akberalikhan.com"
-              variant="outlinePink"
-              icon={CalendarHeart}
-              iconPosition="right"
-              iconSize={20}
-              iconColor="pink"
-              fillColor=""
-              textColor="brown"
-            />
-          </div>
+      <div>
+        <div className="personsGrid">
+          {persons.map((person) => (
+            <PersonRatingCard key={person.person_id} person={person} />
+          ))}
         </div>
-
-        <CenterHeroCarousel />
-        <main>
-      <Chat />
-    </main>
       </div>
     </>
   );
