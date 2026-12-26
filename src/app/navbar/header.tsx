@@ -92,40 +92,53 @@ export default function Navbar() {
             const active = isItemActive(item);
 
             if (item.children) {
+              const isSubOpen = openSubMenu === item.label;
+
               return (
-                <li key={item.label} className={styles.dropdownItem}>
+                <li
+                  key={item.label}
+                  className={styles.dropdownItem}
+                  onMouseEnter={() => setOpenSubMenu(item.label)}
+                  onMouseLeave={() => setOpenSubMenu(null)}
+                >
                   <button
                     type="button"
                     className={`${styles.navLink} ${styles.dropdownTrigger} ${active ? styles.navLinkActive : ""}`}
-                    aria-expanded={openSubMenu === item.label}
+                    aria-expanded={isSubOpen}
                     onClick={() => toggleSubMenu(item.label)}
                   >
                     {item.label} <span className={styles.caret}>▾</span>
                   </button>
 
-                  <ul className={styles.dropdownMenu}>
-                    {item.children.map((sub) => {
-                      const subActive = pathname === sub.href;
-                      return (
-                        <li key={sub.href}>
-                          <Link
-                            href={sub.href}
-                            onClick={handleLinkClick}
-                            className={`${styles.dropdownLink} ${subActive ? styles.navLinkActive : ""}`}
-                          >
-                            {sub.label}
-                          </Link>
-                        </li>
-                      );
-                    })}
-                  </ul>
+                  {isSubOpen && (
+                    <ul className={styles.dropdownMenu}>
+                      {item.children.map((sub) => {
+                        const subActive = pathname === sub.href;
+                        return (
+                          <li key={sub.href}>
+                            <Link
+                              href={sub.href}
+                              onClick={handleLinkClick}
+                              className={`${styles.dropdownLink} ${subActive ? styles.navLinkActive : ""}`}
+                            >
+                              {sub.label}
+                            </Link>
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  )}
                 </li>
               );
             }
 
             return (
               <li key={item.href}>
-                <Link href={item.href!} className={`${styles.navLink} ${active ? styles.navLinkActive : ""}`}>
+                <Link
+                  href={item.href!}
+                  onClick={handleLinkClick}
+                  className={`${styles.navLink} ${active ? styles.navLinkActive : ""}`}
+                >
                   {item.label}
                 </Link>
               </li>
