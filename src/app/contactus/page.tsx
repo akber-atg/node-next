@@ -14,12 +14,7 @@ type FieldName = keyof ContactFormData;
 const initialState: ActionResponse = {
   success: false,
 };
-const features = [
-  "Suggest your own ratings",
-  "You want ",
-  "Help community make informed decisions",
-  "Suggest your own ratings",
-];
+const features = ["Suggest your own ratings", "Help us improve our services", "Help community make informed decisions"];
 export default function ContactPage() {
   const [state, formAction, isPending] = useActionState(contactAction, initialState);
   const [clientErrors, setClientErrors] = useState<Record<string, string>>({});
