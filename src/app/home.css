@@ -24,6 +24,9 @@
   grid-template-columns: 1fr 1fr; /* 50% left, 50% right */
   gap: 2rem;
   padding: 2rem;
+
+  align-self: center;
+  justify-self: center;
 }
 
 .hero-image {
@@ -56,6 +59,11 @@
   z-index: 2;
   color: white;
   max-width: 600px;
+}
+.hero-left {
+  position: relative !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
 }
 
 .hero-left h6 {

@@ -12,6 +12,7 @@ import styles from "@/app/person/addperson/person.module.css";
 import StarRating from "@/components/star_ratings";
 import CharacterLimitedTextArea from "@/components/text_area";
 import type { Person, Category, EvaluationUser } from "@/components/star_ratings";
+import ResponsiveImage from "@/components/responsive_image";
 
 interface PersonRating {
   evaluatorId: number;
@@ -32,6 +33,7 @@ interface Categories {
 }
 
 const RatingForm = () => {
+  const vercelImageBasePath = process.env.NEXT_PUBLIC_PROFILE_IMAGE_PATH_VERCEL ?? "";
   const router = useRouter();
   const [statusMessage, setStatusMessage] = useState<{
     type: "error" | "success";
@@ -200,157 +202,167 @@ const RatingForm = () => {
   };
 
   return (
-    <div className={styles.wrapper}>
-      {/* LEFT COLUMN (50%) */}
-      <div className={styles.leftColumn}>
-        <p>Share honest, constructive feedback to help evaluate performance across key categories.</p>
-        <ul className="checklist">
-          <li>
-            <span>Verify your identity</span> - Enter your name and email address to verify your session.
-          </li>
-          <li>
-            <span>Select Evaluation</span> - Select the person you want to evaluate from the list.
-          </li>
-          <li>
-            <span>Access Core competencies</span> - Rate each question from 1 to 5 stars and save your submission.
-          </li>
-          <li>
-            <span>Submit Securely</span> - Rate each question from 1 to 5 stars and save your submission.
-          </li>
-        </ul>
-        <p className="mutedNote">
-          All responses are confidential and used exclusively for constructive feedback and performace development
-        </p>
-      </div>
+    <>
+      <section className="hero" style={{ marginBottom: "2rem", position: "relative" }}>
+        <ResponsiveImage
+          smallImage={`${vercelImageBasePath}background-sm.jpg`}
+          largeImage={`${vercelImageBasePath}background.jpg`}
+          alt="Honest Rating"
+          className="hero-bg"
+        />
+      </section>
+      <div className={styles.wrapper}>
+        {/* LEFT COLUMN (50%) */}
+        <div className={styles.leftColumn}>
+          <p>Share honest, constructive feedback to help evaluate performance across key categories.</p>
+          <ul className="checklist">
+            <li>
+              <span>Verify your identity</span> - Enter your name and email address to verify your session.
+            </li>
+            <li>
+              <span>Select Evaluation</span> - Select the person you want to evaluate from the list.
+            </li>
+            <li>
+              <span>Access Core competencies</span> - Rate each question from 1 to 5 stars and save your submission.
+            </li>
+            <li>
+              <span>Submit Securely</span> - Rate each question from 1 to 5 stars and save your submission.
+            </li>
+          </ul>
+          <p className="mutedNote">
+            All responses are confidential and used exclusively for constructive feedback and performace development
+          </p>
+        </div>
 
-      {/* RIGHT COLUMN (50%) */}
-      <div className={styles.rightColumn}>
-        {/* Evaluator Details: Always visible, locked once validated */}
-        <fieldset
-          disabled={isValidated}
-          className="evaluator-details"
-          style={{ border: "none", padding: 0, margin: 0 }}
-        >
-          <div>
-            <label>Your Name</label>
-            <input
-              type="text"
-              value={evaluator.name}
-              onChange={(e) =>
-                setEvaluator({
-                  ...evaluator,
-                  name: e.target.value,
-                })
-              }
-              className={styles.input}
-            />
-          </div>
-
-          <div>
-            <label>Email Address</label>
-            <input
-              type="email"
-              value={evaluator.email}
-              onChange={(e) =>
-                setEvaluator({
-                  ...evaluator,
-                  email: e.target.value,
-                })
-              }
-              className={styles.input}
-            />
-          </div>
-
-          <div>
-            <label>Select Person</label>
-            <select
-              value={selectedPersonId ?? ""}
-              onChange={(e) => setSelectedPersonId(e.target.value ? Number(e.target.value) : null)}
-              className={styles.select}
-            >
-              <option value="">-- Select A Person --</option>
-              {persons.map((person) => (
-                <option key={person.person_id} value={person.person_id}>
-                  {person.name}
-                </option>
-              ))}
-            </select>
-          </div>
-
-          {statusMessage && (
-            <div role="alert" className={statusMessage.type === "error" ? styles.errorBanner : styles.successBanner}>
-              {statusMessage.text}
+        {/* RIGHT COLUMN (50%) */}
+        <div className={styles.rightColumn}>
+          {/* Evaluator Details: Always visible, locked once validated */}
+          <fieldset
+            disabled={isValidated}
+            className="evaluator-details"
+            style={{ border: "none", padding: 0, margin: 0 }}
+          >
+            <div>
+              <label>Your Name</label>
+              <input
+                type="text"
+                value={evaluator.name}
+                onChange={(e) =>
+                  setEvaluator({
+                    ...evaluator,
+                    name: e.target.value,
+                  })
+                }
+                className={styles.input}
+              />
             </div>
-          )}
 
-          {!isValidated && (
-            <div className="buttonGroup">
-              <button type="button" onClick={validateEvaluator} className="btn btn-info actionBtn">
-                Confirm
-              </button>
-              <Link href="/person/view" className="btn btn-info actionBtn">
-                <span>View Ratings</span>
-                <ArrowUpRight size={18} strokeWidth={2} />
-              </Link>
+            <div>
+              <label>Email Address</label>
+              <input
+                type="email"
+                value={evaluator.email}
+                onChange={(e) =>
+                  setEvaluator({
+                    ...evaluator,
+                    email: e.target.value,
+                  })
+                }
+                className={styles.input}
+              />
             </div>
-          )}
-        </fieldset>
 
-        {/* Rating Section: Appears underneath once validated */}
-        {isValidated && (
-          <>
-            {selectedPerson && selectedCategory && (
-              <>
-                <h4>Category: {selectedCategory.name}</h4>
-
-                {selectedCategory.questions.map((question) => (
-                  <div key={question.question_id} className="rating-question">
-                    <label>{question.description}</label>
-                    <div>
-                      <StarRating
-                        value={getRating(question.question_id)}
-                        onChange={(rating) => updateRating(question.question_id, rating)}
-                      />
-                    </div>
-                  </div>
+            <div>
+              <label>Select Person</label>
+              <select
+                value={selectedPersonId ?? ""}
+                onChange={(e) => setSelectedPersonId(e.target.value ? Number(e.target.value) : null)}
+                className={styles.select}
+              >
+                <option value="">-- Select A Person --</option>
+                {persons.map((person) => (
+                  <option key={person.person_id} value={person.person_id}>
+                    {person.name}
+                  </option>
                 ))}
-              </>
+              </select>
+            </div>
+
+            {statusMessage && (
+              <div role="alert" className={statusMessage.type === "error" ? styles.errorBanner : styles.successBanner}>
+                {statusMessage.text}
+              </div>
             )}
 
-            <CharacterLimitedTextArea
-              maxLength={500}
-              rows={5}
-              value={comments}
-              onChange={setComments}
-              placeholder="Enter evaluator comments..."
-            />
+            {!isValidated && (
+              <div className="buttonGroup">
+                <button type="button" onClick={validateEvaluator} className="btn btn-info actionBtn">
+                  Confirm
+                </button>
+                <Link href="/person/view" className="btn btn-info actionBtn">
+                  <span>View Ratings</span>
+                  <ArrowUpRight size={18} strokeWidth={2} />
+                </Link>
+              </div>
+            )}
+          </fieldset>
 
-            <button type="button" onClick={addRatingsToDatabase} className="btn btn-info">
-              Save My Ratings
-            </button>
-          </>
+          {/* Rating Section: Appears underneath once validated */}
+          {isValidated && (
+            <>
+              {selectedPerson && selectedCategory && (
+                <>
+                  <h4>Category: {selectedCategory.name}</h4>
+
+                  {selectedCategory.questions.map((question) => (
+                    <div key={question.question_id} className="rating-question">
+                      <label>{question.description}</label>
+                      <div>
+                        <StarRating
+                          value={getRating(question.question_id)}
+                          onChange={(rating) => updateRating(question.question_id, rating)}
+                        />
+                      </div>
+                    </div>
+                  ))}
+                </>
+              )}
+
+              <CharacterLimitedTextArea
+                maxLength={500}
+                rows={5}
+                value={comments}
+                onChange={setComments}
+                placeholder="Enter evaluator comments..."
+              />
+
+              <button type="button" onClick={addRatingsToDatabase} className="btn btn-info">
+                Save My Ratings
+              </button>
+            </>
+          )}
+        </div>
+
+        {showSuccess && (
+          <div className="successOverlay">
+            <div className="successPopup">
+              <div className="successIcon">✓</div>
+              <h2>Success!</h2>
+              <p>thanks - ratings submitted successfully.</p>
+              <button
+                type="button"
+                onClick={() => {
+                  setShowSuccess(false);
+                  router.push("/person/view");
+                }}
+              >
+                Continue
+              </button>
+            </div>
+          </div>
         )}
       </div>
-
-      {showSuccess && (
-        <div className="successOverlay">
-          <div className="successPopup">
-            <div className="successIcon">✓</div>
-            <h2>Success!</h2>
-            <p>thanks - ratings submitted successfully.</p>
-            <button
-              type="button"
-              onClick={() => {
-                setShowSuccess(false);
-                router.push("/person/view");
-              }}
-            >
-              Continue
-            </button>
-          </div>
-        </div>
-      )}
-    </div>
+    </>
   );
 };
 

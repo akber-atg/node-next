@@ -24,6 +24,7 @@ const navLinks: NavItem[] = [
       { label: "Edit Person", href: "/person/edit" },
       { label: "Add Rating", href: "/person/rating" },
       { label: "Add Question", href: "/person/questions" },
+      { label: "Upload a File", href: "/upload" },
     ],
   },
   { label: "Contact Us", href: "/contactus" },
@@ -58,11 +59,7 @@ export default function Navbar() {
       <div className={styles.container}>
         {/* Brand */}
         <Link href="/" className={styles.brand} onClick={handleLinkClick}>
-          <img
-            src="/images/rating.png"
-            alt="My App Logo"
-            style={{ width: "100px", height: "auto", border: "1px solid #f2d65a", borderRadius: "50%" }}
-          />
+          <img src="/images/rating.png" alt="My App Logo" className={styles.brandImage} />
         </Link>
 
         {/* Desktop List */}

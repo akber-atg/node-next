@@ -39,6 +39,10 @@
   -webkit-text-fill-color: transparent;
   color: transparent;
 }
+.brandImage {
+  width: 60px;
+  height: auto;
+}
 
 .brand:hover {
   opacity: 0.85;

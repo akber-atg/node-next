@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
 
+import { useRouter } from "next/navigation";
 import styles from "./viewperson.module.css";
 
 export interface PersonSummary {
@@ -58,6 +59,7 @@ export interface PersonEvaluationResult {
 }
 
 export default function ViewPerson() {
+  const router = useRouter();
   const [evaluation, setEvaluation] = useState<PersonEvaluationResult | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -105,7 +107,16 @@ export default function ViewPerson() {
   return (
     <div className={styles.container}>
       <div className={styles.header}>
-        <h1 className={styles.title}>{evaluation.person.name}</h1>
+        <div className="titleRow">
+          <h1 className={styles.title}>{evaluation.person.name}</h1>
+          <button
+            type="button"
+            className="btn btn-primary"
+            onClick={() => router.push(`/person/rating?person_id=${evaluation.person?.person_id}`)}
+          >
+            Rate Now
+          </button>
+        </div>
         <div className={styles.metaBar}>
           <span className={styles.badge}>Category: {evaluation.person.category_name}</span>
           <span className={`${styles.badge} ${styles.badgeHighlight}`}>

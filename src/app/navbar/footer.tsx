@@ -62,25 +62,25 @@ export default function Footer() {
           {/* 4. Address */}
           <div className={styles.columnItem}>
             <address className={styles.address}>
-              <strong>Contact Us</strong>
-              <br />
+              <strong>Contact</strong>
+              {/* <br />
               700 SE Prairie Park Ln,
               <br />
-              Suite 400
+              Suite 400 */}
               <br />
               Waukee, IA 50263
             </address>
 
             <p className={styles.contactItem}>
               <Mail size={18} className={styles.contactIcon} />{" "}
-              <a href="mailto:info@myapp.com" className={styles.contactLink}>
-                info@myapp.com
+              <a href="mailto:akberali@akberalikhan.com" className={styles.contactLink}>
+                akberali@akberalikhan.com
               </a>
             </p>
             <p className={styles.contactItem}>
               <Phone size={18} className={styles.contactIcon} />{" "}
-              <a href="tel:+15125550199" className={styles.contactLink}>
-                +1 (512) 555-0199
+              <a href="tel:+16417810366" className={styles.contactLink}>
+                +1 (641) 781-0366
               </a>
             </p>
           </div>

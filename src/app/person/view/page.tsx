@@ -277,8 +277,8 @@ export default function ViewPersonRating() {
           ))}
         </select>
 
-        <Link href="/ratings" className="btn btn-info">
-          Add New Ratings
+        <Link href="/person/rating" className="btn btn-info">
+          Rate Someone
         </Link>
         {/* </>
         ) : (

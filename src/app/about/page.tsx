@@ -36,10 +36,16 @@ export default function Home() {
           <div className="hero-left">
             <h3>Know your representative</h3>
             <h5>Make your voice count</h5>
-            <p style={{ color: "white" }}>Don't be cowardly. Speak up and help our community stay informed.</p>
-            {/* <div className="glassWrapper">
-              <CheckList items={features} />
-            </div> */}
+            <p style={{ color: "white" }}>Don't be cowardly. Speak up and help our community stay informed1.</p>
+          </div>
+          <div className="hero-right">
+            <p>
+              This platform was created by an independent IT professional who closely follows developments in Pakistan
+              and remains deeply committed to democratic values, transparency, and freedom of speech. With no official
+              affiliation or membership in any political party, this project exists solely to give everyday citizens a
+              neutral, honest space to share their opinions, stay informed, and keep their voices heard without
+              censorship or outside influence.
+            </p>
           </div>
         </div>
       </section>
@@ -51,6 +57,11 @@ export default function Home() {
             We are here solely to promote honest, independent public opinion. We believe every citizen deserves the
             right to speak openly without fear—raising our collective voice against the tyranny of military rule and
             standing firmly against terrorism in all its forms.
+          </p>
+          <p className="mission-text">
+            Our mission is grounded in two fundamental principles: freedom of speech and the rule of law. A strong
+            society depends on transparent institutions, equal justice for all, and the right of everyday people to
+            express their views peacefully without censorship or intimidation.
           </p>
           <div className="mission-checklist">
             <CheckList items={missionPoints} />

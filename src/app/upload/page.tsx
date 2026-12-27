@@ -3,6 +3,7 @@
 import RadioGroup from "../../components/radio_btn";
 import categories from "../../static_data/radiobuttons.json";
 import { useEffect, useState } from "react";
+import styles from "@/app/contactus/contactus.module.css";
 
 export default function UploadPage() {
   const [file, setFile] = useState<File | null>(null);
@@ -11,7 +12,7 @@ export default function UploadPage() {
   const [category, setCategory] = useState("");
   const [previewUrl, setPreviewUrl] = useState("");
   const [uploadedImageName, setUploadedImageName] = useState("");
-
+  const [uploadName, setUploadName] = useState("");
   const [dimensions, setDimensions] = useState<{
     width: number;
     height: number;
@@ -31,7 +32,7 @@ export default function UploadPage() {
 
     const formData = new FormData();
     formData.append("file", file);
-    formData.append("category", category);
+    formData.append("fileName", uploadName.trim());
 
     try {
       setUploading(true);
@@ -59,30 +60,55 @@ export default function UploadPage() {
 
   return (
     <div className="globalContainer">
-      <h1>Upload an Image</h1>
-      <RadioGroup options={categories} name="imageCategory" selectedValue={category} onChange={setCategory} />
+      <h3>Upload an Image</h3>
 
-      <input
-        type="file"
-        accept="image/jpeg,image/png,image/webp,image/gif"
-        onChange={(event) => {
-          setFile(event.target.files?.[0] ?? null);
-          setDimensions(null);
-          setMessage("");
-          setPreviewUrl(file ? URL.createObjectURL(file) : "");
-        }}
-      />
+      <div className="fileUploadWrapper">
+        <label htmlFor="file-upload" className="fileUploadButton">
+          Choose Image
+        </label>
+        <input
+          id="file-upload"
+          type="file"
+          accept="image/jpeg,image/png,image/webp,image/gif"
+          className="hiddenFileInput"
+          onChange={(event) => {
+            const selectedFile = event.target.files?.[0] ?? null;
+            setFile(selectedFile);
+            setDimensions(null);
+            setMessage("");
+            setPreviewUrl(selectedFile ? URL.createObjectURL(selectedFile) : "");
+          }}
+        />
+        <span className="fileNameText">{file ? file.name : "No file selected"}</span>
+      </div>
+
+      <div>
+        <label htmlFor="upload-name">File Name</label>
+        <input
+          id="upload-name"
+          name="upload-name"
+          type="text"
+          placeholder="xyz.jpg"
+          value={uploadName}
+          onChange={(e) => setUploadName(e.target.value)}
+          className="form-control"
+        />
+      </div>
 
       {file && (
         <div style={{ marginTop: "20px" }}>
-          <p>Selected: {file.name}</p>
-          <p>
+          <span>
+            <strong>Selected:</strong> {file.name}
+          </span>
+          <br />
+          <span>
             <strong>File size:</strong> {(file.size / 1024).toFixed(2)} KB
-          </p>
+          </span>
+          <br />
           {dimensions && (
-            <p>
+            <span>
               <strong>Dimensions:</strong> {dimensions.width} × {dimensions.height} pixels
-            </p>
+            </span>
           )}
           <img
             src={URL.createObjectURL(file)}
@@ -104,14 +130,12 @@ export default function UploadPage() {
       )}
 
       {uploadedImageName && (
-        <span>Uploaded File Name: {uploadedImageName}</span>
+        <span>
+          <strong>Uploaded File Name:</strong> {uploadedImageName}
+        </span>
       )}
       <div style={{ marginTop: "20px" }}>
-        <button
-          onClick={handleUpload}
-          disabled={!file || uploading}
-          style={{ padding: "10px 20px", cursor: "pointer" }}
-        >
+        <button onClick={handleUpload} disabled={!file || uploading} className="btn btn-primary">
           {uploading ? "Uploading..." : "Upload Image"}
         </button>
       </div>
