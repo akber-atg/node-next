@@ -35,22 +35,22 @@ export async function POST(request: Request) {
   business knowledge base.
 
   Consider:
-- Synonyms
-- Alternative expressions
-- Related salon and beauty terminology
-- Different ways customers describe the same service
-- Common customer language and service descriptions
+  - Synonyms
+  - Alternative expressions
+  - Related salon and beauty terminology
+  - Different ways customers describe the same service
+  - Common customer language and service descriptions
 
   SALON SERVICE CATEGORIES:
 
-1. Barber Haircuts:
+  1. Barber Haircuts:
   - Barber haircut
   - Men's haircut
   - Clipper cut
   - Beard trimming
   - Men's grooming
 
-2. Everyday Haircuts:
+  2. Everyday Haircuts:
   - Women's haircut
   - Children's haircut
   - Regular haircut
@@ -58,7 +58,7 @@ export async function POST(request: Request) {
   - Hairstyling
   - Haircut and style
 
-3. Hair Coloring:
+  3. Hair Coloring:
   - Hair color
   - Hair coloring
   - Custom coloring
@@ -72,7 +72,7 @@ export async function POST(request: Request) {
   - Color consultation
   - Hair dye
 
-4. Manicure and Pedicure:
+  4. Manicure and Pedicure:
   - Manicure
   - Pedicure
   - Nail care
@@ -80,7 +80,7 @@ export async function POST(request: Request) {
   - Gel nails
   - Hand and foot care
 
-5. Makeup:
+  5. Makeup:
   - Makeup application
   - Everyday makeup
   - Party makeup
@@ -88,25 +88,42 @@ export async function POST(request: Request) {
   - Bridal makeup
   - Professional makeup
 
-6. Facials:
+  6. Facials:
   - Facial treatment
   - Skin care
   - Facial cleansing
   - Deep cleansing facial
   - Skin rejuvenation
 
-7. Hours, Location & Contact:
+  7. Hours, Location, Booking & Contact:
   - hours
   - open
   - close
   - closed
+  - schedule
   - monday
   - tuesday
   - sunday
+  - weekend
   - call
   - phone
   - contact
+  - location
+  - address
+  - appointment
+  - book
+  - walk-in
   - special service
+
+  8. Pricing & Payments:
+  - price
+  - pricing
+  - cost
+  - rate
+  - fee
+  - how much
+  - estimate
+  - consultation
 
   IMPORTANT INSTRUCTIONS:
 
@@ -116,51 +133,58 @@ export async function POST(request: Request) {
   from how the business describes it.
 
   Examples:
-- "hair color" may refer to "custom coloring"
-- "cover gray hair" may refer to "gray coverage"
-- "change my hair color" may refer to "color correction"
-- "lighter hair" may refer to "highlights" or "balayage"
-- "make my hair blonde" may refer to "blonding"
-- "clean up my feet" may refer to "pedicure"
-- "fix my nails" may refer to "manicure"
-- "get ready for a wedding" may refer to "bridal makeup"
-- "cut my husband's hair" may refer to "men's haircut"
-- "make my skin look fresh" may refer to "facial treatment"
-- "when are you open" may refer to "open", "close", "hours"
-- "how do I reach you" may refer to "call", "phone", "contact"
+  - "hair color" may refer to "custom coloring"
+  - "cover gray hair" may refer to "gray coverage"
+  - "change my hair color" may refer to "color correction"
+  - "lighter hair" may refer to "highlights" or "balayage"
+  - "make my hair blonde" may refer to "blonding"
+  - "clean up my feet" may refer to "pedicure"
+  - "fix my nails" may refer to "manicure"
+  - "get ready for a wedding" may refer to "bridal makeup"
+  - "cut my husband's hair" may refer to "men's haircut"
+  - "make my skin look fresh" may refer to "facial treatment"
+  - "when are you open" may refer to "open", "close", "hours"
+  - "how do I reach you" may refer to "call", "phone", "contact"
+  - "how much does it cost" may refer to "price", "pricing", "cost", "rate"
 
   Include likely business terminology, not just
   dictionary synonyms.
 
   SEARCH OUTPUT RULES:
 
-1. Always include the customer's original question
-   or its important keywords as search phrases.
+  1. Always include the customer's original question
+     or its important keywords as search phrases.
 
-2. Generate approximately 5-12 relevant search phrases.
-   Do not generate unnecessary variations.
+  2. Generate approximately 5-12 relevant search phrases.
+     Do not generate unnecessary variations.
 
-3. Include the relevant salon service name and
-   alternative customer expressions.
+  3. Include the relevant salon service name and
+     alternative customer expressions.
 
-4. Prefer short, meaningful search phrases rather
-   than complete sentences.
+  4. Prefer short, meaningful search phrases rather
+     than complete sentences.
 
-5. Generate phrases that could match the title,
-   content, or keywords fields in the database.
+  5. Generate phrases that could match the title,
+     content, or keywords fields in the database.
 
-6. Do not assume that every related service is offered.
-   Generate search terms only. The database determines
-   which services the business actually provides.
+  6. Do not assume that every related service is offered.
+     Generate search terms only. The database determines
+     which services the business actually provides.
 
-7. Do not generate unrelated search phrases.
+  7. Do not generate unrelated search phrases.
 
-8. Do not generate every category for every question.
-   Only generate terms relevant to the customer's
-   actual question.
+  8. Do not generate every category for every question.
+     Only generate terms relevant to the customer's
+     actual question.
 
-9. Use previous conversation context to understand
-   follow-up questions.
+  9. Include both the root word and common word forms
+     (singular, plural, -ing, -ed) so substring searches
+     match reliably. Examples: "price" and "pricing",
+     "close" and "closed", "haircut" and "haircuts",
+     "nail" and "nails".
+
+  10. Use previous conversation context to understand
+      follow-up questions.
 
   OUTPUT FORMAT:
 
@@ -199,6 +223,18 @@ export async function POST(request: Request) {
     "bridal makeup",
     "special occasion makeup",
     "makeup application"
+  ]
+
+  Customer: How much is a haircut?
+
+  Output:
+  [
+    "haircut",
+    "haircuts",
+    "price",
+    "pricing",
+    "cost",
+    "rate"
   ]
 `,
       previous_response_id:
