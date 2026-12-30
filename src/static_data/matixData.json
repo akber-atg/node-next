@@ -1,0 +1,56 @@
+{
+  "cornerLabel": "Description",
+  "headers": [
+    { "key": "x1", "label": "x1" },
+    { "key": "x2", "label": "x2" },
+    { "key": "x3", "label": "x3" },
+    { "key": "x4", "label": "x4" },
+    { "key": "x5", "label": "x5" }
+  ],
+  "rows": [
+    {
+      "id": "row-1",
+      "description": "Basic Haircut & Style",
+      "values": {
+        "x1": "$35",
+        "x2": "$45",
+        "x3": "$55",
+        "x4": "$65",
+        "x5": "$75"
+      }
+    },
+    {
+      "id": "row-2",
+      "description": "Full Foil Highlights",
+      "values": {
+        "x1": "$110",
+        "x2": "$130",
+        "x3": "$150",
+        "x4": "$175",
+        "x5": "$200"
+      }
+    },
+    {
+      "id": "row-3",
+      "description": "Gel Manicure",
+      "values": {
+        "x1": "$40",
+        "x2": "$45",
+        "x3": "$50",
+        "x4": "$55",
+        "x5": "$60"
+      }
+    },
+    {
+      "id": "row-4",
+      "description": "Deep Cleansing Facial",
+      "values": {
+        "x1": "$70",
+        "x2": "$85",
+        "x3": "$100",
+        "x4": "$115",
+        "x5": "$130"
+      }
+    }
+  ]
+}
